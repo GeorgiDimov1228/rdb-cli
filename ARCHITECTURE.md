@@ -1,0 +1,171 @@
+# RDB CLI Architecture Guide
+
+## Core Design
+
+**Schema-Driven Meta-Programming**: Dynamically generates CLI commands from JSON form definitions. Zero hardcoded resources.
+
+**Design Principles**:
+1. JSON forms define CLI behavior
+2. New resources require no code changes  
+3. Meta-programming generates code from data
+4. Modular architecture with clean separation
+
+## Project Structure
+
+```
+rdb-cli/
+├── VERSION                 # Single source version (build-time injection)
+├── cmd/                    # CLI framework (Cobra)
+├── pkg/                    # Core packages
+│   ├── config/            # Multi-source config (YAML/env/defaults)
+│   ├── parser/            # JSON schema parser (402 forms → Go structs)
+│   ├── generator/         # Dynamic command generator (meta-programming)
+│   ├── api/               # HTTP client (REST + Bearer auth)
+│   └── formatter/         # Output formatting (table/JSON)
+└── modules/rdb/           # Data layer (git submodules)
+    ├── rdb-common-resources/  # 68 forms
+    ├── rdb-host-resources/    # 299 forms  
+    └── rdb-sell-resources/    # 35 forms
+```
+
+## Implementation Flow
+
+```
+JSON Forms → Parser → Module → Command Generator → Cobra CLI → API Client → Output Formatter
+```
+
+## Implementation Flow
+
+```mermaid
+graph TD
+    A[JSON Forms] --> B[Parser]
+    B --> C[Module]
+    C --> D[Command Generator]
+    D --> E[Cobra CLI]
+    E --> F[API Client]
+    F --> G[Output Formatter]
+    G --> H[User]
+    
+    I[Config YAML] --> C
+    J[Environment] --> C
+    K[CLI Flags] --> E
+```
+
+
+## Key Components
+
+### 1. Configuration System (`pkg/config/`)
+**Multi-source with intelligent defaults:**
+- Priority: CLI flags → Environment → YAML → Defaults
+- SSH auto-detection: ed25519 → ecdsa → rsa → dsa
+- Cross-platform support
+- Security: Separates secrets from config
+
+### 2. Schema Parser (`pkg/parser/`)
+**Transforms JSON forms into Go structs:**
+- Form inheritance using `array_replace_recursive()` logic
+- Graceful error handling for malformed JSON
+- Schema validation with helpful errors
+
+### 3. Command Generator (`pkg/generator/`)
+**Meta-programming engine:**
+- Dynamic command creation from JSON schemas
+- Standard CRUD operations (list, view, create, update, delete)
+- Dynamic flag generation based on field types
+- Custom actions from JSON schema definitions
+
+### 4. API Layer (`pkg/api/`)
+**RESTful HTTP client:**
+- Bearer token authentication
+- Standard CRUD operations
+- Request/response logging with token redaction
+
+### 5. Output Formatter (`pkg/formatter/`)
+**Schema-aware formatting:**
+- JSON and table output modes
+- Dynamic headers from schema
+- Dynamic rows from API data
+
+### 6. Module System (`pkg/modules/rdb/`)
+**Domain-specific business logic:**
+- Resource name transformations (`host_vms` → `vm`)
+- Form definition caching
+- RDB-specific naming conventions
+
+## Design Patterns
+
+### Meta-Programming Pattern
+CLI doesn't know specific resources. Instead it:
+1. Reads schemas (JSON forms)
+2. Generates commands dynamically
+3. Maps CLI flags to API parameters
+4. Formats responses using schema fields
+
+### Zero Maintenance Philosophy
+When schemas change, CLI automatically adapts:
+- New resource → New CLI commands
+- New field → New CLI flags  
+- Field renamed → CLI updates automatically
+
+### Version Management
+**Build-time injection for zero runtime overhead:**
+- VERSION file contains version number
+- Makefile injects via ldflags during build
+- No runtime file reads, compiled into binary
+
+### Debug Configuration
+**Multiple activation methods:**
+- CLI flag: `--debug`
+- Environment: `RDB_DEBUG=1`
+- YAML config: `debug.enabled: true`
+
+## Testing Strategy
+
+**Current Status**: Some tests failing due to API signature changes
+**Coverage by Package**:
+- Config: 92.2%
+- Formatter: 95.7%  
+- Validation: 94.3%
+- API: 86.3%
+- Parser: 36.2% (needs improvement)
+
+**Test Commands**:
+```bash
+make test                  # Run all tests
+make test-coverage         # Coverage summary
+make test-coverage-html    # HTML coverage report
+```
+
+## Performance Characteristics
+
+- **Startup**: ~10ms (form caching)
+- **Binary size**: ~15MB (single binary)
+- **Memory**: ~20MB (cached form definitions)
+- **Network**: HTTP/2 with connection pooling
+
+## Error Handling Strategy
+
+**Graceful degradation:**
+- Forms fail → Show warning, provide basic commands
+- API unreachable → Clear error with suggestions  
+- Auth failure → Token setup instructions
+- Missing SSH keys → Auto-generation guidance
+
+## Future Enhancements
+
+### Multi-Provider Support
+```
+pkg/modules/
+├── rdb/        # Current implementation
+├── aws/        # Future AWS support
+└── gcp/        # Future GCP support
+```
+
+### Plugin Architecture
+```
+~/.rdb-cli/plugins/
+├── monitoring.so
+└── backup.so
+```
+
+This architecture enables **zero-maintenance scalability** - new resources require no code changes.
