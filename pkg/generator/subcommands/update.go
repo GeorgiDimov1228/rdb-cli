@@ -5,11 +5,11 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/spf13/cobra"
 	"rdb-cli/pkg/formatter"
-	"rdb-cli/pkg/interactive"
 	"rdb-cli/pkg/parser"
 	"rdb-cli/pkg/validation"
+
+	"github.com/spf13/cobra"
 )
 
 // UpdateGenerator handles update command generation
@@ -35,42 +35,30 @@ func (g *UpdateGenerator) AddSubcommand(parentCmd *cobra.Command, formName strin
 			var data map[string]interface{}
 			var err error
 
-			// Check if interactive mode is enabled
-			isInteractive, _ := cmd.Flags().GetBool("interactive")
+			// Use flag-based approach
+			data = make(map[string]interface{})
 
-			if isInteractive {
-				// Use interactive prompting
-				prompter := interactive.NewPrompterWithClient(g.APIClient)
-				data, err = prompter.PromptForUpdateFields(formDef)
-				if err != nil {
-					return fmt.Errorf("interactive prompting failed: %w", err)
-				}
-			} else {
-				// Use traditional flag-based approach
-				data = make(map[string]interface{})
-
-				// Collect data from flags
-				for code, field := range formDef.EditFields {
-					switch field.Type {
-					case "text", "textarea", "email", "url", "number":
-						if value, _ := cmd.Flags().GetString(code); value != "" {
-							data[code] = value
-						}
-					case "checkbox":
-						if cmd.Flags().Changed(code) {
-							value, _ := cmd.Flags().GetBool(code)
-							data[code] = value
-						}
-					case "select", "dependentselect":
-						if value, _ := cmd.Flags().GetString(code); value != "" {
-							data[code] = value
-						}
+			// Collect data from flags
+			for code, field := range formDef.EditFields {
+				switch field.Type {
+				case "text", "textarea", "email", "url", "number":
+					if value, _ := cmd.Flags().GetString(code); value != "" {
+						data[code] = value
+					}
+				case "checkbox":
+					if cmd.Flags().Changed(code) {
+						value, _ := cmd.Flags().GetBool(code)
+						data[code] = value
+					}
+				case "select", "dependentselect":
+					if value, _ := cmd.Flags().GetString(code); value != "" {
+						data[code] = value
 					}
 				}
+			}
 
-				if len(data) == 0 {
-					return fmt.Errorf("no fields to update")
-				}
+			if len(data) == 0 {
+				return fmt.Errorf("no fields to update")
 			}
 
 			// Validate data using form definition
@@ -113,20 +101,20 @@ func (g *UpdateGenerator) AddSubcommand(parentCmd *cobra.Command, formName strin
 		fieldCodes = append(fieldCodes, code)
 	}
 	sort.Strings(fieldCodes)
-	
+
 	// Add flags in alphabetical order
 	for _, code := range fieldCodes {
 		field := formDef.EditFields[code]
-		
+
 		// Determine if this field is required for creates (informational only)
 		isRequired := field.Validation == "required" || strings.Contains(field.Validation, "required")
-		
+
 		// Create description with required indicator (for user info)
 		description := field.Title
 		if isRequired {
 			description += " (required for create)"
 		}
-		
+
 		switch field.Type {
 		case "text", "textarea", "email", "url", "number":
 			updateCmd.Flags().String(code, "", description)
@@ -136,9 +124,6 @@ func (g *UpdateGenerator) AddSubcommand(parentCmd *cobra.Command, formName strin
 			updateCmd.Flags().String(code, "", description)
 		}
 	}
-
-	// Add interactive flag
-	updateCmd.Flags().Bool("interactive", false, "Use interactive prompting for field values")
 
 	parentCmd.AddCommand(updateCmd)
 }
