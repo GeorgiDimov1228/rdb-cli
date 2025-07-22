@@ -79,16 +79,29 @@ func formatListTable(resp *api.ListResponse, formDef *parser.FormDefinition) err
 	var headers []string
 	var fieldCodes []string
 	
+	// Ensure resource ID is always included and displayed first
+	headers, fieldCodes = ensureResourceIdFirst(items, formDef, headers, fieldCodes)
+	
 	// Use list fields if available, otherwise use a default set
 	if len(formDef.ListFields) > 0 {
-		// Define preferred order for common fields
-		preferredOrder := []string{"id", "hostname", "name", "active", "ram", "cpu", "disk", "ip0", "created_at"}
+		// Define preferred order for common fields (excluding id since it's handled above)
+		preferredOrder := []string{"hostname", "name", "active", "ram", "cpu", "disk", "ip0", "created_at"}
 		
 		// Add fields in preferred order first
 		for _, code := range preferredOrder {
 			if field, exists := formDef.ListFields[code]; exists {
-				headers = append(headers, field.Title)
-				fieldCodes = append(fieldCodes, code)
+				// Skip if already added (like id)
+				found := false
+				for _, existing := range fieldCodes {
+					if existing == code {
+						found = true
+						break
+					}
+				}
+				if !found {
+					headers = append(headers, field.Title)
+					fieldCodes = append(fieldCodes, code)
+				}
 			}
 		}
 		
@@ -107,8 +120,8 @@ func formatListTable(resp *api.ListResponse, formDef *parser.FormDefinition) err
 			}
 		}
 	} else {
-		// Default fields for VMs and other resources
-		defaultFields := []string{"id", "hostname", "name", "active", "created_at"}
+		// Default fields for VMs and other resources (excluding id since it's handled above)
+		defaultFields := []string{"hostname", "name", "active", "created_at"}
 		for _, field := range defaultFields {
 			headers = append(headers, strings.Title(strings.Replace(field, "_", " ", -1)))
 			fieldCodes = append(fieldCodes, field)
@@ -319,4 +332,37 @@ func ValidateFormat(format string) (OutputFormat, error) {
 	default:
 		return "", fmt.Errorf("invalid output format: %s (supported: table, json)", format)
 	}
+}
+
+// ensureResourceIdFirst ensures the resource ID field is always displayed as the first column
+func ensureResourceIdFirst(items []interface{}, formDef *parser.FormDefinition, headers []string, fieldCodes []string) ([]string, []string) {
+	// Check if any item has an 'id' field
+	hasIdField := false
+	if len(items) > 0 {
+		if itemMap, ok := items[0].(map[string]interface{}); ok {
+			if _, exists := itemMap["id"]; exists {
+				hasIdField = true
+			}
+		}
+	}
+	
+	// If data has 'id' field, ensure it's displayed first
+	if hasIdField {
+		// Check if 'id' is already in form definition
+		if field, exists := formDef.ListFields["id"]; exists {
+			// Use form definition title
+			headers = append([]string{field.Title}, headers...)
+			fieldCodes = append([]string{"id"}, fieldCodes...)
+		} else if field, exists := formDef.ViewFields["id"]; exists {
+			// Fall back to view fields if list fields don't have it
+			headers = append([]string{field.Title}, headers...)
+			fieldCodes = append([]string{"id"}, fieldCodes...)
+		} else {
+			// Create a default ID header if not in form definition
+			headers = append([]string{"ID"}, headers...)
+			fieldCodes = append([]string{"id"}, fieldCodes...)
+		}
+	}
+	
+	return headers, fieldCodes
 }
