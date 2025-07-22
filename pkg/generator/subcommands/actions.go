@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/spf13/cobra"
+	"rdb-cli/pkg/interactive"
 	"rdb-cli/pkg/parser"
 )
 
@@ -33,6 +34,41 @@ func (g *ActionsGenerator) AddSubcommand(parentCmd *cobra.Command, formName stri
 			Args:  cobra.ExactArgs(1),
 			RunE: func(cmd *cobra.Command, args []string) error {
 				id := args[0]
+				var data map[string]interface{}
+				var err error
+
+				// Check if interactive mode is enabled
+				isInteractive, _ := cmd.Flags().GetBool("interactive")
+
+				if isInteractive && len(action.ActionFields) > 0 {
+					// Use interactive prompting
+					prompter := interactive.NewPrompterWithClient(g.APIClient)
+					data, err = prompter.PromptForActionFields(action)
+					if err != nil {
+						return fmt.Errorf("interactive prompting failed: %w", err)
+					}
+				} else {
+					// Use traditional flag-based approach
+					data = make(map[string]interface{})
+
+					// Collect data from action field flags
+					for code, field := range action.ActionFields {
+						switch field.Type {
+						case "text", "textarea", "email", "url", "select", "dependentselect":
+							if value, _ := cmd.Flags().GetString(code); value != "" {
+								data[code] = value
+							}
+						case "number":
+							if value, _ := cmd.Flags().GetInt(code); value != 0 {
+								data[code] = value
+							}
+						case "checkbox":
+							if value, _ := cmd.Flags().GetBool(code); value {
+								data[code] = true
+							}
+						}
+					}
+				}
 
 				// Handle confirmation for confirm_api type actions
 				if action.Type == "confirm_api" && action.ConfirmString != "" {
@@ -47,25 +83,6 @@ func (g *ActionsGenerator) AddSubcommand(parentCmd *cobra.Command, formName stri
 				}
 
 				endpoint := g.Module.GetAPIEndpoint(formName)
-				data := make(map[string]interface{})
-
-				// Collect data from action field flags
-				for code, field := range action.ActionFields {
-					switch field.Type {
-					case "text", "textarea", "email", "url", "select", "dependentselect":
-						if value, _ := cmd.Flags().GetString(code); value != "" {
-							data[code] = value
-						}
-					case "number":
-						if value, _ := cmd.Flags().GetInt(code); value != 0 {
-							data[code] = value
-						}
-					case "checkbox":
-						if value, _ := cmd.Flags().GetBool(code); value {
-							data[code] = true
-						}
-					}
-				}
 
 				// Check if action has specific API function
 				if action.APIFunction != "" {
@@ -86,6 +103,11 @@ func (g *ActionsGenerator) AddSubcommand(parentCmd *cobra.Command, formName stri
 				fmt.Printf("Successfully executed %s for %s %s\n", action.Title, formDef.Item.Title, id)
 				return nil
 			},
+		}
+
+		// Add interactive flag if action has fields
+		if len(action.ActionFields) > 0 {
+			actionCmd.Flags().Bool("interactive", false, "Use interactive prompting for field values")
 		}
 
 		// Add flags based on action fields

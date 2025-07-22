@@ -77,7 +77,7 @@ func (g *CreateGenerator) AddSubcommand(parentCmd *cobra.Command, formName strin
 
 			if isInteractive {
 				// Use interactive prompting
-				prompter := interactive.NewPrompter()
+				prompter := interactive.NewPrompterWithClient(g.APIClient)
 				data, err = prompter.PromptForFields(formDef)
 				if err != nil {
 					return fmt.Errorf("interactive prompting failed: %w", err)

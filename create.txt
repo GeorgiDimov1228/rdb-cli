@@ -1,0 +1,322 @@
+./rdb client_vm create --interactive --debug   
+=== Interactive Virtual Machines Creation ===
+
+Field 1/10: Cloud Provider
+[DEBUG] === API REQUEST ===
+[DEBUG] Method: GET
+[DEBUG] URL: https://box.radibase.com/api/host/cloud_providers?limit=0&raw=1
+[DEBUG] Headers:
+[DEBUG]   Authorization: Bearer [REDACTED]
+[DEBUG]   Accept: application/json
+[DEBUG] ===================
+[DEBUG] === API RESPONSE ===
+[DEBUG] Status: 200 OK
+[DEBUG] Headers:
+[DEBUG]   Server: Caddy
+[DEBUG]   Server: Apache/2.4.41 (Ubuntu)
+[DEBUG]   Vary: Origin,Authorization
+[DEBUG]   X-Ratelimit-Remaining: 60
+[DEBUG]   Cache-Control: no-cache, private
+[DEBUG]   Cache-Control: max-age=0, no-store, no-cache, must-revalidate
+[DEBUG]   Content-Type: application/json
+[DEBUG]   X-Ratelimit-Limit: 60
+[DEBUG]   Date: Tue, 22 Jul 2025 18:55:32 GMT
+[DEBUG]   Expires: Thu, 1 Jan 1970 00:00:00 GMT
+[DEBUG]   Pragma: no-cache
+[DEBUG] Response Body: {"status":"ok","data":[{"id":121,"name":"Radibase","code":"radibase","active":1,"created_at":"2022-12-31T15:53:38.000000Z","updated_at":"2022-12-31T15:53:38.000000Z"}],"error":null,"total":1,"can_create":false}
+[DEBUG] ====================
+Available options for Cloud Provider:
+  1) Radibase (ID: 121, Code: radibase)
+
+You can enter:
+  - Option number (1-1)
+  - Option ID or Code directly
+  - Option name (partial matching supported)
+Select cloud provider: radibase
+Selected: Radibase
+✓ Set cloud_provider_id: radibase
+
+Field 2/10: Cloud Region
+[DEBUG] === API REQUEST ===
+[DEBUG] Method: GET
+[DEBUG] URL: https://box.radibase.com/api/host/cloud_regions?cloud_provider_id=radibase&limit=0&raw=1
+[DEBUG] Headers:
+[DEBUG]   Authorization: Bearer [REDACTED]
+[DEBUG]   Accept: application/json
+[DEBUG] ===================
+[DEBUG] === API RESPONSE ===
+[DEBUG] Status: 200 OK
+[DEBUG] Headers:
+[DEBUG]   X-Ratelimit-Limit: 60
+[DEBUG]   X-Ratelimit-Remaining: 60
+[DEBUG]   Cache-Control: no-cache, private
+[DEBUG]   Cache-Control: max-age=0, no-store, no-cache, must-revalidate
+[DEBUG]   Content-Type: application/json
+[DEBUG]   Pragma: no-cache
+[DEBUG]   Server: Caddy
+[DEBUG]   Server: Apache/2.4.41 (Ubuntu)
+[DEBUG]   Vary: Origin,Authorization
+[DEBUG]   Date: Tue, 22 Jul 2025 18:56:11 GMT
+[DEBUG]   Expires: Thu, 1 Jan 1970 00:00:00 GMT
+[DEBUG] Response Body: {"status":"ok","data":[],"error":null,"total":0,"can_create":false}
+[DEBUG] ====================
+Enter cloud region: 631
+✓ Set cloud_region_id: 631
+
+Field 3/10: Data Center
+[DEBUG] === API REQUEST ===
+[DEBUG] Method: GET
+[DEBUG] URL: https://box.radibase.com/api/host/dcs?cloud_provider_id=radibase&limit=0&raw=1
+[DEBUG] Headers:
+[DEBUG]   Authorization: Bearer [REDACTED]
+[DEBUG]   Accept: application/json
+[DEBUG] ===================
+[DEBUG] === API RESPONSE ===
+[DEBUG] Status: 200 OK
+[DEBUG] Headers:
+[DEBUG]   Pragma: no-cache
+[DEBUG]   Server: Caddy
+[DEBUG]   Server: Apache/2.4.41 (Ubuntu)
+[DEBUG]   Vary: Origin,Authorization
+[DEBUG]   Cache-Control: no-cache, private
+[DEBUG]   Cache-Control: max-age=0, no-store, no-cache, must-revalidate
+[DEBUG]   Date: Tue, 22 Jul 2025 18:56:38 GMT
+[DEBUG]   Expires: Thu, 1 Jan 1970 00:00:00 GMT
+[DEBUG]   X-Ratelimit-Limit: 60
+[DEBUG]   X-Ratelimit-Remaining: 60
+[DEBUG]   Content-Type: application/json
+[DEBUG] Response Body: {"status":"ok","data":[],"error":null,"total":0,"can_create":false}
+[DEBUG] ====================
+Enter data center: 1
+✓ Set dc_id: 1
+
+Field 4/10: Host Name
+Enter host name (e.g., web-server-01): test-interactive
+✓ Set hostname: test-interactive
+
+Field 5/10: net0 Interface
+Note: Could not fetch options for net0 Interface (parent field vpc_id not set yet)
+Enter net0 interface: 678
+✓ Set net0_id: 678
+
+Field 6/10: Product Group
+[DEBUG] === API REQUEST ===
+[DEBUG] Method: GET
+[DEBUG] URL: https://box.radibase.com/api/sell/product_groups?limit=0&raw=1
+[DEBUG] Headers:
+[DEBUG]   Authorization: Bearer [REDACTED]
+[DEBUG]   Accept: application/json
+[DEBUG] ===================
+[DEBUG] === API RESPONSE ===
+[DEBUG] Status: 200 OK
+[DEBUG] Headers:
+[DEBUG]   Cache-Control: no-cache, private
+[DEBUG]   Cache-Control: max-age=0, no-store, no-cache, must-revalidate
+[DEBUG]   Date: Tue, 22 Jul 2025 18:58:07 GMT
+[DEBUG]   Expires: Thu, 1 Jan 1970 00:00:00 GMT
+[DEBUG]   Pragma: no-cache
+[DEBUG]   Vary: Origin,Authorization
+[DEBUG]   X-Ratelimit-Remaining: 60
+[DEBUG]   Content-Type: application/json
+[DEBUG]   Server: Caddy
+[DEBUG]   Server: Apache/2.4.41 (Ubuntu)
+[DEBUG]   X-Ratelimit-Limit: 60
+[DEBUG] Response Body: {"status":"ok","data":[{"tags":"SOF1","uuid":"131743b0-a71a-11ed-9e02-352fccfa9428","source_domain":"radibase.com","param_template_id":null,"id":32,"name":"VPS location SOF1","code":"VPS-SOF1","number":1,"section":null},{"tags":"SOF1","uuid":"1318c630-a71a-11ed-a4b9-8fa666b932f6","source_domain":"radibase.com","param_template_id":null,"id":63,"name":"VDS location SOF1","code":"VDS-SOF1","number":1,"section":null},{"tags":"AMS1","uuid":"73d7c8d0-d632-11ed-9837-43f4f109a11e","source_domain":"radibase.com","param_template_id":null,"id":182,"name":"VPS location AMS1","code":"VPS-AMS1","number":3,"section":null},{"tags":"AMS1","uuid":"2433ad80-d63d-11ed-9fb8-4308e727750c","source_domain":"radibase.com","param_template_id":null,"id":212,"name":"VDS location AMS1","code":"VDS-AMS1","number":3,"section":null}],"error":null,"total":4,"can_create":false}
+[DEBUG] ====================
+Available options for Product Group:
+  1) VPS location SOF1 (ID: 32, Code: VPS-SOF1)
+  2) VDS location SOF1 (ID: 63, Code: VDS-SOF1)
+  3) VPS location AMS1 (ID: 182, Code: VPS-AMS1)
+  4) VDS location AMS1 (ID: 212, Code: VDS-AMS1)
+
+You can enter:
+  - Option number (1-4)
+  - Option ID or Code directly
+  - Option name (partial matching supported)
+Select product group: 32
+Selected: VPS location SOF1
+✓ Set product_group_id: VPS-SOF1
+
+Field 7/10: Product
+[DEBUG] === API REQUEST ===
+[DEBUG] Method: GET
+[DEBUG] URL: https://box.radibase.com/api/sell/products?limit=0&product_group_id=VPS-SOF1&raw=1
+[DEBUG] Headers:
+[DEBUG]   Accept: application/json
+[DEBUG]   Authorization: Bearer [REDACTED]
+[DEBUG] ===================
+[DEBUG] === API RESPONSE ===
+[DEBUG] Status: 200 OK
+[DEBUG] Headers:
+[DEBUG]   Expires: Thu, 1 Jan 1970 00:00:00 GMT
+[DEBUG]   Pragma: no-cache
+[DEBUG]   Cache-Control: no-cache, private
+[DEBUG]   Cache-Control: max-age=0, no-store, no-cache, must-revalidate
+[DEBUG]   Content-Type: application/json
+[DEBUG]   Date: Tue, 22 Jul 2025 18:58:21 GMT
+[DEBUG]   Server: Caddy
+[DEBUG]   Server: Apache/2.4.41 (Ubuntu)
+[DEBUG]   Vary: Origin,Authorization
+[DEBUG]   X-Ratelimit-Limit: 60
+[DEBUG]   X-Ratelimit-Remaining: 60
+[DEBUG] Response Body: {"status":"ok","data":[{"tags":null,"uuid":"13348030-a71a-11ed-bf08-e34e929d7b05","source_domain":"radibase.com","id":302,"name":"Z1-1CPU-1RAM-25SSD-SOF1","code":"Z1-VM1-SOF1","group_id":32,"number":1,"section":null,"published":1,"price":3,"group_uuid":"131743b0-a71a-11ed-9e02-352fccfa9428"},{"tags":null,"uuid":"13351980-a71a-11ed-9f0f-41b92c75bf20","source_domain":"radibase.com","id":303,"name":"Z1-2CPU-2RAM-50SSD-SOF1","code":"Z1-VM2-SOF1","group_id":32,"number":2,"section":null,"published":1,"price":6,"group_uuid":"131743b0-a71a-11ed-9e02-352fccfa9428"},{"tags":null,"uuid":"13364040-a71a-11ed-902a-099aa64bcafe","source_domain":"radibase.com","id":331,"name":"Z1-2CPU-4RAM-50SSD-SOF1","code":"Z1-VM4-SOF1","group_id":32,"number":3,"section":null,"published":1,"price":9,"group_uuid":"131743b0-a71a-11ed-9e02-352fccfa9428"},{"tags":null,"uuid":"1336e7c0-a71a-11ed-b82c-a37ba412d447","source_domain":"radibase.com","id":332,"name":"Z1-4CPU-8RAM-100SSD-SOF1","code":"Z1-VM8-SOF1","group_id":32,"number":4,"section":null,"published":1,"price":18,"group_uuid":"131743b0-a71a-11ed-9e02-352fccfa9428"},{"tags":null,"uuid":"13379700-a71a-11ed-9c22-e1269fac8f25","source_domain":"radibase.com","id":333,"name":"Z1-4CPU-16RAM-100SSD-SOF1","code":"Z1-VM16-SOF1","group_id":32,"number":5,"section":null,"published":1,"price":27,"group_uuid":"131743b0-a71a-11ed-9e02-352fccfa9428"},{"tags":null,"uuid":"133858a0-a71a-11ed-ab0d-95cc15fd9695","source_domain":"radibase.com","id":362,"name":"Z1-8CPU-32RAM-200SSD-SOF1","code":"Z1-VM32-SOF1","group_id":32,"number":6,"section":null,"published":1,"price":54,"group_uuid":"131743b0-a71a-11ed-9e02-352fccfa9428"},{"tags":null,"uuid":"133a4090-a71a-11ed-8675-03ea86d23f50","source_domain":"radibase.com","id":363,"name":"Z1-8CPU-64RAM-200SSD-SOF1","code":"Z1-VM64-SOF1","group_id":32,"number":7,"section":null,"published":1,"price":81,"group_uuid":"131743b0-a71a-11ed-9e02-352fccfa9428"},{"tags":null,"uuid":"133b5300-a71a-11ed-a2cc-51d830ed680a","source_domain":"radibase.com","id":392,"name":"Z1-16CPU-128RAM-400SSD-SOF1","code":"Z1-VM128-SOF1","group_id":32,"number":8,"section":null,"published":1,"price":162,"group_uuid":"131743b0-a71a-11ed-9e02-352fccfa9428"},{"tags":null,"uuid":"1344df30-a71a-11ed-81f8-63edb32ae275","source_domain":"radibase.com","id":601,"name":"Z1D-1CPU-1RAM-25SSD-SOF1","code":"Z1D-VM1-SOF1","group_id":63,"number":1,"section":null,"published":1,"price":6,"group_uuid":"1318c630-a71a-11ed-a4b9-8fa666b932f6"},{"tags":null,"uuid":"13459510-a71a-11ed-be9f-f988ea13297a","source_domain":"radibase.com","id":631,"name":"Z1D-2CPU-2RAM-50SSD-SOF1","code":"Z1D-VM2-SOF1","group_id":63,"number":2,"section":null,"published":1,"price":12,"group_uuid":"1318c630-a71a-11ed-a4b9-8fa666b932f6"},{"tags":null,"uuid":"13467d60-a71a-11ed-aa99-37ccb242f418","source_domain":"radibase.com","id":661,"name":"Z1D-2CPU-4RAM-50SSD-SOF1","code":"Z1D-VM4-SOF1","group_id":63,"number":3,"section":null,"published":1,"price":18,"group_uuid":"1318c630-a71a-11ed-a4b9-8fa666b932f6"},{"tags":null,"uuid":"134717a0-a71a-11ed-bb05-c96a0cfd5299","source_domain":"radibase.com","id":691,"name":"Z1D-4CPU-8RAM-100SSD-SOF1","code":"Z1D-VM8-SOF1","group_id":63,"number":4,"section":null,"published":1,"price":36,"group_uuid":"1318c630-a71a-11ed-a4b9-8fa666b932f6"},{"tags":null,"uuid":"1347b8d0-a71a-11ed-a353-17c3e359e286","source_domain":"radibase.com","id":693,"name":"Z1D-4CPU-16RAM-100SSD-SOF1","code":"Z1D-VM16-SOF1","group_id":63,"number":5,"section":null,"published":1,"price":54,"group_uuid":"1318c630-a71a-11ed-a4b9-8fa666b932f6"},{"tags":null,"uuid":"134884c0-a71a-11ed-a131-eb4e6235b407","source_domain":"radibase.com","id":723,"name":"Z1D-8CPU-32RAM-200SSD-SOF1","code":"Z1D-VM32-SOF1","group_id":63,"number":6,"section":null,"published":1,"price":108,"group_uuid":"1318c630-a71a-11ed-a4b9-8fa666b932f6"},{"tags":null,"uuid":"13491e30-a71a-11ed-9fb1-67d7c5117ecc","source_domain":"radibase.com","id":753,"name":"Z1D-8CPU-64RAM-200SSD-SOF1","code":"Z1D-VM64-SOF1","group_id":63,"number":7,"section":null,"published":1,"price":162,"group_uuid":"1318c630-a71a-11ed-a4b9-8fa666b932f6"},{"tags":null,"uuid":"1349bdc0-a71a-11ed-b5c2-fbd77f07701c","source_domain":"radibase.com","id":783,"name":"Z1D-16CPU-128RAM-400SSD-SOF1","code":"Z1D-VM128-SOF1","group_id":63,"number":8,"section":null,"published":1,"price":324,"group_uuid":"1318c630-a71a-11ed-a4b9-8fa666b932f6"},{"tags":null,"uuid":"96a76000-d633-11ed-a34c-d5d034a6c227","source_domain":"radibase.com","id":1292,"name":"Z1-1CPU-1RAM-25SSD-AMS1","code":"Z1-VM1-AMS1","group_id":182,"number":1,"section":null,"published":1,"price":3.75,"group_uuid":"73d7c8d0-d632-11ed-9837-43f4f109a11e"},{"tags":null,"uuid":"27e11770-d634-11ed-bb90-d9896c71d252","source_domain":"radibase.com","id":1322,"name":"Z1-2CPU-2RAM-50SSD-AMS1","code":"Z1-VM2-AMS1","group_id":182,"number":2,"section":null,"published":1,"price":7.5,"group_uuid":"73d7c8d0-d632-11ed-9837-43f4f109a11e"},{"tags":null,"uuid":"5626d7d0-d634-11ed-853f-abe7600d0564","source_domain":"radibase.com","id":1352,"name":"Z1-2CPU-4RAM-50SSD-AMS1","code":"Z1-VM4-AMS1","group_id":182,"number":3,"section":null,"published":1,"price":11.25,"group_uuid":"73d7c8d0-d632-11ed-9837-43f4f109a11e"},{"tags":null,"uuid":"978e7ce0-d634-11ed-b7f0-2fc91bf64689","source_domain":"radibase.com","id":1382,"name":"Z1-4CPU-8RAM-100SSD-AMS1","code":"Z1-VM8-AMS1","group_id":182,"number":4,"section":null,"published":1,"price":22.5,"group_uuid":"73d7c8d0-d632-11ed-9837-43f4f109a11e"},{"tags":null,"uuid":"b715bd40-d634-11ed-bd38-674d6678d25d","source_domain":"radibase.com","id":1412,"name":"Z1-4CPU-16CPU-100SSD-AMS1","code":"Z1-VM16-AMS1","group_id":182,"number":5,"section":null,"published":1,"price":33.75,"group_uuid":"73d7c8d0-d632-11ed-9837-43f4f109a11e"},{"tags":null,"uuid":"ecfd0d00-d634-11ed-9200-ab7d60d7f6b9","source_domain":"radibase.com","id":1442,"name":"Z1-8CPU-32RAM-200SSD-AMS1","code":"Z1-VM32-AMS1","group_id":182,"number":6,"section":null,"published":1,"price":67.5,"group_uuid":"73d7c8d0-d632-11ed-9837-43f4f109a11e"},{"tags":null,"uuid":"12f7a440-d635-11ed-be3f-c328a31aebc7","source_domain":"radibase.com","id":1472,"name":"Z1-8CPU-64RAM-200SSD-AMS1","code":"Z1-VM64-AMS1","group_id":182,"number":7,"section":null,"published":1,"price":101.25,"group_uuid":"73d7c8d0-d632-11ed-9837-43f4f109a11e"},{"tags":null,"uuid":"2dde93c0-d635-11ed-bbe3-214b83d6411c","source_domain":"radibase.com","id":1502,"name":"Z1-16CPU-128RAM-400SSD-AMS1","code":"Z1-VM128-AMS1","group_id":182,"number":8,"section":null,"published":1,"price":202.5,"group_uuid":"73d7c8d0-d632-11ed-9837-43f4f109a11e"},{"tags":null,"uuid":"925062e0-d63d-11ed-9184-c720634dea12","source_domain":"radibase.com","id":1532,"name":"Z1D-1CPU-1RAM-25SSD-AMS1","code":"Z1D-VM1-AMS1","group_id":212,"number":1,"section":null,"published":1,"price":7.5,"group_uuid":"2433ad80-d63d-11ed-9fb8-4308e727750c"},{"tags":null,"uuid":"ada3e470-d63d-11ed-aeee-3dec3e7e7d84","source_domain":"radibase.com","id":1562,"name":"Z1D-2CPU-2RAM-50SSD-AMS1","code":"Z1D-VM2-AMS1","group_id":212,"number":2,"section":null,"published":1,"price":15,"group_uuid":"2433ad80-d63d-11ed-9fb8-4308e727750c"},{"tags":null,"uuid":"f657d3a0-d63d-11ed-98a8-ebaf57d08817","source_domain":"radibase.com","id":1622,"name":"Z1D-4CPU-8RAM-100SSD-AMS1","code":"Z1D-VM8-AMS1","group_id":212,"number":4,"section":null,"published":1,"price":45,"group_uuid":"2433ad80-d63d-11ed-9fb8-4308e727750c"},{"tags":null,"uuid":"69466020-d63e-11ed-af54-91115c6072ff","source_domain":"radibase.com","id":1652,"name":"Z1D-4CPU-16RAM-100SSD-AMS1","code":"Z1D-VM16-AMS1","group_id":212,"number":5,"section":null,"published":1,"price":67.5,"group_uuid":"2433ad80-d63d-11ed-9fb8-4308e727750c"},{"tags":null,"uuid":"89868040-d63e-11ed-899a-8981a24b0fc7","source_domain":"radibase.com","id":1682,"name":"Z1D-8CPU-32RAM-200SSD-AMS1","code":"Z1D-VM32-AMS1","group_id":212,"number":6,"section":null,"published":1,"price":135,"group_uuid":"2433ad80-d63d-11ed-9fb8-4308e727750c"},{"tags":null,"uuid":"d25a86f0-d63d-11ed-ae91-9dadd557595e","source_domain":"radibase.com","id":1592,"name":"Z1D-2CPU-4RAM-50SSD-AMS1","code":"Z1D-VM4-AMS1","group_id":212,"number":3,"section":null,"published":1,"price":22.5,"group_uuid":"2433ad80-d63d-11ed-9fb8-4308e727750c"},{"tags":null,"uuid":"a4088a90-d63e-11ed-9037-55637944fb53","source_domain":"radibase.com","id":1712,"name":"Z1D-8CPU-64RAM-200SSD-AMS1","code":"Z1D-VM64-AMS1","group_id":212,"number":7,"section":null,"published":1,"price":202.5,"group_uuid":"2433ad80-d63d-11ed-9fb8-4308e727750c"},{"tags":null,"uuid":"c14d0340-d63e-11ed-b591-e1b718257b30","source_domain":"radibase.com","id":1742,"name":"Z1D-16CPU-128RAM-400SSD-AMS1","code":"Z1D-VM128-AMS1","group_id":212,"number":8,"section":null,"published":1,"price":405,"group_uuid":"2433ad80-d63d-11ed-9fb8-4308e727750c"}],"error":null,"total":32,"can_create":false}
+[DEBUG] ====================
+Available options for Product:
+  1) Z1-1CPU-1RAM-25SSD-SOF1 (ID: 302, Code: Z1-VM1-SOF1)
+  2) Z1-2CPU-2RAM-50SSD-SOF1 (ID: 303, Code: Z1-VM2-SOF1)
+  3) Z1-2CPU-4RAM-50SSD-SOF1 (ID: 331, Code: Z1-VM4-SOF1)
+  4) Z1-4CPU-8RAM-100SSD-SOF1 (ID: 332, Code: Z1-VM8-SOF1)
+  5) Z1-4CPU-16RAM-100SSD-SOF1 (ID: 333, Code: Z1-VM16-SOF1)
+  6) Z1-8CPU-32RAM-200SSD-SOF1 (ID: 362, Code: Z1-VM32-SOF1)
+  7) Z1-8CPU-64RAM-200SSD-SOF1 (ID: 363, Code: Z1-VM64-SOF1)
+  8) Z1-16CPU-128RAM-400SSD-SOF1 (ID: 392, Code: Z1-VM128-SOF1)
+  9) Z1D-1CPU-1RAM-25SSD-SOF1 (ID: 601, Code: Z1D-VM1-SOF1)
+  10) Z1D-2CPU-2RAM-50SSD-SOF1 (ID: 631, Code: Z1D-VM2-SOF1)
+  11) Z1D-2CPU-4RAM-50SSD-SOF1 (ID: 661, Code: Z1D-VM4-SOF1)
+  12) Z1D-4CPU-8RAM-100SSD-SOF1 (ID: 691, Code: Z1D-VM8-SOF1)
+  13) Z1D-4CPU-16RAM-100SSD-SOF1 (ID: 693, Code: Z1D-VM16-SOF1)
+  14) Z1D-8CPU-32RAM-200SSD-SOF1 (ID: 723, Code: Z1D-VM32-SOF1)
+  15) Z1D-8CPU-64RAM-200SSD-SOF1 (ID: 753, Code: Z1D-VM64-SOF1)
+  16) Z1D-16CPU-128RAM-400SSD-SOF1 (ID: 783, Code: Z1D-VM128-SOF1)
+  17) Z1-1CPU-1RAM-25SSD-AMS1 (ID: 1292, Code: Z1-VM1-AMS1)
+  18) Z1-2CPU-2RAM-50SSD-AMS1 (ID: 1322, Code: Z1-VM2-AMS1)
+  19) Z1-2CPU-4RAM-50SSD-AMS1 (ID: 1352, Code: Z1-VM4-AMS1)
+  20) Z1-4CPU-8RAM-100SSD-AMS1 (ID: 1382, Code: Z1-VM8-AMS1)
+  21) Z1-4CPU-16CPU-100SSD-AMS1 (ID: 1412, Code: Z1-VM16-AMS1)
+  22) Z1-8CPU-32RAM-200SSD-AMS1 (ID: 1442, Code: Z1-VM32-AMS1)
+  23) Z1-8CPU-64RAM-200SSD-AMS1 (ID: 1472, Code: Z1-VM64-AMS1)
+  24) Z1-16CPU-128RAM-400SSD-AMS1 (ID: 1502, Code: Z1-VM128-AMS1)
+  25) Z1D-1CPU-1RAM-25SSD-AMS1 (ID: 1532, Code: Z1D-VM1-AMS1)
+  26) Z1D-2CPU-2RAM-50SSD-AMS1 (ID: 1562, Code: Z1D-VM2-AMS1)
+  27) Z1D-4CPU-8RAM-100SSD-AMS1 (ID: 1622, Code: Z1D-VM8-AMS1)
+  28) Z1D-4CPU-16RAM-100SSD-AMS1 (ID: 1652, Code: Z1D-VM16-AMS1)
+  29) Z1D-8CPU-32RAM-200SSD-AMS1 (ID: 1682, Code: Z1D-VM32-AMS1)
+  30) Z1D-2CPU-4RAM-50SSD-AMS1 (ID: 1592, Code: Z1D-VM4-AMS1)
+  31) Z1D-8CPU-64RAM-200SSD-AMS1 (ID: 1712, Code: Z1D-VM64-AMS1)
+  32) Z1D-16CPU-128RAM-400SSD-AMS1 (ID: 1742, Code: Z1D-VM128-AMS1)
+
+You can enter:
+  - Option number (1-32)
+  - Option ID or Code directly
+  - Option name (partial matching supported)
+Select product: 302
+Selected: Z1-1CPU-1RAM-25SSD-SOF1
+✓ Set product_id: Z1-VM1-SOF1
+
+Field 8/10: SSH Key
+[DEBUG] === API REQUEST ===
+[DEBUG] Method: GET
+[DEBUG] URL: https://box.radibase.com/api/host/ssh_keys?limit=0&raw=1
+[DEBUG] Headers:
+[DEBUG]   Authorization: Bearer [REDACTED]
+[DEBUG]   Accept: application/json
+[DEBUG] ===================
+[DEBUG] === API RESPONSE ===
+[DEBUG] Status: 200 OK
+[DEBUG] Headers:
+[DEBUG]   Cache-Control: no-cache, private
+[DEBUG]   Cache-Control: max-age=0, no-store, no-cache, must-revalidate
+[DEBUG]   Expires: Thu, 1 Jan 1970 00:00:00 GMT
+[DEBUG]   Pragma: no-cache
+[DEBUG]   Server: Caddy
+[DEBUG]   Server: Apache/2.4.41 (Ubuntu)
+[DEBUG]   X-Ratelimit-Limit: 60
+[DEBUG]   Content-Type: application/json
+[DEBUG]   Date: Tue, 22 Jul 2025 18:58:43 GMT
+[DEBUG]   Vary: Origin,Authorization
+[DEBUG]   X-Ratelimit-Remaining: 60
+[DEBUG] Response Body: {"status":"ok","data":[{"id":3136,"name":"ssh-EP-test-01","pub_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKo3o1W9j4bX8UPGuk8lzh3d\/MzMrLGvO\/hmJWh66zxL emil.parvanov7@gmail.com","private_key":null,"created_at":"2025-05-19T07:51:38.000000Z","updated_at":"2025-05-27T10:56:17.000000Z","uuid":"186c26e0-3486-11f0-8de8-05cc0d5ae885","source_domain":"radibase.com"},{"id":3166,"name":"Dimitar Vanev - DevOps","pub_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj\/lQXlA2oNQ7Y77rrB8z05ClkgHye9UWodr38VevggZJokfBiVTF8FA3qVky8ELvDBl5a0bEKIqsvhEzODQwSmc7FPff5yx3xr1zuRcf7hesMRc6kNIQblEeO7Cca9C4xVxw4TsQTN9uB42QbuYoM1cUC7L1Oz8nZYQP9ks4PsG6h+UT9nX20SN\/mHE\/hS\/v0HSpqh\/nXE7TULSIH84ixAyg0MRVWVUEI+18h2+8uJ2oTfXIxOajPAn5VjnAf4gujRlvpsWz+f+WEviPCrmmu5KQnJwGsv5kbmEbRwHI3qVMFrPnlLnMo08hOPuC6A1rm8SyZhaPqhObtHCRT1uaKEgrQTIZBsL2plOLJRoiZtpfnuW90GwpGC5WRP401eOR6U1Uw3YyT9ygORItuABPq9L2nPqsdDTgT7cutWYhQTuk\/4to0uuk2Ql0KbufH5wXG0NWhz8jF2AwV8SyicInl\/oMes5FI8U+FyqonBaWJwoChKM83QkuVqbDQBaox0yE= dimitar@ip-192-168-1-103.eu-central-1.compute.internal","private_key":null,"created_at":"2025-05-28T10:55:58.000000Z","updated_at":"2025-05-28T10:56:52.000000Z","uuid":"566059f0-3bb2-11f0-9fcc-a7d52929b05d","source_domain":"radibase.com"},{"id":3227,"name":"Dan","pub_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC1ZbSEqGMgIV9YZ8bWg5pteB1kXVIdD2jFFzfPXsSJlkP3PDo5e99iG\/4ACPOmfzi3EbGy6q8v+3eoFJaukoVDrq44DEHL1p8TZPjEsksxdE5xPfU12optUESFo5T5XwUYHtM36zrt1FbVoIuLcByX0jX+1c9L9lFPXVHD5D3hnlAITcSWCcDnzhfI\/60Zy4NwyUGbIm4rZijG68YZWiVy2fSftgljdZ0WF1J2LBZP2EAFF6GhEdn2B6f0VM8q4j7bNvpI6p9OyESlmoH1vwzPwxBcf8Eov+steKmXd2qo35ia1AfYa24lHzc6896\/1rYtzvEmXj3mm8xJ4AUAhhdKGtE\/hzAQNztveh0hNXWUEgbno3wpNoXaP4vH3YxaXdNlEUxSbCtqo2e6ewnaJD7d2+dqB02lWGhY+kzHoIRK\/DGR8Rd3pvRvitNDKRBiqlIyTmvodaExdmeiJ6NSOLGr3s3e5rOXAmXKHIc8M+3ZkXBsVoqNeZ6J61ToX40kt40= dan@ROG-Debian","private_key":null,"created_at":"2025-06-05T13:45:25.000000Z","updated_at":"2025-06-05T13:45:25.000000Z","uuid":"55ad0430-4213-11f0-a1c2-4ba7722e7811","source_domain":"radibase.com"},{"id":3258,"name":"ssh-key-ep-02","pub_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCxNjm9d8evtmekrMamGl63JrPTn3fn4OiT0UUPuMn\/WEhKWQJKd2AOKOdeDUCJG4IiRbD0M79lKTKPSJ5qWxiYlbbItzs2GZVtVmRa4ai7ttt3INGwS9KP4+P+bBX\/Of49kjNJn3Ifihzv6nHGoC47uiVEjqdxpQDrHxiVl91YZb+B1urLw0uRQ+b6dXftK8oWBLtxXxrTNFHlfQIIhpPA1fsfp49Pi9fKvgu1Ai82WPgbYtrCrE8+xmaMMITCCdP7raq2NwkC+mE2DALIaShyO6\/K6ZjardXx9ITWQZShX6TJUxFbKVc5jDGx5Ikg8lErYKYeH5jqMlClL3aa4xAufLjDy\/5sHmOq\/FdDHGkzfYYw4qZpvCbP1iAAFcxANG5gWBOEF6xMNESnn2pR8ZO4F2ekdIFT5oAkIq00NcbRGklFGi0KW6KVlOFYMo3yaW4U56jPQaBDGkHArWz0ky2k3Kehf5GT3TH45v97\/d568XHm7COMyjU79tpZDiWsYfYRPe2Eh7Cnkt7bKYmuMHw8xMIPD2jBEuttzoKf3RMpF\/ktTp1MylGkoX9olgV3u5nbY92o+RpUH54bT41nlRmnZWFDC9ZqE0jLmTXs82e1yfNYIAc+bPJfoKrDmPZkIj+0UbeCrPDmRLNdKrPKKLq55UDDPSODG0\/7tyjYJ+Xlgw== emil.parvanov@a1.at","private_key":null,"created_at":"2025-06-12T09:19:28.000000Z","updated_at":"2025-06-12T09:19:28.000000Z","uuid":"577585f0-476e-11f0-b1bd-e989770b556c","source_domain":"radibase.com"},{"id":3288,"name":"viki-ssh-key-01","pub_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCxZy6oRZS+AFU13Vc44I1m4Uc7ZMhQqqwsDPyFmIOFJIhjdAyFllGEMoYqhR6uzYGaaZZd7Rn4Up1gkn48BtVFmQCz2ojgjN\/\/6Z0pAks\/LY8V8c5mvsEzYPRRmpk5orz4wTyBM+OoEaUgnAMUY2qEoi7S4Pdj0wMaaJyJAZ7\/hI57nJ+Ylv8NUx397vylFXQ5YRTqXySXWlbVv+foJQB\/w1W0bF7HcGw8JQHhMx2KduOVOqSxlJE7gudkQDfuOi83ZyP5qsaC28shUsJI2z0Gubgq2sXhyfNnvukb+qHcA+IHfc6n+XOWAXsQcCgPu5oZ0Ed6nCfYzyo0weLyAUTXQHiiMt7b\/q7OlSuBT5X+igYaJDkx8mlr6Sd+4mBHxVUyMMixEybWO2yMPGcJIvGLkYss8DDXeFlSt5Xo3Jycm0v5Z85SIXMCPti5KjDJ9R2aCVKwg8Zm4p6XpqmjGFtG2q5ITdq\/yHhbEqME83Mmaej+b6BTSDSxZl\/LYNN4VOsG\/jnsFxBvt2qQMeYNAeIzT+y4jSw1D4GKyDYjk+uxmDedI5NvdxPs+KaKM3tEXmyummuCaq0HQrkY4XQlk\/\/YXLmCR5JENtDAer+3OGrMIcdJgPcKAriwoCpOmm+dALGDq7arUk6RnkZDjdLxl8RXpibPF0PeY9RymTDapPeEyw== viktoriya.v.petkova@gmail.com","private_key":null,"created_at":"2025-07-07T10:11:52.000000Z","updated_at":"2025-07-07T10:11:52.000000Z","uuid":"cde0e460-5b1a-11f0-940e-2bf0bfaec8b0","source_domain":"radibase.com"},{"id":3346,"name":"jump-devops1","pub_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC43trRQW05znFjCAqrx+Pzet7BGIkPVY3DSVpUAIWSEb7RCE+NiB7TubtNqt03GNlxkHhD5usTitHDtI7RUDn3rzTjTSunbjJ9Vh6ampz+eUHNu8JMQoq3TJVztSosTyok1RhDd4E0FpNnf6J9LYNeX6n5ys+fDbX0zCiEncjmTJh1Qh51vzsjM0xO4pfTMjgS0j6YFJh1vf3oRf3VqCfHyt8T\/nRlUy4kYgSD4aTo9wW1H8rW3iACZ39dar\/nK53uMYVYGarU54FZWwtgCLMjxpipsZrjN0WL8K+O2NFhieaYuAWGmuSdl6rV07WMNQQrD30u6RDpFwVZoAMfDthYyR0LLuxX\/\/8IVbfA8fryWJjxNnoHexHWoh873reIJtFNXFdScl+daH1siO6WfzAFG2B0cQrA40R+4s8NL6kyi+k6HZzD0n0eg5J+W2ktcyCTGnskaa8GFLQyFwwgZJBcGX2zh7YW1DXBjb4pQvc0qb5zuG3WazOf5nuzrFvDOwU= root@jump-devops1","private_key":null,"created_at":"2025-07-08T12:05:49.000000Z","updated_at":"2025-07-08T12:05:49.000000Z","uuid":"e330d800-5bf3-11f0-a726-1ba7fed32726","source_domain":"radibase.com"},{"id":3406,"name":"georgi_dimov","pub_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHuIdGjbr\/C1Ov\/T8UoODr9T2HMGrGSPm8NQrX2lSfNE georgi.dimov01@sap.com","private_key":null,"created_at":"2025-07-14T11:45:58.000000Z","updated_at":"2025-07-14T11:45:58.000000Z","uuid":"1bc6dbf0-60a8-11f0-ac9d-0f267247eb16","source_domain":"radibase.com"}],"error":null,"total":7,"can_create":true}
+[DEBUG] ====================
+Available options for SSH Key:
+  1) ssh-EP-test-01 (ID: 3136)
+  2) Dimitar Vanev - DevOps (ID: 3166)
+  3) Dan (ID: 3227)
+  4) ssh-key-ep-02 (ID: 3258)
+  5) viki-ssh-key-01 (ID: 3288)
+  6) jump-devops1 (ID: 3346)
+  7) georgi_dimov (ID: 3406)
+
+You can enter:
+  - Option number (1-7)
+  - Option ID or Code directly
+  - Option name (partial matching supported)
+Select ssh key: 7
+Selected: georgi_dimov
+✓ Set ssh_key_id: 3406
+
+Field 9/10: VM Image
+[DEBUG] === API REQUEST ===
+[DEBUG] Method: GET
+[DEBUG] URL: https://box.radibase.com/api/host/vm_images?limit=0&raw=1
+[DEBUG] Headers:
+[DEBUG]   Authorization: Bearer [REDACTED]
+[DEBUG]   Accept: application/json
+[DEBUG] ===================
+[DEBUG] === API RESPONSE ===
+[DEBUG] Status: 200 OK
+[DEBUG] Headers:
+[DEBUG]   X-Ratelimit-Limit: 60
+[DEBUG]   Pragma: no-cache
+[DEBUG]   Vary: Origin,Authorization
+[DEBUG]   X-Ratelimit-Remaining: 60
+[DEBUG]   Cache-Control: no-cache, private
+[DEBUG]   Cache-Control: max-age=0, no-store, no-cache, must-revalidate
+[DEBUG]   Content-Type: application/json
+[DEBUG]   Date: Tue, 22 Jul 2025 18:58:49 GMT
+[DEBUG]   Expires: Thu, 1 Jan 1970 00:00:00 GMT
+[DEBUG]   Server: Caddy
+[DEBUG]   Server: Apache/2.4.41 (Ubuntu)
+[DEBUG] Response Body: {"status":"ok","data":[{"id":1,"name":"Ubuntu 22.04","code":"ubuntu-22.04","file_name":"jammy-server-cloudimg-amd64.img","active":1,"created_at":"2023-03-19T18:20:16.000000Z","updated_at":"2023-03-19T18:20:16.000000Z"},{"id":3,"name":"Ubuntu 20.04","code":"ubuntu-20.04","file_name":"focal-server-cloudimg-amd64.img","active":1,"created_at":"2023-03-19T18:20:43.000000Z","updated_at":"2023-03-19T18:20:43.000000Z"},{"id":16,"name":"Debian 10","code":"debian-10","file_name":"debian-10-generic-amd64.raw","active":1,"created_at":"2023-11-11T11:17:50.000000Z","updated_at":"2023-11-11T11:17:50.000000Z"},{"id":17,"name":"Debian 11","code":"debian-11","file_name":"debian-11-generic-amd64.raw","active":1,"created_at":"2023-11-11T11:18:11.000000Z","updated_at":"2023-11-11T11:18:11.000000Z"},{"id":46,"name":"Debian 12","code":"debian-12","file_name":"debian-12-generic-amd64.raw","active":1,"created_at":"2023-11-11T11:18:31.000000Z","updated_at":"2023-11-11T11:18:31.000000Z"},{"id":48,"name":"Ubuntu 18.04","code":"ubuntu-18.04","file_name":"bionic-server-cloudimg-amd64.img","active":1,"created_at":"2023-11-17T17:28:29.000000Z","updated_at":"2023-11-17T17:28:29.000000Z"},{"id":76,"name":"Ubuntu 24.04","code":"ubuntu-24.04","file_name":"noble-server-cloudimg-amd64.img","active":1,"created_at":"2024-05-16T16:21:12.000000Z","updated_at":"2024-05-16T18:54:25.000000Z"}],"error":null,"total":7,"can_create":false}
+[DEBUG] ====================
+Available options for VM Image:
+  1) Ubuntu 22.04 (ID: 1, Code: ubuntu-22.04)
+  2) Ubuntu 20.04 (ID: 3, Code: ubuntu-20.04)
+  3) Debian 10 (ID: 16, Code: debian-10)
+  4) Debian 11 (ID: 17, Code: debian-11)
+  5) Debian 12 (ID: 46, Code: debian-12)
+  6) Ubuntu 18.04 (ID: 48, Code: ubuntu-18.04)
+  7) Ubuntu 24.04 (ID: 76, Code: ubuntu-24.04)
+
+You can enter:
+  - Option number (1-7)
+  - Option ID or Code directly
+  - Option name (partial matching supported)
+Select vm image: 1
+Selected: Ubuntu 22.04
+✓ Set vm_image_id: ubuntu-22.04
+
+Field 10/10: VPC
+[DEBUG] === API REQUEST ===
+[DEBUG] Method: GET
+[DEBUG] URL: https://box.radibase.com/api/host/vpcs?limit=0&raw=1
+[DEBUG] Headers:
+[DEBUG]   Authorization: Bearer [REDACTED]
+[DEBUG]   Accept: application/json
+[DEBUG] ===================
+[DEBUG] === API RESPONSE ===
+[DEBUG] Status: 200 OK
+[DEBUG] Headers:
+[DEBUG]   X-Ratelimit-Limit: 60
+[DEBUG]   X-Ratelimit-Remaining: 60
+[DEBUG]   Cache-Control: no-cache, private
+[DEBUG]   Cache-Control: max-age=0, no-store, no-cache, must-revalidate
+[DEBUG]   Expires: Thu, 1 Jan 1970 00:00:00 GMT
+[DEBUG]   Server: Caddy
+[DEBUG]   Server: Apache/2.4.41 (Ubuntu)
+[DEBUG]   Content-Type: application/json
+[DEBUG]   Date: Tue, 22 Jul 2025 18:58:57 GMT
+[DEBUG]   Pragma: no-cache
+[DEBUG]   Vary: Origin,Authorization
+[DEBUG] Response Body: {"status":"ok","data":[{"id":2,"name":"RDB Bulgaria","code":"rdb","active":1,"created_at":"2023-01-15T18:36:15.000000Z","updated_at":"2024-10-28T11:11:20.000000Z","uuid":"8f9ae220-9502-11ed-8fc5-93f8b1a3cc02","source_domain":"radibase.com","cloud_zone_id":1,"start_net":null,"end_net":null,"cloud_zone_name":"Bulgaria 1","cloud_provider_id":121},{"id":32,"name":"RDB Netherlands","code":"rdb-ams","active":1,"created_at":"2023-05-11T15:33:48.000000Z","updated_at":"2024-10-28T11:12:34.000000Z","uuid":"35ed6af0-f011-11ed-ab37-89376351b34c","source_domain":"radibase.com","cloud_zone_id":2,"start_net":null,"end_net":null,"cloud_zone_name":"Netherlands 1","cloud_provider_id":121}],"error":null,"total":2,"can_create":false}
+[DEBUG] ====================
+Available options for VPC:
+  1) RDB Bulgaria (ID: 2, Code: rdb)
+  2) RDB Netherlands (ID: 32, Code: rdb-ams)
+
+You can enter:
+  - Option number (1-2)
+  - Option ID or Code directly
+  - Option name (partial matching supported)
+Select vpc: rdb
+Selected: RDB Bulgaria
+✓ Set vpc_id: rdb

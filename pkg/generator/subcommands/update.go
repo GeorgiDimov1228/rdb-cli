@@ -7,6 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 	"rdb-cli/pkg/formatter"
+	"rdb-cli/pkg/interactive"
 	"rdb-cli/pkg/parser"
 	"rdb-cli/pkg/validation"
 )
@@ -31,29 +32,45 @@ func (g *UpdateGenerator) AddSubcommand(parentCmd *cobra.Command, formName strin
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			id := args[0]
-			data := make(map[string]interface{})
+			var data map[string]interface{}
+			var err error
 
-			// Collect data from flags
-			for code, field := range formDef.EditFields {
-				switch field.Type {
-				case "text", "textarea", "email", "url", "number":
-					if value, _ := cmd.Flags().GetString(code); value != "" {
-						data[code] = value
-					}
-				case "checkbox":
-					if cmd.Flags().Changed(code) {
-						value, _ := cmd.Flags().GetBool(code)
-						data[code] = value
-					}
-				case "select", "dependentselect":
-					if value, _ := cmd.Flags().GetString(code); value != "" {
-						data[code] = value
+			// Check if interactive mode is enabled
+			isInteractive, _ := cmd.Flags().GetBool("interactive")
+
+			if isInteractive {
+				// Use interactive prompting
+				prompter := interactive.NewPrompterWithClient(g.APIClient)
+				data, err = prompter.PromptForUpdateFields(formDef)
+				if err != nil {
+					return fmt.Errorf("interactive prompting failed: %w", err)
+				}
+			} else {
+				// Use traditional flag-based approach
+				data = make(map[string]interface{})
+
+				// Collect data from flags
+				for code, field := range formDef.EditFields {
+					switch field.Type {
+					case "text", "textarea", "email", "url", "number":
+						if value, _ := cmd.Flags().GetString(code); value != "" {
+							data[code] = value
+						}
+					case "checkbox":
+						if cmd.Flags().Changed(code) {
+							value, _ := cmd.Flags().GetBool(code)
+							data[code] = value
+						}
+					case "select", "dependentselect":
+						if value, _ := cmd.Flags().GetString(code); value != "" {
+							data[code] = value
+						}
 					}
 				}
-			}
 
-			if len(data) == 0 {
-				return fmt.Errorf("no fields to update")
+				if len(data) == 0 {
+					return fmt.Errorf("no fields to update")
+				}
 			}
 
 			// Validate data using form definition
@@ -119,6 +136,9 @@ func (g *UpdateGenerator) AddSubcommand(parentCmd *cobra.Command, formName strin
 			updateCmd.Flags().String(code, "", description)
 		}
 	}
+
+	// Add interactive flag
+	updateCmd.Flags().Bool("interactive", false, "Use interactive prompting for field values")
 
 	parentCmd.AddCommand(updateCmd)
 }
