@@ -1,0 +1,191 @@
+package config
+
+import (
+	"fmt"
+	"os"
+
+	"gopkg.in/yaml.v3"
+)
+
+// Config represents the application configuration
+type Config struct {
+	API    APIConfig    `json:"api" yaml:"api"`
+	Output OutputConfig `json:"output" yaml:"output"`
+	SSH    SSHConfig    `json:"ssh" yaml:"ssh"`
+	Debug  DebugConfig  `json:"debug" yaml:"debug"`
+}
+
+// APIConfig represents API configuration
+type APIConfig struct {
+	BaseURL     string `json:"base_url" yaml:"base_url"`
+	BearerToken string `json:"bearer_token" yaml:"bearer_token"`
+}
+
+// OutputConfig represents output configuration
+type OutputConfig struct {
+	Format string `json:"format" yaml:"format"`
+	Colors bool   `json:"colors" yaml:"colors"`
+}
+
+// SSHConfig represents SSH key configuration
+type SSHConfig struct {
+	PublicKeyPath  string `json:"public_key_path" yaml:"public_key_path"`
+	PrivateKeyPath string `json:"private_key_path" yaml:"private_key_path"`
+}
+
+// DebugConfig represents debug configuration
+type DebugConfig struct {
+	Enabled bool `json:"enabled" yaml:"enabled"`
+}
+
+// LoadConfig loads configuration from YAML file, with environment variable overrides
+func LoadConfig() *Config {
+	config := &Config{}
+	
+	// Try to load from config.yaml in the current directory
+	configPath := "config.yaml"
+	if data, err := os.ReadFile(configPath); err == nil {
+		if err := yaml.Unmarshal(data, config); err != nil {
+			fmt.Printf("Warning: failed to parse %s: %v\n", configPath, err)
+		}
+	}
+	
+	// Set defaults if config is empty
+	if config.API.BaseURL == "" {
+		config.API.BaseURL = "https://box.radibase.com"
+	}
+	if config.Output.Format == "" {
+		config.Output.Format = "table"
+	}
+	if config.SSH.PublicKeyPath == "" {
+		config.SSH.PublicKeyPath = detectSSHPublicKey()
+	}
+	if config.SSH.PrivateKeyPath == "" {
+		config.SSH.PrivateKeyPath = detectSSHPrivateKey()
+	}
+
+	// Override with environment variables if present
+	if baseURL := os.Getenv("RDB_API_BASE_URL"); baseURL != "" {
+		config.API.BaseURL = baseURL
+	}
+
+	if bearerToken := os.Getenv("RDB_API_BEARER_TOKEN"); bearerToken != "" {
+		config.API.BearerToken = bearerToken
+	}
+
+	if format := os.Getenv("RDB_OUTPUT_FORMAT"); format != "" {
+		config.Output.Format = format
+	}
+
+	if publicKeyPath := os.Getenv("RDB_SSH_PUBLIC_KEY_PATH"); publicKeyPath != "" {
+		config.SSH.PublicKeyPath = publicKeyPath
+	}
+
+	if privateKeyPath := os.Getenv("RDB_SSH_PRIVATE_KEY_PATH"); privateKeyPath != "" {
+		config.SSH.PrivateKeyPath = privateKeyPath
+	}
+
+	// Check debug environment variable
+	if debugEnabled := os.Getenv("RDB_DEBUG"); debugEnabled == "true" || debugEnabled == "1" {
+		config.Debug.Enabled = true
+	}
+
+	return config
+}
+
+// ValidateConfig validates the configuration
+func (c *Config) ValidateConfig() error {
+	if c.API.BaseURL == "" {
+		return fmt.Errorf("API base URL is required")
+	}
+
+	if c.API.BearerToken == "" {
+		return fmt.Errorf("API bearer token is required. Set RDB_API_BEARER_TOKEN environment variable or add it to config.yaml")
+	}
+
+	if c.Output.Format != "table" && c.Output.Format != "json" {
+		return fmt.Errorf("invalid output format: %s (supported: table, json)", c.Output.Format)
+	}
+
+	return nil
+}
+
+// DebugPrintf prints debug messages if debug mode is enabled
+func (c *Config) DebugPrintf(format string, args ...interface{}) {
+	if c.Debug.Enabled {
+		fmt.Printf("[DEBUG] "+format, args...)
+	}
+}
+
+// GetPublicKey reads and returns the SSH public key
+func (c *Config) GetPublicKey() (string, error) {
+	expandedPath := expandPath(c.SSH.PublicKeyPath)
+	pubKeyBytes, err := os.ReadFile(expandedPath)
+	if err != nil {
+		return "", fmt.Errorf("failed to read public key from %s: %v", expandedPath, err)
+	}
+	return string(pubKeyBytes), nil
+}
+
+// expandPath expands ~ to home directory
+func expandPath(path string) string {
+	if len(path) >= 2 && path[:2] == "~/" {
+		homeDir, _ := os.UserHomeDir()
+		return homeDir + path[1:]
+	}
+	return path
+}
+
+// detectSSHPublicKey finds the first available SSH public key
+func detectSSHPublicKey() string {
+	homeDir, err := os.UserHomeDir()
+	if err != nil {
+		return "~/.ssh/id_rsa.pub"
+	}
+	
+	// Try common SSH key types in order of preference (newer/more secure first)
+	keyTypes := []string{
+		"id_ed25519.pub",
+		"id_ecdsa.pub", 
+		"id_rsa.pub",
+		"id_dsa.pub",
+	}
+	
+	sshDir := homeDir + "/.ssh"
+	for _, keyType := range keyTypes {
+		keyPath := sshDir + "/" + keyType
+		if _, err := os.Stat(keyPath); err == nil {
+			return "~/.ssh/" + keyType
+		}
+	}
+	
+	// Default to ed25519 if nothing found (most secure)
+	return "~/.ssh/id_ed25519.pub"
+}
+
+// detectSSHPrivateKey finds the corresponding private key
+func detectSSHPrivateKey() string {
+	homeDir, err := os.UserHomeDir()
+	if err != nil {
+		return "~/.ssh/id_rsa"
+	}
+	
+	// Try common SSH key types in order of preference
+	keyTypes := []string{
+		"id_ed25519",
+		"id_ecdsa",
+		"id_rsa", 
+		"id_dsa",
+	}
+	
+	sshDir := homeDir + "/.ssh"
+	for _, keyType := range keyTypes {
+		keyPath := sshDir + "/" + keyType
+		if _, err := os.Stat(keyPath); err == nil {
+			return "~/.ssh/" + keyType
+		}
+	}
+	
+	// Default to ed25519 if nothing found
+	return "~/.ssh/id_ed25519"
+}
