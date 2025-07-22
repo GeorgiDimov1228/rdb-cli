@@ -3,10 +3,11 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/spf13/cobra"
 	"rdb-cli/pkg/api"
 	"rdb-cli/pkg/docs"
 	"rdb-cli/pkg/modules/rdb"
+
+	"github.com/spf13/cobra"
 )
 
 // docsCmd represents the docs command
@@ -42,28 +43,28 @@ with links to all resources and usage examples.`,
 		resource, _ := cmd.Flags().GetString("resource")
 		includeExamples, _ := cmd.Flags().GetBool("examples")
 		includeActions, _ := cmd.Flags().GetBool("actions")
-		
+
 		// Validate configuration
 		if err := cfg.ValidateConfig(); err != nil {
 			return fmt.Errorf("configuration error: %w", err)
 		}
-		
+
 		// Create API client and RDB module
 		apiClient := api.NewClient(cfg.API.BaseURL, cfg.API.BearerToken)
 		rdbModule := rdb.NewModule(apiClient)
-		
+
 		// Create documentation generator
 		docGen := docs.NewGenerator(rdbModule)
-		
+
 		// Generate documentation
 		opts := docs.GenerateOptions{
 			OutputDir:       outputDir,
-			Format:         "markdown",
-			Resource:       resource,
+			Format:          "markdown",
+			Resource:        resource,
 			IncludeExamples: includeExamples,
 			IncludeActions:  includeActions,
 		}
-		
+
 		return docGen.GenerateAll(opts)
 	},
 }
@@ -78,7 +79,7 @@ This is a future enhancement that will allow converting the markdown
 documentation to other formats for web publishing or distribution.`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		format, _ := cmd.Flags().GetString("format")
-		
+
 		switch format {
 		case "html":
 			return fmt.Errorf("HTML export not yet implemented - coming soon!")
@@ -93,17 +94,17 @@ documentation to other formats for web publishing or distribution.`,
 func init() {
 	// Add docs command to root
 	rootCmd.AddCommand(docsCmd)
-	
+
 	// Add subcommands
 	docsCmd.AddCommand(generateCmd)
 	docsCmd.AddCommand(exportCmd)
-	
+
 	// Generate command flags
 	generateCmd.Flags().StringP("output", "o", "./docs", "Output directory for documentation")
 	generateCmd.Flags().StringP("resource", "r", "", "Generate docs for specific resource only")
 	generateCmd.Flags().Bool("examples", true, "Include usage examples")
 	generateCmd.Flags().Bool("actions", true, "Include action commands")
-	
+
 	// Export command flags
 	exportCmd.Flags().StringP("format", "f", "html", "Export format (html, pdf)")
 	exportCmd.Flags().StringP("input", "i", "./docs", "Input directory containing markdown files")
