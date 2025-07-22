@@ -329,9 +329,9 @@ func (of *OptionsFetcher) resolveUserInput(input string, options []Option) *Opti
 	
 	inputLower := strings.ToLower(input)
 	
-	// Try exact match with ID or Code
+	// Try exact match with Code only (no longer accept ID)
 	for _, option := range options {
-		if strings.EqualFold(option.ID, input) || strings.EqualFold(option.Code, input) {
+		if strings.EqualFold(option.Code, input) {
 			return &option
 		}
 	}
