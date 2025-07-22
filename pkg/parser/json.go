@@ -83,41 +83,11 @@ func LoadAllFormDefinitions(formsDir string) (map[string]*FormDefinition, error)
 	return forms, nil
 }
 
-// GetResourceName extracts the resource name from form definition
-func (f *FormDefinition) GetResourceName() string {
-	if f.Item.Code != "" {
-		return f.Item.Code
-	}
-	return f.Form.Code
-}
 
-// GetResourceNamePlural extracts the plural resource name from form definition
-func (f *FormDefinition) GetResourceNamePlural() string {
-	return f.Form.Code
-}
 
 // GetAPIBase returns the base API URL for this resource
 func (f *FormDefinition) GetAPIBase() string {
 	return f.URLs.Base
-}
-
-// GetRequiredFields returns fields that are required for creation
-func (f *FormDefinition) GetRequiredFields() []string {
-	var required []string
-
-	for _, field := range f.EditFields {
-		if field.Validation == "required" {
-			required = append(required, field.Code)
-		}
-	}
-
-	return required
-}
-
-// GetFieldByCode returns a field by its code from edit fields
-func (f *FormDefinition) GetFieldByCode(code string) (*Field, bool) {
-	field, exists := f.EditFields[code]
-	return &field, exists
 }
 
 // GetActions returns all available actions for this resource
@@ -139,12 +109,6 @@ func (f *FormDefinition) GetActions() map[string]Action {
 	}
 
 	return actions
-}
-
-// IsValidField checks if a field code is valid for this form
-func (f *FormDefinition) IsValidField(code string) bool {
-	_, exists := f.EditFields[code]
-	return exists
 }
 
 // applyFormInheritance applies inheritance for client forms

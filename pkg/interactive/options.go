@@ -43,98 +43,6 @@ func (of *OptionsFetcher) FetchOptions(field parser.Field) ([]Option, error) {
 	return nil, fmt.Errorf("no options available for field %s", field.Code)
 }
 
-// FetchDependentOptions fetches options for a dependent field based on parent field values
-func (of *OptionsFetcher) FetchDependentOptions(field parser.Field, parentValues map[string]string) ([]Option, error) {
-	// Handle static options from field.Map first
-	if len(field.Map) > 0 {
-		return of.parseStaticOptions(field.Map), nil
-	}
-
-	// For dependent fields, we need to look for the dependent_function and dependent_helper
-	// Since dependent fields don't have their own init_function, we need to find the parent field
-	// that has the dependent information pointing to this field
-	
-	// This is a limitation of the current approach - we'd need access to all fields
-	// to find which parent field has dependent info for this field
-	return nil, fmt.Errorf("dependent field resolution not fully implemented for %s", field.Code)
-}
-
-// ResolveValue resolves a user input value to the API value for a field
-// Returns the original value if it's already valid or if resolution fails
-func (of *OptionsFetcher) ResolveValue(field parser.Field, userInput string) string {
-	if userInput == "" {
-		return userInput
-	}
-
-	// For non-select fields, return as-is
-	if field.Type != "select" && field.Type != "dependentselect" {
-		return userInput
-	}
-
-	// Try to fetch options for this field
-	options, err := of.FetchOptions(field)
-	if err != nil || len(options) == 0 {
-		// If we can't fetch options, return the original value
-		return userInput
-	}
-
-	// Try to resolve the input using the same logic as interactive mode
-	if resolved := of.resolveUserInput(userInput, options); resolved != nil {
-		// Return the code if available, otherwise the ID
-		if resolved.Code != "" {
-			return resolved.Code
-		}
-		return resolved.ID
-	}
-
-	// If resolution failed, return the original value
-	return userInput
-}
-
-// ResolveResourceID resolves a user input to a resource ID for operations like delete/view
-// This looks for a primary field that can be used to identify the resource
-func (of *OptionsFetcher) ResolveResourceID(formDef *parser.FormDefinition, userInput string) string {
-	if userInput == "" {
-		return userInput
-	}
-
-	// Try to find a primary identifier field (usually id, code, name, etc.)
-	var primaryField *parser.Field
-	
-	// Look for common primary fields in list/view fields
-	for _, field := range formDef.ListFields {
-		if field.Code == "id" || field.Code == "code" || field.Code == "name" {
-			primaryField = &field
-			break
-		}
-	}
-	
-	// If no primary field found in list fields, check view fields
-	if primaryField == nil {
-		for _, field := range formDef.ViewFields {
-			if field.Code == "id" || field.Code == "code" || field.Code == "name" {
-				primaryField = &field
-				break
-			}
-		}
-	}
-	
-	// If we can't find a suitable field, return the original input
-	if primaryField == nil {
-		return userInput
-	}
-	
-	// For select fields, try to resolve using options
-	if primaryField.Type == "select" || primaryField.Type == "dependentselect" {
-		if resolved := of.ResolveValue(*primaryField, userInput); resolved != userInput {
-			return resolved
-		}
-	}
-	
-	// For other cases, return the original input (it might already be correct)
-	return userInput
-}
-
 // parseStaticOptions parses static options from field.Map
 func (of *OptionsFetcher) parseStaticOptions(fieldMap map[string]interface{}) []Option {
 	var options []Option
@@ -219,7 +127,15 @@ func (of *OptionsFetcher) extractResourceName(initFunction string) string {
 	middle = strings.TrimSuffix(middle, "Options")
 
 	// Convert CamelCase to snake_case and make plural
-	snakeCased := of.camelToSnake(middle)
+	// Inline camelToSnake conversion
+	var result []rune
+	for i, r := range middle {
+		if i > 0 && r >= 'A' && r <= 'Z' {
+			result = append(result, '_')
+		}
+		result = append(result, r)
+	}
+	snakeCased := strings.ToLower(string(result))
 	
 	// Make plural - improved pluralization rules
 	if strings.HasSuffix(snakeCased, "y") && !strings.HasSuffix(snakeCased, "ey") {
@@ -231,19 +147,6 @@ func (of *OptionsFetcher) extractResourceName(initFunction string) string {
 	}
 }
 
-// camelToSnake converts CamelCase to snake_case
-func (of *OptionsFetcher) camelToSnake(str string) string {
-	var result []rune
-	
-	for i, r := range str {
-		if i > 0 && r >= 'A' && r <= 'Z' {
-			result = append(result, '_')
-		}
-		result = append(result, r)
-	}
-	
-	return strings.ToLower(string(result))
-}
 
 // parseAPIResponse parses the API response data into options
 func (of *OptionsFetcher) parseAPIResponse(data interface{}) ([]Option, error) {
