@@ -5,13 +5,13 @@ RDB CLI is a **schema-driven CLI** managing Radibase cloud infrastructure with *
 ## Setup
 
 ```bash
-# 1. Download binary (choose your method)
-# Option A: Direct download
+# 1. Get binary
+
 curl -L https://releases.example.com/rdb-cli/latest/rdb-linux -o rdb && chmod +x rdb
 
-# Option B: GitHub releases  
 gh release download --repo your-org/rdb-cli --pattern "rdb-*" && chmod +x rdb-*
 
+make build 
 # 2. Set auth token (REQUIRED)
 export RDB_API_BEARER_TOKEN="your_token_here"
 
