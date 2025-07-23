@@ -108,3 +108,42 @@ Explore: `user`, `role`, `database`, `network`, `load_balancer`, `vm`, `vpc`, et
 Each follows the same pattern: `list` → `view/update/delete ID` → `actions ID`
 
 **Core Principle**: The ID in the first column of any `list` command is what you use for all other operations.
+
+
+## Interactive Mode for Creation
+
+Interactive mode provides guided prompts for resource creation with flexible selection methods:
+  - Select by option number (1-n)
+  - Enter option code directly
+  - Use partial name matching
+
+The interactive mode supports **smart partial matching** for all options. Simply type part of the option name instead of selecting numbers.
+
+### Quick Reference
+
+| Category | Examples | Partial Matches |
+|----------|----------|-----------------|
+| **VPC** | RDB Netherlands, RDB Bulgaria | `netherlands`, `rdb`, `bulgaria`, `bulg` |
+| **Network Interface** | Telehouse 1, Amsterdam 1, rdb-anycast-1 | `telehouse`, `amsterdam`, `anycast`, `test-ep` |
+| **Cloud Provider** | Radibase | `radibase`, `radi`, `base` |
+| **Regions** | Sofia, Amsterdam, Falkenstein | `sofia`, `amsterdam`, `falken` |
+| **Products** | Z1-1CPU-1RAM-25SSD-SOF1 | `z1`, `1cpu`, `1ram`, `sof1` |
+| **VM Images** | Ubuntu 22.04, Debian 11 | `ubuntu`, `debian`, `22`, `24.04` |
+| **SSH Keys** | Dimitar Vanev - DevOps, Dan | `devops`, `dan`, `georgi` |
+| **Data Centers** | SOF1, AMS1, FSN1 | `sof1`, `ams1`, `fsn1` |
+
+### Usage Examples
+
+```bash
+# Instead of selecting option numbers, type partial matches:
+VPC: netherlands          # Matches "RDB Netherlands"
+Image: ubuntu 24         # Matches "Ubuntu 24.04"
+SSH Key: devops          # Matches "Dimitar Vanev - DevOps"
+Region: amsterdam        # Matches first Amsterdam option
+Product: z1 1cpu         # Matches "Z1-1CPU-1RAM-25SSD-*"
+```
+
+**Notes:**
+- Matching is **case-insensitive** (`ubuntu` = `UBUNTU` = `Ubuntu`)
+- Use **space-separated keywords** for better matching (`ubuntu 24`, `z1 1cpu`)
+- First match wins when multiple options contain your keywords
