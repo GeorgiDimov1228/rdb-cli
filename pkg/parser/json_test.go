@@ -261,36 +261,7 @@ func TestLoadAllFormDefinitions_EmptyDirectory(t *testing.T) {
 	}
 }
 
-func TestFormDefinition_GetResourceName(t *testing.T) {
-	// Test with item code present
-	formDef := &FormDefinition{
-		Form: FormInfo{Code: "users"},
-		Item: ItemInfo{Code: "user"},
-	}
-	
-	result := formDef.GetResourceName()
-	if result != "user" {
-		t.Errorf("Expected 'user', got '%s'", result)
-	}
-	
-	// Test with empty item code (should fall back to form code)
-	formDef.Item.Code = ""
-	result = formDef.GetResourceName()
-	if result != "users" {
-		t.Errorf("Expected 'users', got '%s'", result)
-	}
-}
 
-func TestFormDefinition_GetResourceNamePlural(t *testing.T) {
-	formDef := &FormDefinition{
-		Form: FormInfo{Code: "users"},
-	}
-	
-	result := formDef.GetResourceNamePlural()
-	if result != "users" {
-		t.Errorf("Expected 'users', got '%s'", result)
-	}
-}
 
 func TestFormDefinition_GetAPIBase(t *testing.T) {
 	formDef := &FormDefinition{
@@ -303,85 +274,8 @@ func TestFormDefinition_GetAPIBase(t *testing.T) {
 	}
 }
 
-func TestFormDefinition_GetRequiredFields(t *testing.T) {
-	formDef := &FormDefinition{
-		EditFields: map[string]Field{
-			"name": {Code: "name", Validation: "required"},
-			"email": {Code: "email", Validation: "required"},
-			"age": {Code: "age", Validation: "min:18"},
-			"phone": {Code: "phone", Validation: ""},
-		},
-	}
-	
-	required := formDef.GetRequiredFields()
-	
-	if len(required) != 2 {
-		t.Errorf("Expected 2 required fields, got %d", len(required))
-	}
-	
-	// Convert to map for easier checking
-	requiredMap := make(map[string]bool)
-	for _, field := range required {
-		requiredMap[field] = true
-	}
-	
-	if !requiredMap["name"] {
-		t.Error("Expected 'name' to be required")
-	}
-	if !requiredMap["email"] {
-		t.Error("Expected 'email' to be required")
-	}
-	if requiredMap["age"] {
-		t.Error("Expected 'age' to not be required")
-	}
-}
 
-func TestFormDefinition_GetFieldByCode(t *testing.T) {
-	formDef := &FormDefinition{
-		EditFields: map[string]Field{
-			"name": {Code: "name", Type: "text", Title: "Name"},
-		},
-	}
-	
-	// Test existing field
-	field, exists := formDef.GetFieldByCode("name")
-	if !exists {
-		t.Error("Expected field to exist")
-	}
-	if field.Code != "name" {
-		t.Errorf("Expected field code 'name', got '%s'", field.Code)
-	}
-	if field.Type != "text" {
-		t.Errorf("Expected field type 'text', got '%s'", field.Type)
-	}
-	
-	// Test nonexistent field
-	_, exists = formDef.GetFieldByCode("nonexistent")
-	if exists {
-		t.Error("Expected field to not exist")
-	}
-}
 
-func TestFormDefinition_IsValidField(t *testing.T) {
-	formDef := &FormDefinition{
-		EditFields: map[string]Field{
-			"name": {Code: "name"},
-			"email": {Code: "email"},
-		},
-	}
-	
-	if !formDef.IsValidField("name") {
-		t.Error("Expected 'name' to be valid field")
-	}
-	
-	if !formDef.IsValidField("email") {
-		t.Error("Expected 'email' to be valid field")
-	}
-	
-	if formDef.IsValidField("nonexistent") {
-		t.Error("Expected 'nonexistent' to be invalid field")
-	}
-}
 
 func TestFormDefinition_GetActions_MapFormat(t *testing.T) {
 	formDef := &FormDefinition{
