@@ -19,11 +19,20 @@ func NewClient(baseURL, bearerToken string) *Client {
 
 // NewClientWithConfig creates a new API client with provided config
 func NewClientWithConfig(baseURL, bearerToken string, cfg *config.Config) *Client {
+	// Create optimized HTTP transport with connection pooling
+	transport := &http.Transport{
+		MaxIdleConns:        20,             // Increase from default 100
+		MaxIdleConnsPerHost: 10,             // Increase from default 2
+		IdleConnTimeout:     90 * time.Second, // Default is 90s
+		DisableCompression:  false,          // Enable compression for better performance
+	}
+
 	return &Client{
 		BaseURL:     strings.TrimRight(baseURL, "/"),
 		BearerToken: bearerToken,
 		HTTPClient: &http.Client{
-			Timeout: 30 * time.Second,
+			Transport: transport,
+			Timeout:   10 * time.Second, // Reduced from 30s to 10s
 		},
 		Config: cfg,
 	}

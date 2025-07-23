@@ -8,36 +8,9 @@ import (
 	"strings"
 )
 
-// LoadFormDefinition loads a form definition from a JSON file
+// LoadFormDefinition loads a form definition from a JSON file with caching
 func LoadFormDefinition(filePath string) (*FormDefinition, error) {
-	data, err := os.ReadFile(filePath)
-	if err != nil {
-		return nil, fmt.Errorf("failed to read file %s: %w", filePath, err)
-	}
-
-	var formDef FormDefinition
-	if err := json.Unmarshal(data, &formDef); err != nil {
-		return nil, fmt.Errorf("failed to parse JSON from %s: %w", filePath, err)
-	}
-
-	// Initialize empty maps if they are nil
-	if formDef.EditFields == nil {
-		formDef.EditFields = make(map[string]Field)
-	}
-	if formDef.FilterFields == nil {
-		formDef.FilterFields = make(map[string]Field)
-	}
-	if formDef.ListFields == nil {
-		formDef.ListFields = make(map[string]Field)
-	}
-	if formDef.ViewFields == nil {
-		formDef.ViewFields = make(map[string]Field)
-	}
-	if formDef.QuickFields == nil {
-		formDef.QuickFields = make(map[string]QuickField)
-	}
-
-	return &formDef, nil
+	return LoadFormDefinitionCached(filePath)
 }
 
 // LoadAllFormDefinitions loads all form definitions from a directory

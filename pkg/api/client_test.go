@@ -28,8 +28,8 @@ func TestNewClient(t *testing.T) {
 		t.Error("Expected HTTPClient to be initialized")
 	}
 
-	if client.HTTPClient.Timeout != 30*time.Second {
-		t.Errorf("Expected timeout 30s, got %v", client.HTTPClient.Timeout)
+	if client.HTTPClient.Timeout != 10*time.Second {
+		t.Errorf("Expected timeout 10s, got %v", client.HTTPClient.Timeout)
 	}
 }
 

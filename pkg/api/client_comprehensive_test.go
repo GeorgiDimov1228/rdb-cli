@@ -60,8 +60,8 @@ func testClientConstruction(t *testing.T) {
 			t.Errorf("Expected BearerToken to be 'token123', got '%s'", client.BearerToken)
 		}
 		
-		if client.HTTPClient.Timeout != 30*time.Second {
-			t.Errorf("Expected timeout to be 30s, got %v", client.HTTPClient.Timeout)
+		if client.HTTPClient.Timeout != 10*time.Second {
+			t.Errorf("Expected timeout to be 10s, got %v", client.HTTPClient.Timeout)
 		}
 	})
 	
