@@ -3,27 +3,27 @@
 
 api:
   # Base URL for the RDB API
-  base_url: "https://api.radibase.com"
+  base_url: "https://box.radibase.com/api"
   
   # Bearer token for authentication
-  # You can also set this via the RDB_API_BEARER_TOKEN environment variable
+  # IMPORTANT: Set this via RDB_API_BEARER_TOKEN environment variable for security
   bearer_token: "your-bearer-token-here"
   
-  # Request timeout (optional)
-  timeout: "30s"
-
 output:
   # Default output format: table or json
   format: "table"
-  
-  # Enable colored output
-  colors: true
 
-# Module-specific configuration
-modules:
-  rdb:
-    # Path to the forms directory (relative to CLI binary)
-    forms_path: "modules/rdb/rdb-host-resources/forms/"
-    
-    # Default pagination settings
-    default_page_size: 10
+# SSH key configuration for VM provisioning
+ssh:
+  # Path to SSH public key (leave empty for auto-detection: ed25519 > ecdsa > rsa > dsa)
+  # Auto-detection works on Linux, macOS, Windows (WSL/Git Bash)
+  public_key_path: ""
+  
+  # Path to SSH private key (leave empty for auto-detection)
+  private_key_path: ""
+
+# Debug configuration
+debug:
+  # Enable debug output (can also be set via --debug flag or RDB_DEBUG environment variable)
+  enabled: false
+

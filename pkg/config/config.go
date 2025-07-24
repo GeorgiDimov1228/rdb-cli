@@ -24,7 +24,6 @@ type APIConfig struct {
 // OutputConfig represents output configuration
 type OutputConfig struct {
 	Format string `json:"format" yaml:"format"`
-	Colors bool   `json:"colors" yaml:"colors"`
 }
 
 // SSHConfig represents SSH key configuration

@@ -60,7 +60,6 @@ api:
   bearer_token: "test-token"
 output:
   format: "json"
-  colors: true
 ssh:
   public_key_path: "/test/path/id_rsa.pub"
   private_key_path: "/test/path/id_rsa"
@@ -88,9 +87,6 @@ debug:
 		t.Errorf("Expected output format from YAML 'json', got '%s'", config.Output.Format)
 	}
 	
-	if !config.Output.Colors {
-		t.Error("Expected colors to be enabled from YAML")
-	}
 	
 	if config.SSH.PublicKeyPath != "/test/path/id_rsa.pub" {
 		t.Errorf("Expected SSH public key path from YAML '/test/path/id_rsa.pub', got '%s'", config.SSH.PublicKeyPath)

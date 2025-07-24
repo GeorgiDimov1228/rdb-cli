@@ -25,8 +25,7 @@ This command creates markdown documentation files that include:
 Examples:
   rdb docs generate                    # Generate all documentation
   rdb docs generate --resource vm      # Generate docs for specific resource
-  rdb docs generate --output ./output # Specify output directory
-  rdb docs export --format html       # Export as HTML (future feature)`,
+  rdb docs generate --output ./output # Specify output directory`,
 }
 
 // generateCmd represents the generate command
