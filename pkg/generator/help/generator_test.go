@@ -119,7 +119,7 @@ func TestGenerateResourceHelpText_Examples(t *testing.T) {
 	gen := NewGenerator()
 	formDef := createTestFormDef()
 	
-	opts := HelpOptions{Examples: true}
+	opts := HelpOptions{Verbose: true}
 	helpText := gen.GenerateResourceHelpText(formDef, opts, "test_vm")
 	
 	// Should contain documentation reference since examples are requested
