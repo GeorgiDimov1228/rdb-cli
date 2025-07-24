@@ -41,11 +41,18 @@ type DebugConfig struct {
 func LoadConfig() *Config {
 	config := &Config{}
 	
-	// Try to load from config.yaml in the current directory
-	configPath := "config.yaml"
-	if data, err := os.ReadFile(configPath); err == nil {
-		if err := yaml.Unmarshal(data, config); err != nil {
-			fmt.Printf("Warning: failed to parse %s: %v\n", configPath, err)
+	// Try to load config from multiple locations (in order of priority)
+	configPaths := []string{
+		"config.yaml",                           // Current directory
+		os.ExpandEnv("$HOME/.rdb-cli/config.yaml"), // User home directory
+	}
+	
+	for _, configPath := range configPaths {
+		if data, err := os.ReadFile(configPath); err == nil {
+			if err := yaml.Unmarshal(data, config); err != nil {
+				fmt.Printf("Warning: failed to parse %s: %v\n", configPath, err)
+			}
+			break // Use the first config file found
 		}
 	}
 	

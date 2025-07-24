@@ -73,16 +73,36 @@ rdb vm list --output json        # per-command
 ```
 
 ### Config File (Optional)
+
+**Quick Setup**:
+```bash
+# Copy example config and customize
+cp configs/config.example.yaml ~/.rdb-cli/config.yaml
+# Edit with your settings
+```
+
+**Example configuration** (`configs/config.example.yaml`):
 ```yaml
-# config.yaml
 api:
-  bearer_token: "your_token_here"  # Use env vars instead
-  base_url: "https://box.radibase.com"
+  base_url: "https://box.radibase.com/api"
+  bearer_token: "your-bearer-token-here"  # Use RDB_API_BEARER_TOKEN env var instead
+  
 output:
-  format: "table"
+  format: "table"  # or "json"
+
+ssh:
+  public_key_path: ""   # Auto-detected if empty
+  private_key_path: ""  # Auto-detected if empty
+  
 debug:
   enabled: false
 ```
+
+**Config locations** (in order of priority):
+- `./config.yaml` (current directory)
+- `~/.rdb-cli/config.yaml` (recommended)
+- Environment variables
+- Command-line flags
 
 ## 📖 Usage Examples
 

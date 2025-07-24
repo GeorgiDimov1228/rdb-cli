@@ -19,7 +19,38 @@ export RDB_API_BEARER_TOKEN="your_token_here"
 ./rdb --help && ./rdb client_vm list --limit 1
 ```
 
-**Optional**: `RDB_DEBUG=1`, `RDB_OUTPUT_FORMAT=json`, custom SSH key path
+## Configuration
+
+### Quick Setup (Optional)
+```bash
+# Copy example config and customize
+cp configs/config.example.yaml ~/.rdb-cli/config.yaml
+# Edit with your settings
+```
+
+### Environment Variables
+```bash
+# Required
+export RDB_API_BEARER_TOKEN="your_token_here"
+
+# Optional
+export RDB_API_BASE_URL="https://box.radibase.com/api"
+export RDB_OUTPUT_FORMAT="json"                    # or "table" (default)
+export RDB_SSH_PUBLIC_KEY_PATH="~/.ssh/custom.pub"
+export RDB_DEBUG=1                                 # Enable debug output
+```
+
+### Config File Locations (in priority order)
+- `./config.yaml` (current directory)
+- `~/.rdb-cli/config.yaml` (recommended for personal setup)
+- Environment variables override config file settings
+
+### Example Configuration
+See `configs/config.example.yaml` for a complete example with:
+- API endpoint and authentication
+- SSH key path configuration
+- Output format preferences  
+- Debug settings
 
 **Note**: The CLI dynamically loads resource definitions at runtime - no additional setup needed!
 
