@@ -14,11 +14,11 @@ Summary
       --vpc_id 2 \
       --debug 
       
-  ./rdb client_vm update 34586 --product_group_id 32 --product_id 303 --vm_image_id 1 --debug
-  ./rdb client_vm resize_vm 34586 --debug
-  ./rdb client_vm delete_vm 34586 --debug
+  ./rdb client_vm update 34703 --product_group_id 32 --product_id 303 --vm_image_id 1 --debug
+  ./rdb client_vm resize_vm 34703 --debug
+  ./rdb client_vm delete_vm 34703 --debug
 
-     ID 34586
+     ID 34703
   | Parameter           | ID   | Code         | Name                    |
   |---------------------|------|--------------|-------------------------|
   | --dc_id             | 1    | SOF1         | SOF1                    |
@@ -47,3 +47,26 @@ Summary
 
 
     git submodule add -f https://git.zetdev.com/rdb/rdb-sell-resources modules/rdb/rdb-sell-resources    
+
+
+   # Generate docs for a specific resource (markdown)
+  ./rdb docs generate --resource client_vm --output ./test-docs
+  # Generate docs for a specific resource (HTML)
+  ./rdb docs generate --resource client_vm --format html --output ./test-html
+  # Generate docs for ALL resources (markdown)
+  ./rdb docs generate --output ./all-docs
+  # Generate docs for ALL resources (HTML)
+  ./rdb docs generate --format html --output ./all-html
+  # Export command (HTML)
+  ./rdb docs export --resource client_vm --output ./export-test
+  # Test the main functionality
+  ./rdb docs generate --resource client_vm --output ./test
+  ./rdb docs generate --resource client_vm --format html --output ./test-html
+  # Test markdown generation
+  ./rdb docs generate --resource client_vm --output ./test-md
+  # Test HTML generation  
+  ./rdb docs generate --resource client_vm --format html --output ./test-html
+  # Test export command
+  ./rdb docs export --resource client_vm --output ./test-export
+  # Test full documentation generation
+  ./rdb docs generate --output ./full-docs

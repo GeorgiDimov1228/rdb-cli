@@ -29,9 +29,9 @@ export RDB_API_BEARER_TOKEN="your_token_here"
 ```bash
 ./rdb --help                    # Available resources
 ./rdb vm --help                 # VM operations  
-./rdb vm --verbose              # All actions & fields
-./rdb vm --fields               # Field details only
-./rdb vm --examples             # Usage examples
+./rdb vm --help --verbose       # All actions & fields
+./rdb vm --help --fields        # Field details only
+./rdb docs generate --resource vm  # Comprehensive documentation
 ```
 
 ### Resource Management
@@ -70,15 +70,30 @@ VM_ID=$(./rdb client_vm list --hostname "web-01" --output json | jq -r '.data[].
 
 ### Help Levels
 - `--help`: Basic command info
-- `--verbose`: Complete capabilities 
-- `--fields`: Data model only
-- `--examples`: Copy-paste patterns
+- `--help --verbose`: Complete capabilities 
+- `--help --fields`: Data model only
+- `rdb docs generate`: Comprehensive documentation with smart examples
 - `--interactive`: Guided creation
 
 ### Output Formats
 - `--output table` (default): Human readable
 - `--output json`: Machine readable
 - `--debug`: Show HTTP requests
+
+### Documentation Generation
+```bash
+# Generate all resource documentation (markdown)
+./rdb docs generate
+
+# Generate HTML documentation
+./rdb docs generate --format html
+
+# Generate docs for specific resource
+./rdb docs generate --resource vm
+
+# Custom output directory
+./rdb docs generate --output ./docs
+```
 
 ## Key Workflows
 

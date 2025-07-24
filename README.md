@@ -9,7 +9,7 @@ Schema-driven CLI for managing VMs, databases, load balancers, and 400+ cloud re
 - **🚀 Zero Configuration**: Auto-detects SSH keys and environment
 - **🔒 Secure Authentication**: Bearer token with multiple config options
 - **📱 Cross-Platform**: Linux, macOS, Windows (WSL/Git Bash)
-- **📊 Multiple Formats**: Table or JSON output
+- **📊 Multiple Formats**: Table, JSON output, and comprehensive documentation generation
 - **⚡ Fast & Lightweight**: Single 15MB binary, no dependencies
 - **🔧 400+ Resources**: VMs, databases, networks, DNS, and more
 
@@ -116,12 +116,22 @@ rdb vm list --output json      # JSON format
 rdb vm list --output json | jq '.[] | select(.active == true)'
 ```
 
-### Help & Debug
+### Help & Documentation
 ```bash
 rdb --help                     # General help
 rdb vm --help                  # Resource help
+rdb vm --help --verbose        # Show all fields without truncation
+rdb vm --help --fields         # Show only field list
 rdb test                       # List all commands
 rdb --debug vm list            # Debug output
+```
+
+### Generate Documentation
+```bash
+rdb docs generate                         # Generate all documentation (markdown)
+rdb docs generate --format html          # Generate HTML documentation
+rdb docs generate --resource vm          # Generate docs for specific resource
+rdb docs generate --output ./docs        # Specify output directory
 ```
 
 ## 🔧 For Developers

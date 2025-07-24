@@ -13,29 +13,32 @@ import (
 // docsCmd represents the docs command
 var docsCmd = &cobra.Command{
 	Use:   "docs",
-	Short: "Generate and export documentation",
+	Short: "Generate comprehensive documentation",
 	Long: `Generate comprehensive documentation for all RDB CLI resources.
 
-This command creates markdown documentation files that include:
-- Complete field information with types and validation
-- Command usage examples
+This command creates documentation files in markdown or HTML format that include:
+- Complete field information with realistic examples
+- Human-readable validation descriptions
+- Command usage examples and patterns
 - Interactive mode instructions
-- Action descriptions
+- Action descriptions with confirmation requirements
 
 Examples:
-  rdb docs generate                    # Generate all documentation
-  rdb docs generate --resource vm      # Generate docs for specific resource
-  rdb docs generate --output ./output # Specify output directory`,
+  rdb docs generate                         # Generate all documentation (markdown)
+  rdb docs generate --format html          # Generate all documentation (HTML)
+  rdb docs generate --resource vm          # Generate docs for specific resource
+  rdb docs generate --output ./docs        # Specify output directory`,
 }
 
 // generateCmd represents the generate command
 var generateCmd = &cobra.Command{
 	Use:   "generate",
-	Short: "Generate markdown documentation",
-	Long: `Generate comprehensive markdown documentation for RDB CLI resources.
+	Short: "Generate documentation in markdown or HTML format",
+	Long: `Generate comprehensive documentation for RDB CLI resources in markdown or HTML format.
 
-This will create individual markdown files for each resource, plus an index file
-with links to all resources and usage examples.`,
+This will create individual documentation files for each resource, plus an index file
+with links to all resources and usage examples. HTML format includes modern responsive
+design suitable for web publishing.`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		// Get flags
 		outputDir, _ := cmd.Flags().GetString("output")
@@ -52,43 +55,23 @@ with links to all resources and usage examples.`,
 		apiClient := api.NewClient(cfg.API.BaseURL, cfg.API.BearerToken)
 		rdbModule := rdb.NewModule(apiClient)
 
+		// Get format flag
+		format, _ := cmd.Flags().GetString("format")
+		
 		// Create documentation generator
-		docGen := docs.NewGenerator(rdbModule)
-
-		// Generate documentation
+		docGen := docs.NewTemplatedGenerator(rdbModule)
 		opts := docs.GenerateOptions{
 			OutputDir:       outputDir,
-			Format:          "markdown",
+			Format:          format,
 			Resource:        resource,
 			IncludeExamples: includeExamples,
 			IncludeActions:  includeActions,
 		}
-
+		
 		return docGen.GenerateAll(opts)
 	},
 }
 
-// exportCmd represents the export command
-var exportCmd = &cobra.Command{
-	Use:   "export",
-	Short: "Export documentation in different formats",
-	Long: `Export documentation in various formats like HTML, PDF, etc.
-
-This is a future enhancement that will allow converting the markdown
-documentation to other formats for web publishing or distribution.`,
-	RunE: func(cmd *cobra.Command, args []string) error {
-		format, _ := cmd.Flags().GetString("format")
-
-		switch format {
-		case "html":
-			return fmt.Errorf("HTML export not yet implemented - coming soon!")
-		case "pdf":
-			return fmt.Errorf("PDF export not yet implemented - coming soon!")
-		default:
-			return fmt.Errorf("unsupported format: %s. Available formats: html, pdf", format)
-		}
-	},
-}
 
 func init() {
 	// Add docs command to root
@@ -96,16 +79,11 @@ func init() {
 
 	// Add subcommands
 	docsCmd.AddCommand(generateCmd)
-	docsCmd.AddCommand(exportCmd)
 
 	// Generate command flags
 	generateCmd.Flags().StringP("output", "o", "./docs", "Output directory for documentation")
 	generateCmd.Flags().StringP("resource", "r", "", "Generate docs for specific resource only")
+	generateCmd.Flags().StringP("format", "f", "markdown", "Output format (markdown, html)")
 	generateCmd.Flags().Bool("examples", true, "Include usage examples")
 	generateCmd.Flags().Bool("actions", true, "Include action commands")
-
-	// Export command flags
-	exportCmd.Flags().StringP("format", "f", "html", "Export format (html, pdf)")
-	exportCmd.Flags().StringP("input", "i", "./docs", "Input directory containing markdown files")
-	exportCmd.Flags().StringP("output", "o", "./docs-export", "Output directory for exported files")
 }

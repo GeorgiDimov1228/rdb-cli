@@ -74,9 +74,8 @@ func (g *Generator) GenerateEnhancedDynamicHelp(cmd *cobra.Command, commandPath 
 
 	// Add enhanced help discovery hints
 	helpText += "Enhanced Help Options:\n"
-	helpText += "  --examples    Show comprehensive usage examples\n"
 	helpText += "  --verbose     Show all fields without truncation\n"
-	helpText += "  --fields      Show only field list without examples\n\n"
+	helpText += "  --fields      Show only field list\n\n"
 	
 	// Add footer
 	helpText += fmt.Sprintf("Use \"%s [command] --help\" for more information about a command.\n", cmd.CommandPath())

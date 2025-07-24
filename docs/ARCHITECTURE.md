@@ -21,7 +21,9 @@ rdb-cli/
 │   ├── parser/            # JSON schema parser (402 forms → Go structs)
 │   ├── generator/         # Dynamic command generator (meta-programming)
 │   ├── api/               # HTTP client (REST + Bearer auth)
-│   └── formatter/         # Output formatting (table/JSON)
+│   ├── formatter/         # Output formatting (table/JSON)
+│   ├── docs/              # Documentation generation system
+│   └── fields/            # Shared field utilities and smart examples
 └── modules/rdb/           # Data layer (git submodules)
     ├── rdb-common-resources/  # 68 forms
     ├── rdb-host-resources/    # 299 forms  
@@ -32,19 +34,23 @@ rdb-cli/
 
 ```
 JSON Forms → Parser → Module → Command Generator → Cobra CLI → API Client → Output Formatter
+                     ↘         ↘
+                      Fields    Documentation
+                      Utils     System
 ```
-
-## Implementation Flow
 
 ```mermaid
 graph TD
     A[JSON Forms] --> B[Parser]
     B --> C[Module]
     C --> D[Command Generator]
+    C --> L[Fields Utils]
+    C --> M[Documentation System]
     D --> E[Cobra CLI]
     E --> F[API Client]
     F --> G[Output Formatter]
     G --> H[User]
+    M --> N[Markdown/HTML Docs]
     
     I[Config YAML] --> C
     J[Environment] --> C
@@ -86,7 +92,22 @@ graph TD
 - Dynamic headers from schema
 - Dynamic rows from API data
 
-### 6. Module System (`pkg/modules/rdb/`)
+### 6. Documentation System (`pkg/docs/`)
+**Template-based documentation generation:**
+- Markdown and HTML output formats
+- Smart example value generation with context awareness
+- Human-readable validation descriptions
+- Template engine with custom helper functions
+- Comprehensive field categorization and organization
+
+### 7. Field Utilities (`pkg/fields/`)
+**Shared field processing logic:**
+- Field categorization (required vs optional)
+- Smart example generation based on field context
+- Action confirmation handling
+- Human-readable validation parsing
+
+### 8. Module System (`pkg/modules/rdb/`)
 **Domain-specific business logic:**
 - Resource name transformations (`host_vms` → `vm`)
 - Form definition caching

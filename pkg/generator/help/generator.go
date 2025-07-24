@@ -12,8 +12,7 @@ import (
 // HelpOptions configures help text generation
 type HelpOptions struct {
 	Verbose  bool // Show all fields without truncation
-	Fields   bool // Show only fields list without examples
-	Examples bool // Show comprehensive examples
+	Fields   bool // Show only fields list
 }
 
 // Generator handles help text generation for CLI commands
@@ -30,9 +29,7 @@ func (g *Generator) GenerateResourceHelpText(formDef *parser.FormDefinition, opt
 	
 	// Generate help mode indicator
 	modeIndicator := ""
-	if opts.Examples {
-		modeIndicator = " [Examples Mode]"
-	} else if opts.Fields {
+	if opts.Fields {
 		modeIndicator = " [Fields Mode]"
 	} else if opts.Verbose {
 		modeIndicator = " [Verbose Mode]"
@@ -148,29 +145,22 @@ func (g *Generator) GenerateResourceHelpText(formDef *parser.FormDefinition, opt
 	// Add help discovery hints (skip if fields-only mode)
 	if !opts.Fields {
 		helpText += "Enhanced Help Options:\n"
-		helpText += "  --examples    Show comprehensive usage examples\n"
 		helpText += "  --verbose     Show all fields without truncation\n"
-		helpText += "  --fields      Show only field list without examples\n\n"
+		helpText += "  --fields      Show only field list\n\n"
 		
 		helpText += "For comprehensive documentation:\n"
 		helpText += "  rdb docs generate --resource " + strings.Split(commandPath, " ")[len(strings.Split(commandPath, " "))-1] + "\n\n"
 
-		// Add comprehensive examples if specifically requested
-		if opts.Examples {
-			exampleGen := NewExampleGenerator()
-			helpText += exampleGen.GenerateComprehensiveExamples(formDef, commandPath)
-		}
 	}
 
 	return helpText
 }
 
 // GenerateEnhancedHelp generates help text with enhanced flags support
-func (g *Generator) GenerateEnhancedHelp(formDef *parser.FormDefinition, commandPath string, verbose, fields, examples bool) {
+func (g *Generator) GenerateEnhancedHelp(formDef *parser.FormDefinition, commandPath string, verbose, fields bool) {
 	opts := HelpOptions{
 		Verbose:  verbose,
 		Fields:   fields,
-		Examples: examples,
 	}
 
 	// Generate help text with options

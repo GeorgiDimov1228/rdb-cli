@@ -135,7 +135,6 @@ func (g *CommandGenerator) generateResourceCommands(parentCmd *cobra.Command, fo
 		// Add help enhancement flags to resource command
 		resourceCmd.Flags().Bool("verbose", false, "Show all fields without truncation")
 		resourceCmd.Flags().Bool("fields", false, "Show only field list without examples")
-		resourceCmd.Flags().Bool("examples", false, "Show comprehensive usage examples")
 
 		// MOVED: Help function setup moved to AFTER subcommands are added
 
@@ -158,11 +157,10 @@ func (g *CommandGenerator) generateResourceCommands(parentCmd *cobra.Command, fo
 				// This is the resource command - use enhanced help
 				verbose, _ := cmd.Flags().GetBool("verbose")
 				fields, _ := cmd.Flags().GetBool("fields")
-				examples, _ := cmd.Flags().GetBool("examples")
 				
 				// Use dynamic help that introspects actual subcommands
-				if verbose || fields || examples {
-					g.HelpGenerator.GenerateEnhancedHelp(formDef, commandPath, verbose, fields, examples)
+				if verbose || fields {
+					g.HelpGenerator.GenerateEnhancedHelp(formDef, commandPath, verbose, fields)
 				} else {
 					// Use truly dynamic help based on actual subcommands
 					g.HelpGenerator.GenerateEnhancedDynamicHelp(cmd, commandPath)
@@ -221,7 +219,6 @@ func (g *CommandGenerator) generateFlatCommands(rootCmd *cobra.Command) error {
 		// Add help enhancement flags to resource command
 		resourceCmd.Flags().Bool("verbose", false, "Show all fields without truncation")
 		resourceCmd.Flags().Bool("fields", false, "Show only field list without examples")
-		resourceCmd.Flags().Bool("examples", false, "Show comprehensive usage examples")
 
 		// MOVED: Help function setup moved to AFTER subcommands are added
 
@@ -244,11 +241,10 @@ func (g *CommandGenerator) generateFlatCommands(rootCmd *cobra.Command) error {
 				// This is the resource command - use enhanced help
 				verbose, _ := cmd.Flags().GetBool("verbose")
 				fields, _ := cmd.Flags().GetBool("fields")
-				examples, _ := cmd.Flags().GetBool("examples")
 				
 				// Use dynamic help that introspects actual subcommands
-				if verbose || fields || examples {
-					g.HelpGenerator.GenerateEnhancedHelp(formDef, commandPath, verbose, fields, examples)
+				if verbose || fields {
+					g.HelpGenerator.GenerateEnhancedHelp(formDef, commandPath, verbose, fields)
 				} else {
 					// Use truly dynamic help based on actual subcommands
 					g.HelpGenerator.GenerateEnhancedDynamicHelp(cmd, commandPath)
