@@ -106,44 +106,59 @@ debug:
 
 ## 📖 Usage Examples
 
-### Virtual Machines
+### Discovery
 ```bash
-rdb vm list
-rdb vm create --hostname web-01 --ram 4096 --cpu 2 --active
-rdb vm view vm-12345
-rdb vm start vm-12345
-rdb vm install vm-12345
+rdb --help                     # Available resources
+rdb client_vm --help           # VM operations  
+rdb client_vm --help --verbose # All actions & fields
+rdb client_vm --help --fields  # Field details only
+rdb docs generate --resource vm # Comprehensive documentation
 ```
 
-### Databases
+### Resource Management
+```bash
+# List (ID is always first column)
+rdb client_vm list
+rdb client_vm list --hostname "web-01"
+
+# Operations (use ID from first column)
+rdb client_vm view 34643
+rdb client_vm update 34643 --hostname "new-name"
+rdb client_vm delete_vm 34643
+rdb client_vm resize_vm 34643 --product_id 5
+```
+
+### Creation
+```bash
+# Interactive (recommended)
+rdb client_vm create --interactive
+
+# Direct
+rdb client_vm create --hostname "server" --ram 4096 [other required fields]
+```
+
+### Databases & Networking
 ```bash
 rdb database list  
 rdb database create --name app-db --db_type mysql --active
 rdb database backup db-67890
-```
 
-### Load Balancers & Networking
-```bash
 rdb lb create --name api-lb --lb_type haproxy
 rdb net create --name private-net --cidr "10.0.0.0/24"
 rdb dns_record create --name api.example.com --type A --value "192.168.1.100"
 ```
 
-### Output Formats
+### Scripting & Automation
 ```bash
-rdb vm list                    # Table format
-rdb vm list --output json      # JSON format
-rdb vm list --output json | jq '.[] | select(.active == true)'
-```
+# JSON output for automation
+rdb client_vm list --output json
 
-### Help & Documentation
-```bash
-rdb --help                     # General help
-rdb vm --help                  # Resource help
-rdb vm --help --verbose        # Show all fields without truncation
-rdb vm --help --fields         # Show only field list
-rdb test                       # List all commands
-rdb --debug vm list            # Debug output
+# Store ID for reuse
+VM_ID=$(rdb client_vm list --hostname "web-01" --output json | jq -r '.data[].id')
+rdb client_vm start_vm $VM_ID
+
+# Debug output
+rdb --debug client_vm list
 ```
 
 ### Generate Documentation
@@ -152,6 +167,23 @@ rdb docs generate                         # Generate all documentation (markdown
 rdb docs generate --format html          # Generate HTML documentation
 rdb docs generate --resource vm          # Generate docs for specific resource
 rdb docs generate --output ./docs        # Specify output directory
+```
+
+### Interactive Mode for Creation
+
+Interactive mode provides guided prompts with smart partial matching:
+- Select by option number (1-n), option code, or partial name
+- Case-insensitive matching (`ubuntu` = `UBUNTU`)
+- Space-separated keywords for better matching (`ubuntu 24`, `z1 1cpu`)
+
+**Examples:**
+```bash
+# Instead of selecting option numbers, type partial matches:
+VPC: netherlands          # Matches "RDB Netherlands"
+Image: ubuntu 24         # Matches "Ubuntu 24.04"
+SSH Key: devops          # Matches "Dimitar Vanev - DevOps"
+Region: amsterdam        # Matches first Amsterdam option
+Product: z1 1cpu         # Matches "Z1-1CPU-1RAM-25SSD-*"
 ```
 
 ## 🔧 For Developers
@@ -192,6 +224,28 @@ export RDB_OUTPUT_FORMAT="json"
 export RDB_SSH_PUBLIC_KEY_PATH="~/.ssh/custom_key.pub"
 export RDB_DEBUG=1
 ```
+
+### Troubleshooting
+```bash
+# Commands missing
+git submodule update --init --recursive && make build
+
+# Auth errors  
+echo $RDB_API_BEARER_TOKEN  # Should show token
+rdb client_vm list --debug  # See HTTP errors
+
+# Debug
+export RDB_DEBUG=1  # Persistent debug mode
+rdb client_vm --verbose  # See all available fields/actions
+```
+
+### Key Workflows
+1. **Create**: `rdb client_vm create --interactive`
+2. **Manage**: `rdb client_vm list` → note ID from first column → `rdb client_vm view/update/delete ID`
+3. **Explore**: `rdb resource --verbose` to see all capabilities
+4. **Automate**: Use `--output json` + jq for scripting
+
+**Core Principle**: The ID in the first column of any `list` command is what you use for all other operations.
 
 ### Project Architecture
 
