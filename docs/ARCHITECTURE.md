@@ -148,7 +148,7 @@ When schemas change, CLI automatically adapts:
 - Formatter: 95.7%  
 - Validation: 94.3%
 - API: 86.3%
-- Parser: 36.2% (needs improvement)
+- Parser: 36.2% 
 
 **Test Commands**:
 ```bash
@@ -180,13 +180,6 @@ pkg/modules/
 ├── rdb/        # Current implementation
 ├── aws/        # Future AWS support
 └── gcp/        # Future GCP support
-```
-
-### Plugin Architecture
-```
-~/.rdb-cli/plugins/
-├── monitoring.so
-└── backup.so
 ```
 
 This architecture enables **zero-maintenance scalability** - new resources require no code changes.
