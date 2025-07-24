@@ -12,8 +12,11 @@ build:
 # Build for multiple platforms
 build-all:
 	GOOS=linux GOARCH=amd64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-linux-amd64 .
+	GOOS=linux GOARCH=arm64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-linux-arm64 .
 	GOOS=darwin GOARCH=amd64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-darwin-amd64 .
+	GOOS=darwin GOARCH=arm64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-darwin-arm64 .
 	GOOS=windows GOARCH=amd64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-windows-amd64.exe .
+	GOOS=windows GOARCH=arm64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-windows-arm64.exe .
 
 # Clean build artifacts
 clean:
