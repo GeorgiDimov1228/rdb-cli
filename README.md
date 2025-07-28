@@ -173,6 +173,29 @@ rdb docs generate --resource vm          # Generate docs for specific resource
 rdb docs generate --output ./docs        # Specify output directory
 ```
 
+### Shell Completion
+
+⏺ The `./rdb completion zsh` command generates a zsh shell autocompletion script for the RDB CLI.
+
+**What it does:**
+- Generates shell completion code that enables tab-completion for RDB commands, subcommands, and flags in zsh
+- Allows you to press `Tab` to autocomplete command names, options, and arguments
+- Provides command descriptions during completion (unless `--no-descriptions` is used)
+
+**Usage examples:**
+```bash
+./rdb completion zsh                                      # outputs the completion script to stdout
+source <(./rdb completion zsh)                           # loads completions for current session
+./rdb completion zsh > ~/.zsh/completions/_rdb          # saves for permanent use
+```
+
+
+**Available shells:**
+- `rdb completion bash` - Bash completion
+- `rdb completion zsh` - Zsh completion  
+- `rdb completion fish` - Fish completion
+- `rdb completion powershell` - PowerShell completion
+
 ### Interactive Mode for Creation
 
 Interactive mode provides guided prompts with smart partial matching:
