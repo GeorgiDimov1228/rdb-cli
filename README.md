@@ -19,13 +19,17 @@ Schema-driven CLI for managing VMs, databases, load balancers, and 400+ cloud re
 
 **Download binary**:
 ```bash
-curl -L https://github.com/your-org/rdb-cli/releases/latest/download/rdb-cli-linux -o rdb
+curl -L https://git.radibase.com/devops/rdb-cli/-/releases -o rdb
 chmod +x rdb && sudo mv rdb /usr/local/bin/
 ```
 
 **Build from source**:
 ```bash
-git clone https://github.com/your-org/rdb-cli.git
+git clone https://git.radibase.com/devops/rdb-cli.git
+
+# update sumodule 
+git pull --recurse-submodules && git submodule update --remote
+
 cd rdb-cli && make build
 ```
 
