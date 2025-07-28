@@ -12,28 +12,32 @@ func (p *Prompter) fetchDependentOptions(field parser.Field, formDef *parser.For
 	// Find parent field that has dependent configuration for this field
 	for _, parentField := range formDef.EditFields {
 		// Check if this parent field has dependent info pointing to our field
-		if parentField.DependentCode == field.Code || parentField.DependentCode2 == field.Code {
-			// We found the parent field, now make the API call with parent value
-			var dependentFunction, dependentHelper string
-
-			if parentField.DependentCode == field.Code {
-				dependentFunction = parentField.DependentFunction
-				dependentHelper = parentField.DependentHelper
-			} else if parentField.DependentCode2 == field.Code {
-				dependentFunction = parentField.DependentFunction2
-				dependentHelper = parentField.DependentHelper2
+		// Check all possible dependent code fields (both camelCase and underscore variants)
+		var dependentFunction, dependentHelper string
+		
+		if parentField.DependentCode == field.Code {
+			dependentFunction = parentField.DependentFunction
+			dependentHelper = parentField.DependentHelper
+		} else if parentField.DependentCode2 == field.Code {
+			dependentFunction = parentField.DependentFunction2
+			dependentHelper = parentField.DependentHelper2
+		} else if parentField.DependentCode2Alt == field.Code {
+			dependentFunction = parentField.DependentFunction2Alt
+			dependentHelper = parentField.DependentHelper2Alt
+		} else if parentField.DependentCode3 == field.Code {
+			dependentFunction = parentField.DependentFunction3
+			dependentHelper = parentField.DependentHelper3
+		}
+		
+		if dependentFunction != "" && dependentHelper != "" {
+			// Get parent field value from existing data
+			parentValue, exists := existingData[parentField.Code]
+			if !exists {
+				return nil, fmt.Errorf("parent field %s not set yet", parentField.Code)
 			}
 
-			if dependentFunction != "" && dependentHelper != "" {
-				// Get parent field value from existing data
-				parentValue, exists := existingData[parentField.Code]
-				if !exists {
-					return nil, fmt.Errorf("parent field %s not set yet", parentField.Code)
-				}
-
-				// Make API call with parent value as parameter
-				return p.fetchDependentOptionsFromAPI(dependentFunction, dependentHelper, parentField.Code, fmt.Sprintf("%v", parentValue))
-			}
+			// Make API call with parent value as parameter
+			return p.fetchDependentOptionsFromAPI(dependentFunction, dependentHelper, parentField.Code, fmt.Sprintf("%v", parentValue))
 		}
 	}
 
