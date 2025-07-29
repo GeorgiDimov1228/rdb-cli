@@ -35,10 +35,10 @@ CLAUDE.md
 Thumbs.db
 
 # Project-specific binaries
-rdb
-rdb-*
-rdb-cli
-rdb-cli-*
+/rdb
+/rdb-*
+/rdb-cli
+/rdb-cli-*
 
 # Coverage files
 coverage.out
