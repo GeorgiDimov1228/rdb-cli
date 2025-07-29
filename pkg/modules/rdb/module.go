@@ -238,20 +238,22 @@ func (m *Module) GetFormDefinitionByType(name string, resourceType string) (*par
 	return formDef, nil
 }
 
+// getFilteredResourceNames is a generic helper that filters any list of resource names
+func (m *Module) getFilteredResourceNames(resourceNames []string) ([]string, error) {
+	return m.MenuFilter.FilterResourceNames(resourceNames)
+}
+
 // GetFilteredResourceNames returns resource names filtered by user's menu item access
 func (m *Module) GetFilteredResourceNames() ([]string, error) {
-	allNames := m.GetResourceNames()
-	return m.MenuFilter.FilterResourceNames(allNames)
+	return m.getFilteredResourceNames(m.GetResourceNames())
 }
 
 // GetFilteredCommonResourceNames returns common resource names filtered by user's menu item access
 func (m *Module) GetFilteredCommonResourceNames() ([]string, error) {
-	allNames := m.GetCommonResourceNames()
-	return m.MenuFilter.FilterResourceNames(allNames)
+	return m.getFilteredResourceNames(m.GetCommonResourceNames())
 }
 
 // GetFilteredHostResourceNames returns host resource names filtered by user's menu item access
 func (m *Module) GetFilteredHostResourceNames() ([]string, error) {
-	allNames := m.GetHostResourceNames()
-	return m.MenuFilter.FilterResourceNames(allNames)
+	return m.getFilteredResourceNames(m.GetHostResourceNames())
 }

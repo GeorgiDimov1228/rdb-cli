@@ -316,3 +316,78 @@ func TestGetAccessibleResourcesWithFallback(t *testing.T) {
 		t.Error("Expected error to be returned when filtering fails")
 	}
 }
+
+func TestExtractMenuItemsFromSlice(t *testing.T) {
+	filter := &MenuFilter{}
+	
+	dataSlice := []interface{}{
+		map[string]interface{}{
+			"code":   "common_orgs",
+			"name":   "Organizations",
+			"active": float64(1),
+			"show":   float64(1),
+		},
+		map[string]interface{}{
+			"code":   "common_disabled",
+			"name":   "Disabled",
+			"active": float64(0),
+			"show":   float64(1),
+		},
+	}
+	
+	items := filter.extractMenuItemsFromSlice(dataSlice)
+	
+	if len(items) != 2 {
+		t.Errorf("Expected 2 items, got %d", len(items))
+	}
+	
+	if items[0].Code != "common_orgs" {
+		t.Errorf("Expected first item code 'common_orgs', got '%s'", items[0].Code)
+	}
+	
+	if items[1].Code != "common_disabled" {
+		t.Errorf("Expected second item code 'common_disabled', got '%s'", items[1].Code)
+	}
+}
+
+func TestExtractMenuItemsFromGroupedData(t *testing.T) {
+	filter := &MenuFilter{}
+	
+	dataMap := map[string]interface{}{
+		"group_common": map[string]interface{}{
+			"1801": map[string]interface{}{
+				"code":   "common_orgs",
+				"name":   "Organizations",
+				"active": float64(1),
+				"show":   float64(1),
+			},
+		},
+		"group_sell": map[string]interface{}{
+			"301": map[string]interface{}{
+				"code":   "sell_products",
+				"name":   "Products",
+				"active": float64(1),
+				"show":   float64(1),
+			},
+		},
+	}
+	
+	items := filter.extractMenuItemsFromGroupedData(dataMap)
+	
+	if len(items) != 2 {
+		t.Errorf("Expected 2 items, got %d", len(items))
+	}
+	
+	codes := make(map[string]bool)
+	for _, item := range items {
+		codes[item.Code] = true
+	}
+	
+	if !codes["common_orgs"] {
+		t.Error("Expected to find common_orgs in results")
+	}
+	
+	if !codes["sell_products"] {
+		t.Error("Expected to find sell_products in results")
+	}
+}

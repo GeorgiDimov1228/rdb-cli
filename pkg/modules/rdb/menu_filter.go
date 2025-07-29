@@ -43,7 +43,7 @@ func (mf *MenuFilter) GetAccessibleResources() (map[string]bool, error) {
 	mf.cacheMutex.RLock()
 	if mf.hasCached && time.Now().Before(mf.cacheExpiry) {
 		// Return cached result (even if empty - 0 resources is a valid cached result)
-		result := make(map[string]bool)
+		result := make(map[string]bool, len(mf.cache))
 		for k, v := range mf.cache {
 			result[k] = v
 		}
@@ -103,27 +103,41 @@ func (mf *MenuFilter) parseMenuItems(resp *api.ListResponse) ([]MenuItem, error)
 	// Handle both old flat array format and new grouped format
 	if dataSlice, ok := resp.Data.([]interface{}); ok {
 		// Old flat array format
-		for _, item := range dataSlice {
-			if itemMap, ok := item.(map[string]interface{}); ok {
-				menuItem := mf.parseMenuItem(itemMap)
-				menuItems = append(menuItems, menuItem)
-			}
-		}
+		menuItems = mf.extractMenuItemsFromSlice(dataSlice)
 	} else if dataMap, ok := resp.Data.(map[string]interface{}); ok {
 		// New grouped format from /prepare_navigation endpoint
-		for _, groupData := range dataMap {
-			if groupMap, ok := groupData.(map[string]interface{}); ok {
-				for _, itemData := range groupMap {
-					if itemMap, ok := itemData.(map[string]interface{}); ok {
-						menuItem := mf.parseMenuItem(itemMap)
-						menuItems = append(menuItems, menuItem)
-					}
+		menuItems = mf.extractMenuItemsFromGroupedData(dataMap)
+	}
+
+	return menuItems, nil
+}
+
+// extractMenuItemsFromSlice extracts menu items from flat array format
+func (mf *MenuFilter) extractMenuItemsFromSlice(dataSlice []interface{}) []MenuItem {
+	var menuItems []MenuItem
+	for _, item := range dataSlice {
+		if itemMap, ok := item.(map[string]interface{}); ok {
+			menuItem := mf.parseMenuItem(itemMap)
+			menuItems = append(menuItems, menuItem)
+		}
+	}
+	return menuItems
+}
+
+// extractMenuItemsFromGroupedData extracts menu items from grouped format
+func (mf *MenuFilter) extractMenuItemsFromGroupedData(dataMap map[string]interface{}) []MenuItem {
+	var menuItems []MenuItem
+	for _, groupData := range dataMap {
+		if groupMap, ok := groupData.(map[string]interface{}); ok {
+			for _, itemData := range groupMap {
+				if itemMap, ok := itemData.(map[string]interface{}); ok {
+					menuItem := mf.parseMenuItem(itemMap)
+					menuItems = append(menuItems, menuItem)
 				}
 			}
 		}
 	}
-
-	return menuItems, nil
+	return menuItems
 }
 
 // parseMenuItem parses a single menu item from a map
@@ -197,7 +211,10 @@ func (mf *MenuFilter) ClearCache() {
 	mf.cacheMutex.Lock()
 	defer mf.cacheMutex.Unlock()
 	
-	mf.cache = make(map[string]bool)
+	// Clear existing map instead of recreating it
+	for k := range mf.cache {
+		delete(mf.cache, k)
+	}
 	mf.cacheExpiry = time.Time{}
 	mf.hasCached = false
 }
