@@ -117,11 +117,12 @@ graph TD
 
 ### 9. Permission System (`pkg/modules/rdb/menu_filter.go`)
 **Menu-based resource filtering:**
-- Fetches accessible menu items from `/common/menu_items` API
+- Fetches accessible menu items from `/common/menu_items/prepare_navigation` API
 - Maps menu item codes to CLI resource names (`host_vms` → `vms`)
-- 5-minute caching for performance optimization
+- 15-minute caching for performance optimization
 - Thread-safe with mutex protection
 - Graceful fallback when API calls fail
+- Supports both old flat array and new grouped data formats
 
 ## Design Patterns
 
@@ -188,6 +189,15 @@ make test-coverage-html    # HTML coverage report
 - Auth failure → Token setup instructions
 - Missing SSH keys → Auto-generation guidance
 - **Menu items API fails → Show all resources with warning, suggest `--all` flag**
+
+## Recent Improvements
+
+### Menu Filter Enhancements (2025)
+- **Updated API endpoint**: Now uses `/common/menu_items/prepare_navigation` for better data structure
+- **Improved parsing**: Supports both old flat arrays and new grouped menu data formats
+- **Extended caching**: Increased from 5 to 15 minutes for better CLI session performance
+- **Enhanced error handling**: Added nil pointer checks and graceful degradation
+- **Comprehensive testing**: Added unit tests covering all parsing scenarios and edge cases
 
 ## Future Enhancements
 

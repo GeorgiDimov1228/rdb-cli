@@ -336,5 +336,5 @@ func (c *Client) PostRequest(endpoint string, data map[string]interface{}) (*API
 
 // GetMenuItems retrieves the list of menu items accessible to the current user
 func (c *Client) GetMenuItems() (*ListResponse, error) {
-	return c.List("/common/menu_items", nil)
+	return c.List("/common/menu_items/prepare_navigation", nil)
 }

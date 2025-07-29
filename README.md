@@ -86,7 +86,7 @@ Enable debug mode to see detailed permission loading information:
 
 ```bash
 rdb --debug --help
-# Shows: "Debug: Menu filtering enabled, found 12 accessible resources"
+# Shows detailed [DEBUG] output for API calls and permission loading
 ```
 
 ## 🚀 Quick Start

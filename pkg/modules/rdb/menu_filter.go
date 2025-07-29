@@ -33,7 +33,7 @@ func NewMenuFilter(apiClient *api.Client, module *Module) *MenuFilter {
 	return &MenuFilter{
 		apiClient:    apiClient,
 		cache:        make(map[string]bool),
-		cacheTimeout: 5 * time.Minute, // Cache for 5 minutes
+		cacheTimeout: 15 * time.Minute, // Cache for 15 minutes
 		module:       module,
 	}
 }
@@ -53,6 +53,10 @@ func (mf *MenuFilter) GetAccessibleResources() (map[string]bool, error) {
 	mf.cacheMutex.RUnlock()
 
 	// Fetch fresh data from API
+	if mf.apiClient == nil {
+		return nil, fmt.Errorf("API client is not initialized")
+	}
+	
 	resp, err := mf.apiClient.GetMenuItems()
 	if err != nil {
 		// Return a more descriptive error with context
@@ -89,11 +93,6 @@ func (mf *MenuFilter) GetAccessibleResources() (map[string]bool, error) {
 	mf.hasCached = true
 	mf.cacheMutex.Unlock()
 
-	// Debug output (only printed once when API call is made, not on cache hits)
-	// Note: We don't have access to config here, so we always print debug for menu filtering
-	// This matches the existing behavior but only prints once per API call instead of 3 times
-	fmt.Printf("Debug: Menu filtering enabled, found %d accessible resources\n", len(accessibleResources))
-
 	return accessibleResources, nil
 }
 
@@ -101,34 +100,61 @@ func (mf *MenuFilter) GetAccessibleResources() (map[string]bool, error) {
 func (mf *MenuFilter) parseMenuItems(resp *api.ListResponse) ([]MenuItem, error) {
 	var menuItems []MenuItem
 
-	// Handle different data structures that might be returned
+	// Handle both old flat array format and new grouped format
 	if dataSlice, ok := resp.Data.([]interface{}); ok {
+		// Old flat array format
 		for _, item := range dataSlice {
 			if itemMap, ok := item.(map[string]interface{}); ok {
-				menuItem := MenuItem{}
-				
-				if code, ok := itemMap["code"].(string); ok {
-					menuItem.Code = code
-				}
-				if name, ok := itemMap["name"].(string); ok {
-					menuItem.Name = name
-				}
-				if url, ok := itemMap["url"].(string); ok {
-					menuItem.URL = url
-				}
-				if active, ok := itemMap["active"].(bool); ok {
-					menuItem.Active = active
-				}
-				if show, ok := itemMap["show"].(bool); ok {
-					menuItem.Show = show
-				}
-
+				menuItem := mf.parseMenuItem(itemMap)
 				menuItems = append(menuItems, menuItem)
+			}
+		}
+	} else if dataMap, ok := resp.Data.(map[string]interface{}); ok {
+		// New grouped format from /prepare_navigation endpoint
+		for _, groupData := range dataMap {
+			if groupMap, ok := groupData.(map[string]interface{}); ok {
+				for _, itemData := range groupMap {
+					if itemMap, ok := itemData.(map[string]interface{}); ok {
+						menuItem := mf.parseMenuItem(itemMap)
+						menuItems = append(menuItems, menuItem)
+					}
+				}
 			}
 		}
 	}
 
 	return menuItems, nil
+}
+
+// parseMenuItem parses a single menu item from a map
+func (mf *MenuFilter) parseMenuItem(itemMap map[string]interface{}) MenuItem {
+	menuItem := MenuItem{}
+	
+	if code, ok := itemMap["code"].(string); ok {
+		menuItem.Code = code
+	}
+	if name, ok := itemMap["name"].(string); ok {
+		menuItem.Name = name
+	}
+	if url, ok := itemMap["url"].(string); ok {
+		menuItem.URL = url
+	}
+	
+	// Handle active field - it might be int or bool
+	if activeInt, ok := itemMap["active"].(float64); ok {
+		menuItem.Active = activeInt == 1
+	} else if activeBool, ok := itemMap["active"].(bool); ok {
+		menuItem.Active = activeBool
+	}
+	
+	// Handle show field - it might be int or bool
+	if showInt, ok := itemMap["show"].(float64); ok {
+		menuItem.Show = showInt == 1
+	} else if showBool, ok := itemMap["show"].(bool); ok {
+		menuItem.Show = showBool
+	}
+
+	return menuItem
 }
 
 // mapMenuItemToResourceNames maps menu item codes to CLI resource names
