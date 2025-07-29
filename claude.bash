@@ -1,7 +1,7 @@
 Summary
    # create vm
 
-   ./rdb vm create \
+   ./rdb client_vm create \
       --dc_id 1 \
       --hostname "test-gd" \
       --net0_id 678 \

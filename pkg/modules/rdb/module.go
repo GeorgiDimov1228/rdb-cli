@@ -174,14 +174,41 @@ func (m *Module) ValidateResourceExists(resourceName string) error {
 
 // GetFormNameFromResource converts a resource name back to a form name
 func (m *Module) GetFormNameFromResource(resourceName string) string {
-	// Find matching form definition by checking all forms
+	var candidates []string
+	
+	// Find all matching form definitions
 	for formName := range m.FormDefinitions {
 		if m.GetResourceNameFromForm(formName) == resourceName {
-			return formName
+			candidates = append(candidates, formName)
 		}
 	}
-	// If not found, return the resource name as fallback
-	return resourceName
+	
+	if len(candidates) == 0 {
+		// If not found, return the resource name as fallback
+		return resourceName
+	}
+	
+	// If multiple candidates, prioritize main forms over relationship forms
+	// Priority order: direct form > client_ form > user_ form > other prefixes
+	for _, candidate := range candidates {
+		// Priority 1: Direct form name (e.g., "ssh_keys", "vpcs")
+		if candidate == resourceName || candidate == resourceName+"s" {
+			return candidate
+		}
+	}
+	
+	for _, candidate := range candidates {
+		// Priority 2: Forms without user/org/raw prefixes (e.g., "client_vms")
+		if !strings.HasPrefix(candidate, "user_") && 
+		   !strings.HasPrefix(candidate, "org_") && 
+		   !strings.HasPrefix(candidate, "raw_") &&
+		   !strings.HasPrefix(candidate, "export_") {
+			return candidate
+		}
+	}
+	
+	// Priority 3: Return the first candidate as fallback
+	return candidates[0]
 }
 
 // GetResourceType determines if a resource is common or host type

@@ -271,7 +271,9 @@ rdb docs generate --output ./docs        # Specify output directory
 ```bash
 ./rdb completion zsh                                      # outputs the completion script to stdout
 source <(./rdb completion zsh)                           # loads completions for current session
-./rdb completion zsh > ~/.zsh/completions/_rdb          # saves for permanent use
+
+# Save for permanent use (choose first writable directory from FPATH):
+./rdb completion zsh > $(echo $FPATH | tr ':' '\n' | head -1)/_rdb
 ```
 
 

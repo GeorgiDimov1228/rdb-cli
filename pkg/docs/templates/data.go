@@ -159,20 +159,26 @@ func buildCommandsData(resourceName string) CommandsData {
 
 // buildExamplesData creates examples data
 func buildExamplesData(formDef *parser.FormDefinition, resourceName string) ExamplesData {
-	smartFields := fields.GetSmartFieldSelection(formDef.EditFields, 3)
+	requiredFields := fields.GetRequiredFieldCodes(formDef.EditFields)
 	
-	// Build create examples
+	// Build create examples with ALL required fields
 	createExamples := []ExampleInfo{}
-	if len(smartFields) > 0 {
+	if len(requiredFields) > 0 {
 		command := fmt.Sprintf("rdb %s create", resourceName)
-		for _, fieldCode := range smartFields {
+		// Add each required field with backslash continuation for readability
+		for _, fieldCode := range requiredFields {
 			field := formDef.EditFields[fieldCode]
 			example := fields.GenerateExampleValue(fieldCode, field)
-			command += fmt.Sprintf(" --%s %s", fieldCode, example)
+			if fieldCode == "hostname" {
+				// Hostname needs quotes since it's a string
+				command += fmt.Sprintf(" \\\n      --%s \"%s\"", fieldCode, example)
+			} else {
+				command += fmt.Sprintf(" \\\n      --%s %s", fieldCode, example)
+			}
 		}
 		createExamples = append(createExamples, ExampleInfo{
 			Command: command,
-			Comment: "Basic creation with essential fields",
+			Comment: "Basic creation with ALL required fields",
 			Category: "create",
 		})
 	}

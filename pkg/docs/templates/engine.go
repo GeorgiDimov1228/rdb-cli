@@ -33,16 +33,6 @@ func NewEngine() *Engine {
 
 // registerFunctions registers template helper functions
 func (e *Engine) registerFunctions() {
-	e.funcs["generateExample"] = func(code string, fieldInfo fields.FieldInfo) string {
-		// Create a basic parser.Field for the example generation
-		field := parser.Field{
-			Code: fieldInfo.Code,
-			Type: fieldInfo.Type,
-			Title: fieldInfo.Title,
-			Validation: fieldInfo.Validation,
-		}
-		return fields.GenerateExampleValue(code, field)
-	}
 	
 	e.funcs["isRequired"] = func(field parser.Field) bool {
 		return fields.IsRequiredField(field)
