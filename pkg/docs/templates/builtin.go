@@ -253,7 +253,7 @@ const htmlResourceTemplate = `<!DOCTYPE html>
         <p>Additional operations available for this resource:</p>
         {{range .Actions}}
         <div class="action-item">
-            <code>{{$.Resource.Name}} {{.Code}} &lt;id&gt;</code> - {{.Title}}{{if .RequiresConfirm}} {{getActionConfirmation .}}{{end}}
+            <code>{{$.Resource.Name}} {{.Code}} <id></code> - {{.Title}}{{if .RequiresConfirm}} {{getActionConfirmation .}}{{end}}
         </div>
         {{end}}
         {{end}}

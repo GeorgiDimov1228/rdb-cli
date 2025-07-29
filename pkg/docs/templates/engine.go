@@ -3,7 +3,7 @@ package templates
 import (
 	"bytes"
 	"fmt"
-	"html/template"
+	"text/template"
 	"io/fs"
 	"path/filepath"
 	"strings"
