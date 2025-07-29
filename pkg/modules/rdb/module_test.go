@@ -195,6 +195,99 @@ func TestValidateResourceExists(t *testing.T) {
 }
 
 
+func TestGetFormNameFromResource_Prioritization(t *testing.T) {
+	module := &Module{
+		FormDefinitions: make(map[string]*parser.FormDefinition),
+	}
+	
+	// Add test forms that would map to the same resource name
+	module.FormDefinitions["ssh_keys"] = &parser.FormDefinition{}
+	module.FormDefinitions["user_ssh_keys"] = &parser.FormDefinition{}
+	module.FormDefinitions["org_ssh_keys"] = &parser.FormDefinition{}
+	module.FormDefinitions["export_ssh_keys"] = &parser.FormDefinition{}
+	
+	module.FormDefinitions["vpcs"] = &parser.FormDefinition{}
+	module.FormDefinitions["user_vpcs"] = &parser.FormDefinition{}
+	module.FormDefinitions["raw_vpcs"] = &parser.FormDefinition{}
+	
+	module.FormDefinitions["client_vms"] = &parser.FormDefinition{}
+	module.FormDefinitions["user_client_vms"] = &parser.FormDefinition{}
+	
+	tests := []struct {
+		resourceName string
+		expectedForm string
+		description  string
+	}{
+		{
+			resourceName: "ssh_key",
+			expectedForm: "ssh_keys",
+			description:  "should prioritize main form over user relationship form",
+		},
+		{
+			resourceName: "vpc",
+			expectedForm: "vpcs",
+			description:  "should prioritize main form over user/raw relationship forms",
+		},
+		{
+			resourceName: "client_vm",
+			expectedForm: "client_vms",
+			description:  "should prioritize client form over user client form",
+		},
+	}
+	
+	for _, test := range tests {
+		t.Run(test.description, func(t *testing.T) {
+			result := module.GetFormNameFromResource(test.resourceName)
+			if result != test.expectedForm {
+				t.Errorf("GetFormNameFromResource(%s) = %s, expected %s", 
+					test.resourceName, result, test.expectedForm)
+			}
+		})
+	}
+}
+
+func TestGetFormNameFromResource_FallbackBehavior(t *testing.T) {
+	module := &Module{
+		FormDefinitions: make(map[string]*parser.FormDefinition),
+	}
+	
+	// Test with only user forms available (should still work as fallback)
+	module.FormDefinitions["user_databases"] = &parser.FormDefinition{}
+	module.FormDefinitions["user_networks"] = &parser.FormDefinition{}
+	
+	tests := []struct {
+		resourceName string
+		expectedForm string
+		description  string
+	}{
+		{
+			resourceName: "database",
+			expectedForm: "user_databases",
+			description:  "should fallback to user form when main form not available",
+		},
+		{
+			resourceName: "network",
+			expectedForm: "user_networks",
+			description:  "should fallback to user form when main form not available",
+		},
+		{
+			resourceName: "nonexistent",
+			expectedForm: "nonexistent",
+			description:  "should return resource name when no forms match",
+		},
+	}
+	
+	for _, test := range tests {
+		t.Run(test.description, func(t *testing.T) {
+			result := module.GetFormNameFromResource(test.resourceName)
+			if result != test.expectedForm {
+				t.Errorf("GetFormNameFromResource(%s) = %s, expected %s", 
+					test.resourceName, result, test.expectedForm)
+			}
+		})
+	}
+}
+
 func TestLoadFormDefinitions(t *testing.T) {
 	module := &Module{
 		Name:                   "rdb",
