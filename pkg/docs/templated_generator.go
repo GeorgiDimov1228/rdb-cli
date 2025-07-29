@@ -205,18 +205,18 @@ func (g *TemplatedGenerator) buildIndexData(resourceNames []string, format strin
 		},
 		QuickStart: templates.QuickStartInfo{
 			HelpExamples: []templates.ExampleInfo{
-				{"./rdb vm --help", "Standard help (shows 10 optional fields)", "help"},
-				{"./rdb vm --verbose --help", "Verbose help (shows all fields)", "help"},
-				{"./rdb vm --examples --help", "Comprehensive examples", "help"},
+				{Command: "./rdb vm --help", Comment: "Standard help (shows 10 optional fields)", Category: "help"},
+				{Command: "./rdb vm --verbose --help", Comment: "Verbose help (shows all fields)", Category: "help"},
+				{Command: "./rdb vm --examples --help", Comment: "Comprehensive examples", Category: "help"},
 			},
 			FieldExamples: []templates.ExampleInfo{
-				{"./rdb vm fields", "Show all fields with types and validation", "fields"},
-				{"./rdb vm fields --required", "Show only required fields", "fields"},
-				{"./rdb vm fields --format json", "Export field information as JSON", "fields"},
+				{Command: "./rdb vm fields", Comment: "Show all fields with types and validation", Category: "fields"},
+				{Command: "./rdb vm fields --required", Comment: "Show only required fields", Category: "fields"},
+				{Command: "./rdb vm fields --format json", Comment: "Export field information as JSON", Category: "fields"},
 			},
 			InteractiveExamples: []templates.ExampleInfo{
-				{"./rdb vm create --interactive", "Interactive creation with guided prompts", "interactive"},
-				{"./rdb database create --interactive", "Interactive creation for any resource", "interactive"},
+				{Command: "./rdb vm create --interactive", Comment: "Interactive creation with guided prompts", Category: "interactive"},
+				{Command: "./rdb database create --interactive", Comment: "Interactive creation for any resource", Category: "interactive"},
 			},
 		},
 		Metadata: templates.MetadataInfo{
