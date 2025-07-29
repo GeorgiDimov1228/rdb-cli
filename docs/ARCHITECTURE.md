@@ -66,6 +66,7 @@ graph TD
 - SSH auto-detection: ed25519 → ecdsa → rsa → dsa
 - Cross-platform support
 - Security: Separates secrets from config
+- **Permission filtering priority**: `--all` flag → `RDB_MENU_FILTER_ENABLED` env → default (`true`)
 
 ### 2. Schema Parser (`pkg/parser/`)
 **Transforms JSON forms into Go structs:**
@@ -112,6 +113,15 @@ graph TD
 - Resource name transformations (`host_vms` → `vm`)
 - Form definition caching
 - RDB-specific naming conventions
+- **Menu-based permission filtering** with API integration and caching
+
+### 9. Permission System (`pkg/modules/rdb/menu_filter.go`)
+**Menu-based resource filtering:**
+- Fetches accessible menu items from `/common/menu_items` API
+- Maps menu item codes to CLI resource names (`host_vms` → `vms`)
+- 5-minute caching for performance optimization
+- Thread-safe with mutex protection
+- Graceful fallback when API calls fail
 
 ## Design Patterns
 
@@ -139,6 +149,12 @@ When schemas change, CLI automatically adapts:
 - CLI flag: `--debug`
 - Environment: `RDB_DEBUG=1`
 - YAML config: `debug.enabled: true`
+
+### Permission Filtering Configuration
+**Multiple control methods (in priority order):**
+1. CLI flag: `--all` (always shows all resources)
+2. Environment: `RDB_MENU_FILTER_ENABLED=true/false`
+3. Default: `true` (filtering enabled for security)
 
 ## Testing Strategy
 
@@ -171,6 +187,7 @@ make test-coverage-html    # HTML coverage report
 - API unreachable → Clear error with suggestions  
 - Auth failure → Token setup instructions
 - Missing SSH keys → Auto-generation guidance
+- **Menu items API fails → Show all resources with warning, suggest `--all` flag**
 
 ## Future Enhancements
 

@@ -12,6 +12,82 @@ Schema-driven CLI for managing VMs, databases, load balancers, and 400+ cloud re
 - **📊 Multiple Formats**: Table, JSON output, and comprehensive documentation generation
 - **⚡ Fast & Lightweight**: Single 15MB binary, no dependencies
 - **🔧 400+ Resources**: VMs, databases, networks, DNS, and more
+- **🛡️ Permission-Based Filtering**: Shows only resources you have access to
+
+## 🛡️ Permission-Based Resource Filtering
+
+RDB CLI automatically filters available commands based on your user permissions via menu items. This ensures you only see resources you can actually manage, improving security and reducing command clutter.
+
+### How It Works
+
+The CLI fetches your accessible menu items from the API and only displays resources you have permissions for:
+
+```bash
+# Shows only resources you have access to (default behavior)
+rdb --help
+
+# Example: User with VM and database access sees:
+Available Commands:
+  vm           Manage Virtual Machines resources
+  database     Manage Databases resources
+  help         Help about any command
+  version      Print the version number
+```
+
+### Show All Resources
+
+Use `--all` to bypass filtering and see all available resources:
+
+```bash
+# Show all 400+ resources regardless of permissions
+rdb --all --help
+
+# Useful for admins or debugging
+rdb --all vm --help
+```
+
+### Configuration Options
+
+**Command-line flag:**
+```bash
+rdb --all --help                    # Show all resources
+```
+
+**Environment variable:**
+```bash
+export RDB_MENU_FILTER_ENABLED=false   # Disable filtering permanently
+export RDB_MENU_FILTER_ENABLED=true    # Enable filtering permanently
+rdb --help
+```
+
+**Config file**: Menu filtering is not configurable via config file. Use environment variable or `--all` flag instead.
+
+### Error Handling
+
+If the CLI cannot load your permissions (network issues, auth problems), it automatically falls back to showing all resources with a warning:
+
+```bash
+$ rdb --help
+Warning: Unable to load user permissions, displaying all available resources. Use --all to suppress this warning.
+
+Available Commands:
+  anycast_domain    Manage Anycast Domains resources
+  # ... all 400+ resources shown
+```
+
+Use `--all` to suppress this warning:
+```bash
+rdb --all --help    # No warning message
+```
+
+### Debug Mode
+
+Enable debug mode to see detailed permission loading information:
+
+```bash
+rdb --debug --help
+# Shows: "Debug: Menu filtering enabled, found 12 accessible resources"
+```
 
 ## 🚀 Quick Start
 
@@ -100,6 +176,9 @@ ssh:
   
 debug:
   enabled: false
+
+# menu_filter is controlled via environment variable RDB_MENU_FILTER_ENABLED=true/false
+# Default: true (filtering enabled for security)
 ```
 
 **Config locations** (in order of priority):
@@ -108,11 +187,17 @@ debug:
 - Environment variables
 - Command-line flags
 
+**Menu filtering priority** (highest to lowest):
+1. `--all` flag (always shows all resources)
+2. `RDB_MENU_FILTER_ENABLED` environment variable (`true`/`false`)
+3. Default: `true` (filtering enabled for security)
+
 ## 📖 Usage Examples
 
 ### Discovery
 ```bash
-rdb --help                     # Available resources
+rdb --help                     # Available resources (filtered by permissions)
+rdb --all --help               # All 400+ resources (bypass permissions)
 rdb client_vm --help           # VM operations  
 rdb client_vm --help --verbose # All actions & fields
 rdb client_vm --help --fields  # Field details only
@@ -250,6 +335,8 @@ export RDB_API_BASE_URL="https://custom.radibase.com"
 export RDB_OUTPUT_FORMAT="json"
 export RDB_SSH_PUBLIC_KEY_PATH="~/.ssh/custom_key.pub"
 export RDB_DEBUG=1
+export RDB_MENU_FILTER_ENABLED=false  # Disable permission-based filtering
+export RDB_MENU_FILTER_ENABLED=true   # Enable permission-based filtering
 ```
 
 ### Troubleshooting
@@ -260,6 +347,11 @@ git submodule update --init --recursive && make build
 # Auth errors  
 echo $RDB_API_BEARER_TOKEN  # Should show token
 rdb client_vm list --debug  # See HTTP errors
+
+# Resources not showing (permission filtering)
+rdb --all --help            # Show all resources, bypass permissions
+rdb --debug --help          # See permission loading details
+export RDB_MENU_FILTER_ENABLED=false  # Disable filtering permanently
 
 # Debug
 export RDB_DEBUG=1  # Persistent debug mode

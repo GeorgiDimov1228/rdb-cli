@@ -112,6 +112,22 @@ func (g *CommandGenerator) generateResourceCommands(parentCmd *cobra.Command, fo
 	// Sort to prioritize main forms over user/client forms
 	sortedForms := g.sortFormsByPriority(formNames)
 
+	// Get accessible resources from menu filter (if enabled)
+	var accessibleResources map[string]bool
+	if g.Module.MenuFilter != nil && g.Module.APIClient.Config != nil && g.Module.APIClient.Config.MenuFilter.Enabled {
+		accessible, err := g.Module.MenuFilter.GetAccessibleResources()
+		if err != nil {
+			// If menu filter fails, log warning and show all resources (fallback)
+			if g.Module.APIClient.Config.Debug.Enabled {
+				fmt.Printf("Debug: Menu filter error details: %v\n", err)
+			}
+			fmt.Printf("Warning: Unable to load user permissions, displaying all available resources. Use --all to suppress this warning.\n")
+			accessibleResources = nil
+		} else {
+			accessibleResources = accessible
+		}
+	}
+
 	// Generate commands for each resource
 	for _, formName := range sortedForms {
 		formDef := formDefinitions[formName]
@@ -119,6 +135,11 @@ func (g *CommandGenerator) generateResourceCommands(parentCmd *cobra.Command, fo
 
 		// Skip if command already exists
 		if addedCommands[resourceName] {
+			continue
+		}
+
+		// Skip if resource is not accessible to the user (menu filter)
+		if accessibleResources != nil && !accessibleResources[resourceName] {
 			continue
 		}
 
@@ -192,6 +213,22 @@ func (g *CommandGenerator) generateFlatCommands(rootCmd *cobra.Command) error {
 	// Sort to prioritize main forms over user/client forms
 	sortedForms := g.sortFormsByPriority(formNames)
 
+	// Get accessible resources from menu filter (if enabled)
+	var accessibleResources map[string]bool
+	if g.Module.MenuFilter != nil && g.Module.APIClient.Config != nil && g.Module.APIClient.Config.MenuFilter.Enabled {
+		accessible, err := g.Module.MenuFilter.GetAccessibleResources()
+		if err != nil {
+			// If menu filter fails, log warning and show all resources (fallback)
+			if g.Module.APIClient.Config.Debug.Enabled {
+				fmt.Printf("Debug: Menu filter error details: %v\n", err)
+			}
+			fmt.Printf("Warning: Unable to load user permissions, displaying all available resources. Use --all to suppress this warning.\n")
+			accessibleResources = nil
+		} else {
+			accessibleResources = accessible
+		}
+	}
+
 	// Generate flat commands for each resource (prioritize main forms)
 	for _, formName := range sortedForms {
 		formDef, err := g.Module.GetFormDefinition(formName)
@@ -203,6 +240,11 @@ func (g *CommandGenerator) generateFlatCommands(rootCmd *cobra.Command) error {
 		// Skip if command already exists or if it's a user form (to avoid cluttering)
 		// Allow client forms but skip user forms
 		if addedCommands[resourceName] || strings.HasPrefix(formName, "user_") {
+			continue
+		}
+
+		// Skip if resource is not accessible to the user (menu filter)
+		if accessibleResources != nil && !accessibleResources[resourceName] {
 			continue
 		}
 

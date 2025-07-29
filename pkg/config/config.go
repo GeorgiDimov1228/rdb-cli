@@ -9,10 +9,11 @@ import (
 
 // Config represents the application configuration
 type Config struct {
-	API    APIConfig    `json:"api" yaml:"api"`
-	Output OutputConfig `json:"output" yaml:"output"`
-	SSH    SSHConfig    `json:"ssh" yaml:"ssh"`
-	Debug  DebugConfig  `json:"debug" yaml:"debug"`
+	API        APIConfig        `json:"api" yaml:"api"`
+	Output     OutputConfig     `json:"output" yaml:"output"`
+	SSH        SSHConfig        `json:"ssh" yaml:"ssh"`
+	Debug      DebugConfig      `json:"debug" yaml:"debug"`
+	MenuFilter MenuFilterConfig `json:"menu_filter"`
 }
 
 // APIConfig represents API configuration
@@ -35,6 +36,11 @@ type SSHConfig struct {
 // DebugConfig represents debug configuration
 type DebugConfig struct {
 	Enabled bool `json:"enabled" yaml:"enabled"`
+}
+
+// MenuFilterConfig represents menu filtering configuration  
+type MenuFilterConfig struct {
+	Enabled bool `json:"enabled"`
 }
 
 // LoadConfig loads configuration from YAML file, with environment variable overrides
@@ -69,6 +75,9 @@ func LoadConfig() *Config {
 	if config.SSH.PrivateKeyPath == "" {
 		config.SSH.PrivateKeyPath = detectSSHPrivateKey()
 	}
+	
+	// Set menu filter default to true (secure by default)
+	config.MenuFilter.Enabled = true
 
 	// Override with environment variables if present
 	if baseURL := os.Getenv("RDB_API_BASE_URL"); baseURL != "" {
@@ -94,6 +103,15 @@ func LoadConfig() *Config {
 	// Check debug environment variable
 	if debugEnabled := os.Getenv("RDB_DEBUG"); debugEnabled == "true" || debugEnabled == "1" {
 		config.Debug.Enabled = true
+	}
+
+	// Check menu filter environment variable
+	if menuFilterEnabled := os.Getenv("RDB_MENU_FILTER_ENABLED"); menuFilterEnabled != "" {
+		if menuFilterEnabled == "false" || menuFilterEnabled == "0" {
+			config.MenuFilter.Enabled = false
+		} else if menuFilterEnabled == "true" || menuFilterEnabled == "1" {
+			config.MenuFilter.Enabled = true
+		}
 	}
 
 	return config

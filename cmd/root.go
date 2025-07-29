@@ -2,6 +2,8 @@ package cmd
 
 import (
 	"fmt"
+	"os"
+	"strings"
 
 	"rdb-cli/pkg/api"
 	"rdb-cli/pkg/config"
@@ -32,6 +34,7 @@ func init() {
 	rootCmd.PersistentFlags().String("output", "table", "Output format (table, json)")
 	rootCmd.PersistentFlags().Bool("verbose", false, "Enable verbose output")
 	rootCmd.PersistentFlags().Bool("debug", false, "Enable debug output")
+	rootCmd.PersistentFlags().Bool("all", false, "Show all resources regardless of user permissions")
 
 	// Load configuration immediately for command generation
 	cfg = config.LoadConfig()
@@ -46,6 +49,14 @@ func init() {
 func generateDynamicCommands() {
 	cfg.DebugPrintf("generateDynamicCommands called\n")
 
+	// Check for --all flag in command line arguments
+	for _, arg := range os.Args {
+		if strings.Contains(arg, "--all") {
+			cfg.MenuFilter.Enabled = false
+			break
+		}
+	}
+
 	// Check if config is valid (if not, skip dynamic generation)
 	if cfg == nil {
 		cfg.DebugPrintf("cfg is nil\n")
@@ -53,7 +64,6 @@ func generateDynamicCommands() {
 	}
 
 	if cfg.API.BearerToken == "" {
-		cfg.DebugPrintf("Bearer token is empty\n")
 		return
 	}
 
@@ -78,6 +88,11 @@ func initializeApp(cmd *cobra.Command) error {
 	// Check if debug flag is set and override config
 	if debug, _ := cmd.Flags().GetBool("debug"); debug {
 		cfg.Debug.Enabled = true
+	}
+
+	// Check if all flag is set and override config
+	if showAll, _ := cmd.Flags().GetBool("all"); showAll {
+		cfg.MenuFilter.Enabled = false
 	}
 
 	// Validate configuration
