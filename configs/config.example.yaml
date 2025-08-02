@@ -1,0 +1,29 @@
+# RDB CLI Configuration Example
+# Copy this file to ~/.rdb-cli/config.yaml and customize as needed
+
+api:
+  # Base URL for the RDB API
+  base_url: "https://box.radibase.com/api"
+  
+  # Bearer token for authentication
+  # IMPORTANT: Set this via RDB_API_BEARER_TOKEN environment variable for security
+  bearer_token: "your-bearer-token-here"
+  
+output:
+  # Default output format: table or json
+  format: "table"
+
+# SSH key configuration for VM provisioning
+ssh:
+  # Path to SSH public key (leave empty for auto-detection: ed25519 > ecdsa > rsa > dsa)
+  # Auto-detection works on Linux, macOS, Windows (WSL/Git Bash)
+  public_key_path: ""
+  
+  # Path to SSH private key (leave empty for auto-detection)
+  private_key_path: ""
+
+# Debug configuration
+debug:
+  # Enable debug output (can also be set via --debug flag or RDB_DEBUG environment variable)
+  enabled: false
+
