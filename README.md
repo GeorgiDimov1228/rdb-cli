@@ -1,93 +1,398 @@
-# rdb-cli 
+# RDB CLI
 
+> **Command-line interface for Radibase cloud infrastructure management**
 
+Schema-driven CLI for managing VMs, databases, load balancers, and 400+ cloud resources. Zero hardcoded commands - everything generated from JSON definitions.
 
-## Getting started
+## ✨ Features
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- **🚀 Zero Configuration**: Auto-detects SSH keys and environment
+- **🔒 Secure Authentication**: Bearer token with multiple config options
+- **📱 Cross-Platform**: Linux, macOS, Windows (WSL/Git Bash)
+- **📊 Multiple Formats**: Table, JSON output, and comprehensive documentation generation
+- **⚡ Fast & Lightweight**: Single 15MB binary, no dependencies
+- **🔧 400+ Resources**: VMs, databases, networks, DNS, and more
+- **🛡️ Permission-Based Filtering**: Shows only resources you have access to
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## 🛡️ Permission-Based Resource Filtering
 
-## Add your files
+RDB CLI automatically filters available commands based on your user permissions via menu items. This ensures you only see resources you can actually manage, improving security and reducing command clutter.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### How It Works
+
+The CLI fetches your accessible menu items from the API and only displays resources you have permissions for:
+
+```bash
+# Shows only resources you have access to (default behavior)
+rdb --help
+
+# Example: User with VM and database access sees:
+Available Commands:
+  vm           Manage Virtual Machines resources
+  database     Manage Databases resources
+  help         Help about any command
+  version      Print the version number
+```
+
+### Show All Resources
+
+Use `--all` to bypass filtering and see all available resources:
+
+```bash
+# Show all 400+ resources regardless of permissions
+rdb --all --help
+
+# Useful for admins or debugging
+rdb --all vm --help
+```
+
+### Configuration Options
+
+**Command-line flag:**
+```bash
+rdb --all --help                    # Show all resources
+```
+
+**Environment variable:**
+```bash
+export RDB_MENU_FILTER_ENABLED=false   # Disable filtering permanently
+export RDB_MENU_FILTER_ENABLED=true    # Enable filtering permanently
+rdb --help
+```
+
+**Config file**: Menu filtering is not configurable via config file. Use environment variable or `--all` flag instead.
+
+### Error Handling
+
+If the CLI cannot load your permissions (network issues, auth problems), it automatically falls back to showing all resources with a warning:
+
+```bash
+$ rdb --help
+Warning: Unable to load user permissions, displaying all available resources. Use --all to suppress this warning.
+
+Available Commands:
+  anycast_domain    Manage Anycast Domains resources
+  # ... all 400+ resources shown
+```
+
+Use `--all` to suppress this warning:
+```bash
+rdb --all --help    # No warning message
+```
+
+### Debug Mode
+
+Enable debug mode to see detailed permission loading information:
+
+```bash
+rdb --debug --help
+# Shows detailed [DEBUG] output for API calls and permission loading
+```
+
+## 🚀 Quick Start
+
+### 1. Installation
+
+**Download binary**:
+```bash
+curl -L https://git.radibase.com/devops/rdb-cli/-/releases -o rdb
+chmod +x rdb && sudo mv rdb /usr/local/bin/
+```
+
+**Build from source**:
+```bash
+git clone https://git.radibase.com/devops/rdb-cli.git
+
+# update sumodule 
+git pull --recurse-submodules && git submodule update --remote
+
+cd rdb-cli && make build
+```
+
+### 2. Authentication
+
+```bash
+export RDB_API_BEARER_TOKEN="your_token_here"
+```
+
+### 3. Basic Usage
+
+```bash
+# List resources
+rdb vm list
+rdb database list
+
+# Create resources  
+rdb vm create --hostname web-server --ram 4096 --cpu 2
+rdb database create --name myapp-db --db_type mysql
+
+# Manage lifecycle
+rdb vm start vm-12345
+rdb vm stop vm-12345
+```
+
+## ⚙️ Configuration
+
+### Authentication (Required)
+```bash
+export RDB_API_BEARER_TOKEN="your_token_here"
+```
+
+### SSH Keys (Auto-detected)
+Priority: `id_ed25519.pub` > `id_ecdsa.pub` > `id_rsa.pub` > `id_dsa.pub`
+
+**Custom path**:
+```bash
+export RDB_SSH_PUBLIC_KEY_PATH="~/.ssh/custom_key.pub"
+```
+
+### Output Format
+```bash
+export RDB_OUTPUT_FORMAT="json"  # or "table"
+rdb vm list --output json        # per-command
+```
+
+### Config File (Optional)
+
+**Quick Setup**:
+```bash
+# Copy example config and customize
+cp configs/config.example.yaml ~/.rdb-cli/config.yaml
+# Edit with your settings
+```
+
+**Example configuration** (`configs/config.example.yaml`):
+```yaml
+api:
+  base_url: "https://box.radibase.com/api"
+  bearer_token: "your-bearer-token-here"  # Use RDB_API_BEARER_TOKEN env var instead
+  
+output:
+  format: "table"  # or "json"
+
+ssh:
+  public_key_path: ""   # Auto-detected if empty
+  private_key_path: ""  # Auto-detected if empty
+  
+debug:
+  enabled: false
+
+# menu_filter is controlled via environment variable RDB_MENU_FILTER_ENABLED=true/false
+# Default: true (filtering enabled for security)
+```
+
+**Config locations** (in order of priority):
+- `./config.yaml` (current directory)
+- `~/.rdb-cli/config.yaml` (recommended)
+- Environment variables
+- Command-line flags
+
+**Menu filtering priority** (highest to lowest):
+1. `--all` flag (always shows all resources)
+2. `RDB_MENU_FILTER_ENABLED` environment variable (`true`/`false`)
+3. Default: `true` (filtering enabled for security)
+
+## 📖 Usage Examples
+
+### Discovery
+```bash
+rdb --help                     # Available resources (filtered by permissions)
+rdb --all --help               # All 400+ resources (bypass permissions)
+rdb client_vm --help           # VM operations  
+rdb client_vm --help --verbose # All actions & fields
+rdb client_vm --help --fields  # Field details only
+rdb docs generate --resource vm # Comprehensive documentation
+```
+
+### Resource Management
+```bash
+# List (ID is always first column)
+rdb client_vm list
+rdb client_vm list --hostname "web-01"
+
+# Operations (use ID from first column)
+rdb client_vm view 34643
+rdb client_vm update 34643 --hostname "new-name"
+rdb client_vm delete_vm 34643
+rdb client_vm resize_vm 34643 --product_id 5
+```
+
+### Creation
+```bash
+# Interactive (recommended)
+rdb client_vm create --interactive
+
+# Direct
+rdb client_vm create --hostname "server" --ram 4096 [other required fields]
+```
+
+### Databases & Networking
+```bash
+rdb database list  
+rdb database create --name app-db --db_type mysql --active
+rdb database backup db-67890
+
+rdb lb create --name api-lb --lb_type haproxy
+rdb net create --name private-net --cidr "10.0.0.0/24"
+rdb dns_record create --name api.example.com --type A --value "192.168.1.100"
+```
+
+### Scripting & Automation
+```bash
+# JSON output for automation
+rdb client_vm list --output json
+
+# Store ID for reuse
+VM_ID=$(rdb client_vm list --hostname "web-01" --output json | jq -r '.data[].id')
+rdb client_vm start_vm $VM_ID
+
+# Debug output
+rdb --debug client_vm list
+```
+
+### Generate Documentation
+```bash
+rdb docs generate                         # Generate all documentation (markdown)
+rdb docs generate --format html          # Generate HTML documentation
+rdb docs generate --resource vm          # Generate docs for specific resource
+rdb docs generate --output ./docs        # Specify output directory
+```
+
+### Shell Completion
+
+⏺ The `./rdb completion zsh` command generates a zsh shell autocompletion script for the RDB CLI.
+
+**What it does:**
+- Generates shell completion code that enables tab-completion for RDB commands, subcommands, and flags in zsh
+- Allows you to press `Tab` to autocomplete command names, options, and arguments
+- Provides command descriptions during completion (unless `--no-descriptions` is used)
+
+**Usage examples:**
+```bash
+ # outputs the completion script to stdout
+./rdb completion zsh                                     
+# loads completions for current session
+autoload -U compinit && compinit
+source <(./rdb completion zsh)                           
 
 ```
-cd existing_repo
-git remote add origin https://git.radibase.com/devops/rdb-cli.git
-git branch -M main
-git push -uf origin main
+
+
+**Available shells:**
+- `rdb completion bash` - Bash completion
+- `rdb completion zsh` - Zsh completion  
+- `rdb completion fish` - Fish completion
+- `rdb completion powershell` - PowerShell completion
+
+### Interactive Mode for Creation
+
+Interactive mode provides guided prompts with smart partial matching:
+- Select by option number (1-n), option code, or partial name
+- Case-insensitive matching (`ubuntu` = `UBUNTU`)
+- Space-separated keywords for better matching (`ubuntu 24`, `z1 1cpu`)
+
+**Examples:**
+```bash
+# Instead of selecting option numbers, type partial matches:
+VPC: netherlands          # Matches "RDB Netherlands"
+Image: ubuntu 24         # Matches "Ubuntu 24.04"
+SSH Key: devops          # Matches "Dimitar Vanev - DevOps"
+Region: amsterdam        # Matches first Amsterdam option
+Product: z1 1cpu         # Matches "Z1-1CPU-1RAM-25SSD-*"
 ```
 
-## Integrate with your tools
+## 🔧 For Developers
 
-- [ ] [Set up project integrations](https://git.radibase.com/devops/rdb-cli/-/settings/integrations)
+### Development Setup
+```bash
+git clone https://github.com/your-org/rdb-cli.git
+cd rdb-cli
+git submodule update --init --recursive  # Essential for command generation
+make dev
+```
 
-## Collaborate with your team
+### Build Commands
+```bash
+make build                  # Build with version injection
+make build-all             # Multi-platform builds
+make test                  # Run tests
+make test-coverage         # Coverage summary  
+make test-coverage-html    # HTML coverage report
+make clean                 # Clean artifacts
+```
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Version Management
+```bash
+echo "1.0.2" > VERSION      # Update version
+make build                  # Auto-injects from VERSION file
+./rdb version               # Check version
+```
 
-## Test and Deploy
+### Environment Variables
+```bash
+# Required
+export RDB_API_BEARER_TOKEN="your_token_here"
 
-Use the built-in continuous integration in GitLab.
+# Optional
+export RDB_API_BASE_URL="https://custom.radibase.com"
+export RDB_OUTPUT_FORMAT="json"
+export RDB_SSH_PUBLIC_KEY_PATH="~/.ssh/custom_key.pub"
+export RDB_DEBUG=1
+export RDB_MENU_FILTER_ENABLED=false  # Disable permission-based filtering
+export RDB_MENU_FILTER_ENABLED=true   # Enable permission-based filtering
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Troubleshooting
+```bash
+# Commands missing
+git submodule update --init --recursive && make build
 
-***
+# Auth errors  
+echo $RDB_API_BEARER_TOKEN  # Should show token
+rdb client_vm list --debug  # See HTTP errors
 
-# Editing this README
+# Resources not showing (permission filtering)
+rdb --all --help            # Show all resources, bypass permissions
+rdb --debug --help          # See permission loading details
+export RDB_MENU_FILTER_ENABLED=false  # Disable filtering permanently
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+# Debug
+export RDB_DEBUG=1  # Persistent debug mode
+rdb client_vm --verbose  # See all available fields/actions
+```
 
-## Suggestions for a good README
+### Key Workflows
+1. **Create**: `rdb client_vm create --interactive`
+2. **Manage**: `rdb client_vm list` → note ID from first column → `rdb client_vm view/update/delete ID`
+3. **Explore**: `rdb resource --verbose` to see all capabilities
+4. **Automate**: Use `--output json` + jq for scripting
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+**Core Principle**: The ID in the first column of any `list` command is what you use for all other operations.
 
-## Name
-Choose a self-explaining name for your project.
+### Project Architecture
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+**Schema-Driven**: Commands generated from 402 JSON forms across 3 modules
+- `rdb-common-resources` (68): Users, roles, permissions
+- `rdb-host-resources` (299): VMs, databases, networks  
+- `rdb-sell-resources` (35): Billing, products
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+**Zero Maintenance**: New resources automatically generate new commands
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+For technical details, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## 🤝 Contributing
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+1. Fork repository
+2. Create feature branch (`git checkout -b feature/name`)
+3. Commit changes (`git commit -m 'Add feature'`)
+4. Push branch (`git push origin feature/name`)
+5. Open Pull Request
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## 📞 Support
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+- **Issues**: [GitHub Issues](https://github.com/your-org/rdb-cli/issues)
+- **API Docs**: [box.radibase.com/docs](https://box.radibase.com/docs)
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## 📄 License
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+MIT License - see [LICENSE](LICENSE) file for details.

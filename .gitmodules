@@ -1,0 +1,10 @@
+[submodule "modules/rdb/rdb-host-resources"]
+	path = modules/rdb/rdb-host-resources
+	url = https://git.zetdev.com/rdb/rdb-host-resources.git
+	branch = develop-v2
+[submodule "modules/rdb/rdb-common-resources"]
+	path = modules/rdb/rdb-common-resources
+	url = https://git.zetdev.com/rdb/rdb-common-resources.git
+[submodule "modules/rdb/rdb-sell-resources"]
+	path = modules/rdb/rdb-sell-resources
+	url = https://git.zetdev.com/rdb/rdb-sell-resources
