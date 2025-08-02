@@ -11,12 +11,27 @@ build:
 
 # Build for multiple platforms
 build-all:
+	# Linux distributions
 	GOOS=linux GOARCH=amd64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-linux-amd64 .
 	GOOS=linux GOARCH=arm64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-linux-arm64 .
+	GOOS=linux GOARCH=386 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-linux-386 .
+	GOOS=linux GOARCH=arm go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-linux-arm .
+	# macOS distributions
 	GOOS=darwin GOARCH=amd64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-darwin-amd64 .
 	GOOS=darwin GOARCH=arm64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-darwin-arm64 .
+	# Windows distributions
 	GOOS=windows GOARCH=amd64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-windows-amd64.exe .
 	GOOS=windows GOARCH=arm64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-windows-arm64.exe .
+	GOOS=windows GOARCH=386 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-windows-386.exe .
+	# FreeBSD distributions
+	GOOS=freebsd GOARCH=amd64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-freebsd-amd64 .
+	GOOS=freebsd GOARCH=arm64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-freebsd-arm64 .
+	# OpenBSD distributions
+	GOOS=openbsd GOARCH=amd64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-openbsd-amd64 .
+	GOOS=openbsd GOARCH=arm64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-openbsd-arm64 .
+	# NetBSD distributions
+	GOOS=netbsd GOARCH=amd64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-netbsd-amd64 .
+	GOOS=netbsd GOARCH=arm64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-netbsd-arm64 .
 
 # Clean build artifacts
 clean:

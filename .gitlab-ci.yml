@@ -27,10 +27,19 @@ build:
     paths:
       - rdb-linux-amd64
       - rdb-linux-arm64
+      - rdb-linux-386
+      - rdb-linux-arm
       - rdb-darwin-amd64
       - rdb-darwin-arm64
       - rdb-windows-amd64.exe
       - rdb-windows-arm64.exe
+      - rdb-windows-386.exe
+      - rdb-freebsd-amd64
+      - rdb-freebsd-arm64
+      - rdb-openbsd-amd64
+      - rdb-openbsd-arm64
+      - rdb-netbsd-amd64
+      - rdb-netbsd-arm64
     expire_in: 1 hour
   rules:
     - if: $CI_COMMIT_TAG
@@ -53,12 +62,29 @@ release:
       ## RDB CLI Release $CI_COMMIT_TAG
       
       ### Download binaries:
+      
+      #### Linux
       - [Linux AMD64](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-linux-amd64?job=build)
       - [Linux ARM64](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-linux-arm64?job=build)
+      - [Linux i386](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-linux-386?job=build)
+      - [Linux ARM](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-linux-arm?job=build)
+      
+      #### macOS
       - [macOS Intel](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-darwin-amd64?job=build)
       - [macOS Apple Silicon](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-darwin-arm64?job=build)
+      
+      #### Windows
       - [Windows AMD64](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-windows-amd64.exe?job=build)
       - [Windows ARM64](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-windows-arm64.exe?job=build)
+      - [Windows i386](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-windows-386.exe?job=build)
+      
+      #### BSD Systems
+      - [FreeBSD AMD64](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-freebsd-amd64?job=build)
+      - [FreeBSD ARM64](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-freebsd-arm64?job=build)
+      - [OpenBSD AMD64](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-openbsd-amd64?job=build)
+      - [OpenBSD ARM64](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-openbsd-arm64?job=build)
+      - [NetBSD AMD64](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-netbsd-amd64?job=build)
+      - [NetBSD ARM64](${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-netbsd-arm64?job=build)
       
       ### Installation:
       ```bash
@@ -71,23 +97,54 @@ release:
       ```
     assets:
       links:
+        # Linux binaries
         - name: "rdb-linux-amd64"
           url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-linux-amd64?job=build"
           link_type: "package"
         - name: "rdb-linux-arm64"
           url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-linux-arm64?job=build"
           link_type: "package"
+        - name: "rdb-linux-386"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-linux-386?job=build"
+          link_type: "package"
+        - name: "rdb-linux-arm"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-linux-arm?job=build"
+          link_type: "package"
+        # macOS binaries
         - name: "rdb-darwin-amd64"
           url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-darwin-amd64?job=build"
           link_type: "package"
         - name: "rdb-darwin-arm64"
           url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-darwin-arm64?job=build"
           link_type: "package"
+        # Windows binaries
         - name: "rdb-windows-amd64.exe"
           url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-windows-amd64.exe?job=build"
           link_type: "package"
         - name: "rdb-windows-arm64.exe"
           url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-windows-arm64.exe?job=build"
+          link_type: "package"
+        - name: "rdb-windows-386.exe"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-windows-386.exe?job=build"
+          link_type: "package"
+        # BSD binaries
+        - name: "rdb-freebsd-amd64"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-freebsd-amd64?job=build"
+          link_type: "package"
+        - name: "rdb-freebsd-arm64"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-freebsd-arm64?job=build"
+          link_type: "package"
+        - name: "rdb-openbsd-amd64"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-openbsd-amd64?job=build"
+          link_type: "package"
+        - name: "rdb-openbsd-arm64"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-openbsd-arm64?job=build"
+          link_type: "package"
+        - name: "rdb-netbsd-amd64"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-netbsd-amd64?job=build"
+          link_type: "package"
+        - name: "rdb-netbsd-arm64"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/rdb-netbsd-arm64?job=build"
           link_type: "package"
   rules:
     - if: $CI_COMMIT_TAG
