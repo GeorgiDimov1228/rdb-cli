@@ -61,6 +61,8 @@ config.yaml
 # Build artifacts
 build/
 dist/
+release-*/
+*.tar.gz
 
 # Local development files
 .local/
