@@ -119,6 +119,7 @@ func (m *Module) GetResourceNameFromForm(formName string) string {
 	// Remove common prefixes, but preserve client_ prefix to avoid conflicts
 	name := strings.TrimPrefix(formName, "host_")
 	name = strings.TrimPrefix(name, "common_")
+	name = strings.TrimPrefix(name, "sell_")
 	name = strings.TrimPrefix(name, "user_")
 	name = strings.TrimPrefix(name, "raw_")
 	
