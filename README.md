@@ -269,11 +269,12 @@ rdb docs generate --output ./docs        # Specify output directory
 
 **Usage examples:**
 ```bash
-./rdb completion zsh                                      # outputs the completion script to stdout
-source <(./rdb completion zsh)                           # loads completions for current session
+ # outputs the completion script to stdout
+./rdb completion zsh                                     
+# loads completions for current session
+autoload -U compinit && compinit
+source <(./rdb completion zsh)                           
 
-# Save for permanent use (choose first writable directory from FPATH):
-./rdb completion zsh > $(echo $FPATH | tr ':' '\n' | head -1)/_rdb
 ```
 
 
