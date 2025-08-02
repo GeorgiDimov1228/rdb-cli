@@ -4,8 +4,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/spf13/cobra"
 	"rdb-cli/pkg/parser"
+
+	"github.com/spf13/cobra"
 )
 
 // DeleteGenerator handles delete command generation
@@ -24,7 +25,7 @@ func NewDeleteGenerator(baseGen *BaseGenerator) *DeleteGenerator {
 func (g *DeleteGenerator) AddSubcommand(parentCmd *cobra.Command, formName string, formDef *parser.FormDefinition) {
 	deleteCmd := &cobra.Command{
 		Use:   "delete <id>",
-		Short: fmt.Sprintf("Delete %s", formDef.Item.Title),
+		Short: fmt.Sprintf("Delete %s (Admin only)", formDef.Item.Title),
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			id := args[0]

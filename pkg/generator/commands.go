@@ -15,22 +15,22 @@ import (
 
 // CommandGenerator generates CLI commands from form definitions
 type CommandGenerator struct {
-	Module            *rdb.Module
-	APIClient         *api.Client
-	HelpGenerator     *help.Generator
-	ListGenerator     *subcommands.ListGenerator
-	CreateGenerator   *subcommands.CreateGenerator
-	ViewGenerator     *subcommands.ViewGenerator
-	UpdateGenerator   *subcommands.UpdateGenerator
-	DeleteGenerator   *subcommands.DeleteGenerator
-	FieldsGenerator   *subcommands.FieldsGenerator
-	ActionsGenerator  *subcommands.ActionsGenerator
+	Module           *rdb.Module
+	APIClient        *api.Client
+	HelpGenerator    *help.Generator
+	ListGenerator    *subcommands.ListGenerator
+	CreateGenerator  *subcommands.CreateGenerator
+	ViewGenerator    *subcommands.ViewGenerator
+	UpdateGenerator  *subcommands.UpdateGenerator
+	DeleteGenerator  *subcommands.DeleteGenerator
+	FieldsGenerator  *subcommands.FieldsGenerator
+	ActionsGenerator *subcommands.ActionsGenerator
 }
 
 // NewCommandGenerator creates a new command generator
 func NewCommandGenerator(module *rdb.Module, apiClient *api.Client) *CommandGenerator {
 	baseGen := subcommands.NewBaseGenerator(module, apiClient)
-	
+
 	return &CommandGenerator{
 		Module:           module,
 		APIClient:        apiClient,
@@ -171,14 +171,14 @@ func (g *CommandGenerator) generateResourceCommands(parentCmd *cobra.Command, fo
 		// NOW set up dynamic help that introspects the actual subcommands that were just added
 		// Store the original help function before we override it
 		originalHelpFunc := resourceCmd.HelpFunc()
-		
+
 		resourceCmd.SetHelpFunc(func(cmd *cobra.Command, args []string) {
 			// Check if this is the resource command itself or a subcommand
 			if cmd.Use == resourceName {
 				// This is the resource command - use enhanced help
 				verbose, _ := cmd.Flags().GetBool("verbose")
 				fields, _ := cmd.Flags().GetBool("fields")
-				
+
 				// Use dynamic help that introspects actual subcommands
 				if verbose || fields {
 					g.HelpGenerator.GenerateEnhancedHelp(formDef, commandPath, verbose, fields)
@@ -276,14 +276,14 @@ func (g *CommandGenerator) generateFlatCommands(rootCmd *cobra.Command) error {
 		// NOW set up dynamic help that introspects the actual subcommands that were just added
 		// Store the original help function before we override it
 		originalHelpFunc := resourceCmd.HelpFunc()
-		
+
 		resourceCmd.SetHelpFunc(func(cmd *cobra.Command, args []string) {
 			// Check if this is the resource command itself or a subcommand
 			if cmd.Use == resourceName {
 				// This is the resource command - use enhanced help
 				verbose, _ := cmd.Flags().GetBool("verbose")
 				fields, _ := cmd.Flags().GetBool("fields")
-				
+
 				// Use dynamic help that introspects actual subcommands
 				if verbose || fields {
 					g.HelpGenerator.GenerateEnhancedHelp(formDef, commandPath, verbose, fields)
