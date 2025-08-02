@@ -30,6 +30,11 @@ func (p *Prompter) askYesNo(question string) bool {
 	}
 }
 
+// GetRequiredFields returns sorted list of required fields with dependency-aware ordering (exported for testing)
+func (p *Prompter) GetRequiredFields(formDef *parser.FormDefinition) []parser.Field {
+	return p.getRequiredFields(formDef)
+}
+
 // getRequiredFields returns sorted list of required fields with dependency-aware ordering
 func (p *Prompter) getRequiredFields(formDef *parser.FormDefinition) []parser.Field {
 	var fields []parser.Field
@@ -70,22 +75,43 @@ func (p *Prompter) sortFieldsByDependencies(fields []parser.Field, formDef *pars
 		fieldMap[field.Code] = field
 	}
 	
-	// Build dependency map: child -> parent
+	// Build dependency map: child -> immediate parent
 	dependencies := make(map[string]string)
 	
-	// Scan all fields in the form to find dependency relationships
+	// Scan all fields to build proper dependency chain
 	for _, field := range formDef.EditFields {
-		// If this field has dependent fields, map them as children
-		if field.DependentCode != "" {
-			// Check if the dependent field is in our fields list
-			if _, exists := fieldMap[field.DependentCode]; exists {
-				dependencies[field.DependentCode] = field.Code
-			}
+		// Only consider fields that are in our required fields list
+		if _, exists := fieldMap[field.Code]; !exists {
+			continue
 		}
-		if field.DependentCode2 != "" {
-			// Check if the dependent field is in our fields list  
-			if _, exists := fieldMap[field.DependentCode2]; exists {
-				dependencies[field.DependentCode2] = field.Code
+		
+		// If this field is a dependentselect, find its immediate parent
+		if field.Type == "dependentselect" {
+			// Find the field that declares this field as a dependent
+			for _, parentField := range formDef.EditFields {
+				// Check if parentField declares this field as dependent
+				if parentField.DependentCode == field.Code {
+					// This field depends on parentField
+					if _, parentExists := fieldMap[parentField.Code]; parentExists {
+						dependencies[field.Code] = parentField.Code
+						break
+					}
+				} else if parentField.DependentCode2 == field.Code {
+					// Check if there's a more immediate parent via DependentCode
+					immediateParent := parentField.DependentCode
+					if immediateParent != "" {
+						// Check if the immediate parent is in our fields list
+						if _, immediateExists := fieldMap[immediateParent]; immediateExists {
+							dependencies[field.Code] = immediateParent
+							break
+						}
+					}
+					// Fallback to the parent field itself
+					if _, parentExists := fieldMap[parentField.Code]; parentExists {
+						dependencies[field.Code] = parentField.Code
+						break
+					}
+				}
 			}
 		}
 	}
