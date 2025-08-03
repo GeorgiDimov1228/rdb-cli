@@ -378,21 +378,4 @@ rdb client_vm --verbose  # See all available fields/actions
 
 **Zero Maintenance**: New resources automatically generate new commands
 
-For technical details, see [ARCHITECTURE.md](ARCHITECTURE.md).
-
-## 🤝 Contributing
-
-1. Fork repository
-2. Create feature branch (`git checkout -b feature/name`)
-3. Commit changes (`git commit -m 'Add feature'`)
-4. Push branch (`git push origin feature/name`)
-5. Open Pull Request
-
-## 📞 Support
-
-- **Issues**: [GitHub Issues](https://github.com/your-org/rdb-cli/issues)
-- **API Docs**: [box.radibase.com/docs](https://box.radibase.com/docs)
-
-## 📄 License
-
-MIT License - see [LICENSE](LICENSE) file for details.
+For technical details, see [ARCHITECTURE.md](/docs/ARCHITECTURE.md).
