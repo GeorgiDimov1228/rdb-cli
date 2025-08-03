@@ -38,7 +38,7 @@ type DebugConfig struct {
 	Enabled bool `json:"enabled" yaml:"enabled"`
 }
 
-// MenuFilterConfig represents menu filtering configuration  
+// MenuFilterConfig represents menu filtering configuration
 type MenuFilterConfig struct {
 	Enabled bool `json:"enabled"`
 }
@@ -46,13 +46,13 @@ type MenuFilterConfig struct {
 // LoadConfig loads configuration from YAML file, with environment variable overrides
 func LoadConfig() *Config {
 	config := &Config{}
-	
+
 	// Try to load config from multiple locations (in order of priority)
 	configPaths := []string{
-		"config.yaml",                           // Current directory
+		"config.yaml", // Current directory
 		os.ExpandEnv("$HOME/.rdb-cli/config.yaml"), // User home directory
 	}
-	
+
 	for _, configPath := range configPaths {
 		if data, err := os.ReadFile(configPath); err == nil {
 			if err := yaml.Unmarshal(data, config); err != nil {
@@ -61,10 +61,10 @@ func LoadConfig() *Config {
 			break // Use the first config file found
 		}
 	}
-	
+
 	// Set defaults if config is empty
 	if config.API.BaseURL == "" {
-		config.API.BaseURL = "https://box.radibase.com"
+		config.API.BaseURL = "https://box.radibase.com/api"
 	}
 	if config.Output.Format == "" {
 		config.Output.Format = "table"
@@ -75,7 +75,7 @@ func LoadConfig() *Config {
 	if config.SSH.PrivateKeyPath == "" {
 		config.SSH.PrivateKeyPath = detectSSHPrivateKey()
 	}
-	
+
 	// Set menu filter default to true (secure by default)
 	config.MenuFilter.Enabled = true
 
@@ -166,15 +166,15 @@ func detectSSHPublicKey() string {
 	if err != nil {
 		return "~/.ssh/id_rsa.pub"
 	}
-	
+
 	// Try common SSH key types in order of preference (newer/more secure first)
 	keyTypes := []string{
 		"id_ed25519.pub",
-		"id_ecdsa.pub", 
+		"id_ecdsa.pub",
 		"id_rsa.pub",
 		"id_dsa.pub",
 	}
-	
+
 	sshDir := homeDir + "/.ssh"
 	for _, keyType := range keyTypes {
 		keyPath := sshDir + "/" + keyType
@@ -182,7 +182,7 @@ func detectSSHPublicKey() string {
 			return "~/.ssh/" + keyType
 		}
 	}
-	
+
 	// Default to ed25519 if nothing found (most secure)
 	return "~/.ssh/id_ed25519.pub"
 }
@@ -193,15 +193,15 @@ func detectSSHPrivateKey() string {
 	if err != nil {
 		return "~/.ssh/id_rsa"
 	}
-	
+
 	// Try common SSH key types in order of preference
 	keyTypes := []string{
 		"id_ed25519",
 		"id_ecdsa",
-		"id_rsa", 
+		"id_rsa",
 		"id_dsa",
 	}
-	
+
 	sshDir := homeDir + "/.ssh"
 	for _, keyType := range keyTypes {
 		keyPath := sshDir + "/" + keyType
@@ -209,7 +209,7 @@ func detectSSHPrivateKey() string {
 			return "~/.ssh/" + keyType
 		}
 	}
-	
+
 	// Default to ed25519 if nothing found
 	return "~/.ssh/id_ed25519"
 }
