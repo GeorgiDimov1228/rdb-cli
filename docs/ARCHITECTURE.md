@@ -159,13 +159,6 @@ When schemas change, CLI automatically adapts:
 
 ## Testing Strategy
 
-**Current Status**: Some tests failing due to API signature changes
-**Coverage by Package**:
-- Config: 92.2%
-- Formatter: 95.7%  
-- Validation: 94.3%
-- API: 86.3%
-- Parser: 36.2% 
 
 **Test Commands**:
 ```bash
@@ -189,15 +182,6 @@ make test-coverage-html    # HTML coverage report
 - Auth failure → Token setup instructions
 - Missing SSH keys → Auto-generation guidance
 - **Menu items API fails → Show all resources with warning, suggest `--all` flag**
-
-## Recent Improvements
-
-### Menu Filter Enhancements (2025)
-- **Updated API endpoint**: Now uses `/common/menu_items/prepare_navigation` for better data structure
-- **Improved parsing**: Supports both old flat arrays and new grouped menu data formats
-- **Extended caching**: Increased from 5 to 15 minutes for better CLI session performance
-- **Enhanced error handling**: Added nil pointer checks and graceful degradation
-- **Comprehensive testing**: Added unit tests covering all parsing scenarios and edge cases
 
 ## Future Enhancements
 
