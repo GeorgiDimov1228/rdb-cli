@@ -71,6 +71,7 @@ graph TD
 ### 2. Schema Parser (`pkg/parser/`)
 **Transforms JSON forms into Go structs:**
 - Form inheritance using `array_replace_recursive()` logic
+- **Form definition caching with modification time validation**
 - Graceful error handling for malformed JSON
 - Schema validation with helpful errors
 
