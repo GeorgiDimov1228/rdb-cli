@@ -173,7 +173,6 @@ export RDB_MENU_FILTER_ENABLED=false
 ## Key Principles
 
 1. **Use IDs**: The ID in the first column of `list` commands is what you use for all operations
-2. **Interactive for complex**: Use `--interactive` for resources with many fields
 3. **JSON for automation**: Use `--output json` + `jq` for scripting
 4. **Test first**: Use `rdb --help` to see what resources you have access to
 
