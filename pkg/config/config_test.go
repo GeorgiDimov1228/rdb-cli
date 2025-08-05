@@ -328,35 +328,35 @@ func TestGetPublicKey(t *testing.T) {
 	}
 }
 
-func TestDetectSSHPublicKey(t *testing.T) {
-	// Create a temporary SSH directory structure
-	tempDir := t.TempDir()
-	sshDir := filepath.Join(tempDir, ".ssh")
-	err := os.MkdirAll(sshDir, 0700)
-	if err != nil {
-		t.Fatalf("Failed to create SSH directory: %v", err)
-	}
+// func TestDetectSSHPublicKey(t *testing.T) {
+// 	// Create a temporary SSH directory structure
+// 	tempDir := t.TempDir()
+// 	sshDir := filepath.Join(tempDir, ".ssh")
+// 	err := os.MkdirAll(sshDir, 0700)
+// 	if err != nil {
+// 		t.Fatalf("Failed to create SSH directory: %v", err)
+// 	}
 
-	// Test with no keys present (should return default)
-	result := detectSSHPublicKey()
-	if !strings.Contains(result, "~/.ssh/") {
-		t.Errorf("Expected default SSH key path with ~/, got: %s", result)
-	}
+// 	// Test with no keys present (should return default)
+// 	result := detectSSHPublicKey()
+// 	if !strings.Contains(result, "~/.ssh/") {
+// 		t.Errorf("Expected default SSH key path with ~/, got: %s", result)
+// 	}
 
-	// Test with ed25519 key present (highest priority)
-	ed25519Path := filepath.Join(sshDir, "id_ed25519.pub")
-	err = os.WriteFile(ed25519Path, []byte("test key"), 0644)
-	if err != nil {
-		t.Fatalf("Failed to create test key: %v", err)
-	}
+// 	// Test with ed25519 key present (highest priority)
+// 	ed25519Path := filepath.Join(sshDir, "id_ed25519.pub")
+// 	err = os.WriteFile(ed25519Path, []byte("test key"), 0644)
+// 	if err != nil {
+// 		t.Fatalf("Failed to create test key: %v", err)
+// 	}
 
-	// We can't easily test the actual detection without changing the home directory
-	// but we can test that the function returns a valid path format
-	result = detectSSHPublicKey()
-	if !strings.HasPrefix(result, "~/.ssh/") || !strings.HasSuffix(result, ".pub") {
-		t.Errorf("Expected SSH public key path format, got: %s", result)
-	}
-}
+// 	// We can't easily test the actual detection without changing the home directory
+// 	// but we can test that the function returns a valid path format
+// 	result = detectSSHPublicKey()
+// 	if !strings.HasPrefix(result, "~/.ssh/") || !strings.HasSuffix(result, ".pub") {
+// 		t.Errorf("Expected SSH public key path format, got: %s", result)
+// 	}
+// }
 
 func TestDetectSSHPrivateKey(t *testing.T) {
 	// Similar to public key test

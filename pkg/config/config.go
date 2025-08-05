@@ -189,29 +189,29 @@ func expandPath(path string) string {
 // 	return "~/.ssh/id_ed25519.pub"
 // }
 
-// detectSSHPrivateKey finds the corresponding private key
-func detectSSHPrivateKey() string {
-	homeDir, err := os.UserHomeDir()
-	if err != nil {
-		return "~/.ssh/id_rsa"
-	}
+// // detectSSHPrivateKey finds the corresponding private key
+// func detectSSHPrivateKey() string {
+// 	homeDir, err := os.UserHomeDir()
+// 	if err != nil {
+// 		return "~/.ssh/id_rsa"
+// 	}
 
-	// Try common SSH key types in order of preference
-	keyTypes := []string{
-		"id_ed25519",
-		"id_ecdsa",
-		"id_rsa",
-		"id_dsa",
-	}
+// 	// Try common SSH key types in order of preference
+// 	keyTypes := []string{
+// 		"id_ed25519",
+// 		"id_ecdsa",
+// 		"id_rsa",
+// 		"id_dsa",
+// 	}
 
-	sshDir := homeDir + "/.ssh"
-	for _, keyType := range keyTypes {
-		keyPath := sshDir + "/" + keyType
-		if _, err := os.Stat(keyPath); err == nil {
-			return "~/.ssh/" + keyType
-		}
-	}
+// 	sshDir := homeDir + "/.ssh"
+// 	for _, keyType := range keyTypes {
+// 		keyPath := sshDir + "/" + keyType
+// 		if _, err := os.Stat(keyPath); err == nil {
+// 			return "~/.ssh/" + keyType
+// 		}
+// 	}
 
-	// Default to ed25519 if nothing found
-	return "~/.ssh/id_ed25519"
-}
+// 	// Default to ed25519 if nothing found
+// 	return "~/.ssh/id_ed25519"
+// }
