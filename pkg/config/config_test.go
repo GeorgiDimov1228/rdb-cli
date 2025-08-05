@@ -33,14 +33,15 @@ func TestLoadConfig_Defaults(t *testing.T) {
 		t.Error("Expected debug to be disabled by default")
 	}
 
+	// TODO: SSH auto-detection tests commented out - feature removed as unused dead code
 	// SSH paths should be set to defaults
-	if config.SSH.PublicKeyPath == "" {
-		t.Error("Expected SSH public key path to be set to default")
-	}
-
-	if config.SSH.PrivateKeyPath == "" {
-		t.Error("Expected SSH private key path to be set to default")
-	}
+	// if config.SSH.PublicKeyPath == "" {
+	//	t.Error("Expected SSH public key path to be set to default")
+	// }
+	//
+	// if config.SSH.PrivateKeyPath == "" {
+	//	t.Error("Expected SSH private key path to be set to default")
+	// }
 }
 
 func TestLoadConfig_FromYAMLFile(t *testing.T) {

@@ -69,12 +69,14 @@ func LoadConfig() *Config {
 	if config.Output.Format == "" {
 		config.Output.Format = "table"
 	}
-	if config.SSH.PublicKeyPath == "" {
-		config.SSH.PublicKeyPath = detectSSHPublicKey()
-	}
-	if config.SSH.PrivateKeyPath == "" {
-		config.SSH.PrivateKeyPath = detectSSHPrivateKey()
-	}
+	// TODO: Test removal - SSH auto-detection appears to be unused dead code
+	// This causes 4 file system calls per command execution for no benefit
+	// if config.SSH.PublicKeyPath == "" {
+	//	config.SSH.PublicKeyPath = detectSSHPublicKey()
+	// }
+	// if config.SSH.PrivateKeyPath == "" {
+	//	config.SSH.PrivateKeyPath = detectSSHPrivateKey()
+	// }
 
 	// Set menu filter default to true (secure by default)
 	config.MenuFilter.Enabled = true
@@ -161,31 +163,31 @@ func expandPath(path string) string {
 }
 
 // detectSSHPublicKey finds the first available SSH public key
-func detectSSHPublicKey() string {
-	homeDir, err := os.UserHomeDir()
-	if err != nil {
-		return "~/.ssh/id_rsa.pub"
-	}
+// func detectSSHPublicKey() string {
+// 	homeDir, err := os.UserHomeDir()
+// 	if err != nil {
+// 		return "~/.ssh/id_rsa.pub"
+// 	}
 
-	// Try common SSH key types in order of preference (newer/more secure first)
-	keyTypes := []string{
-		"id_ed25519.pub",
-		"id_ecdsa.pub",
-		"id_rsa.pub",
-		"id_dsa.pub",
-	}
+// 	// Try common SSH key types in order of preference (newer/more secure first)
+// 	keyTypes := []string{
+// 		"id_ed25519.pub",
+// 		"id_ecdsa.pub",
+// 		"id_rsa.pub",
+// 		"id_dsa.pub",
+// 	}
 
-	sshDir := homeDir + "/.ssh"
-	for _, keyType := range keyTypes {
-		keyPath := sshDir + "/" + keyType
-		if _, err := os.Stat(keyPath); err == nil {
-			return "~/.ssh/" + keyType
-		}
-	}
+// 	sshDir := homeDir + "/.ssh"
+// 	for _, keyType := range keyTypes {
+// 		keyPath := sshDir + "/" + keyType
+// 		if _, err := os.Stat(keyPath); err == nil {
+// 			return "~/.ssh/" + keyType
+// 		}
+// 	}
 
-	// Default to ed25519 if nothing found (most secure)
-	return "~/.ssh/id_ed25519.pub"
-}
+// 	// Default to ed25519 if nothing found (most secure)
+// 	return "~/.ssh/id_ed25519.pub"
+// }
 
 // detectSSHPrivateKey finds the corresponding private key
 func detectSSHPrivateKey() string {
