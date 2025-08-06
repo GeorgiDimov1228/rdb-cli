@@ -8,6 +8,7 @@ import (
 	"rdb-cli/pkg/api"
 	"rdb-cli/pkg/config"
 	"rdb-cli/pkg/generator"
+	"rdb-cli/pkg/iac"
 	"rdb-cli/pkg/modules/rdb"
 
 	"github.com/spf13/cobra"
@@ -82,6 +83,10 @@ func generateDynamicCommands() {
 	if err := cmdGen.GenerateCommands(rootCmd); err != nil {
 		cfg.DebugPrintf("Failed to generate commands: %v\n", err)
 	}
+
+	// Add IaC commands
+	moduleAdapter := iac.NewModuleAdapter(rdbModule)
+	iac.AddIaCCommands(rootCmd, apiClient, moduleAdapter)
 }
 
 func initializeApp(cmd *cobra.Command) error {

@@ -1,0 +1,61 @@
+---
+# Complete infrastructure stack with mixed resource types
+resources:
+  # Create VPC first
+  main-vpc:
+    type: vpcs
+    fields:
+      vpc_name: company-main-vpc
+      cloud_provider: radibase
+      cloud_region: sof
+      dc: SOF1
+      cidr_block: 10.0.0.0/16
+      
+  # Create subnet in VPC
+  app-subnet:
+    type: subnets
+    fields:
+      subnet_name: application-subnet
+      vpc: company-main-vpc
+      cidr_block: 10.0.1.0/24
+      public: false
+      
+  # Create database
+  app-database:
+    type: client_databases
+    fields:
+      database_name: application-db
+      cloud_provider: radibase
+      cloud_region: sof
+      dc: SOF1
+      product_group: DB-SOF1
+      product: MySQL-8.0-SOF1
+      vpc: company-main-vpc
+      database_user: app_user
+      database_password: secure_db_pass_789
+      
+  # Create application server
+  app-server-01:
+    type: client_vm
+    fields:
+      hostname: app-server-01
+      cloud_provider: radibase
+      cloud_region: sof
+      dc: SOF1
+      product_group: VPS-SOF1
+      product: Z1-VM4-SOF1
+      vpc: company-main-vpc
+      net0: application-subnet
+      vm_image: ubuntu-22.04
+      ssh_key: company-main-key
+      
+  # Create user account
+  app-admin:
+    type: users
+    fields:
+      username: app.admin
+      email: admin@company.com
+      first_name: Application
+      last_name: Administrator
+      role: administrator
+      active: true
