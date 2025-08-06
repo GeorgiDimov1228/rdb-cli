@@ -1,0 +1,172 @@
+# Ansible Inventory Generated from RDB CLI
+# Generated on 2025-08-05 17:15:09
+
+all:
+  children:
+    client_vms:
+      hosts:
+        kube3-dv-worker-1:
+          rdb_resource_type: client_vms
+          rdb_resource_id: 31097
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+          ansible_user: root
+          ansible_port: 22
+        kube3-dv-worker-1:
+          ansible_user: root
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 31097
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+        Redis-24.04-SOF-01:
+          rdb_resource_type: client_vms
+          rdb_resource_id: 30616
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+          ansible_user: root
+          ansible_port: 22
+        Redis-24.04-SOF-01:
+          ansible_user: root
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 30616
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+        Redis-cluster-SOF-01:
+          rdb_disk: 100
+          ansible_user: root
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 30706
+          rdb_cpu: 4
+          rdb_ram: 8
+        Redis-cluster-SOF-01:
+          rdb_resource_id: 30706
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+          ansible_user: root
+          ansible_port: 22
+          rdb_resource_type: client_vms
+        kube3-dv-master-2:
+          ansible_user: root
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 31037
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+        kube3-dv-master-2:
+          ansible_user: root
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 31037
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+        kube3-dv-worker-2:
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+          ansible_user: root
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 31127
+        kube3-dv-worker-2:
+          rdb_disk: 100
+          ansible_user: root
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 31127
+          rdb_cpu: 4
+          rdb_ram: 8
+        kube3-dv-worker-3:
+          rdb_resource_type: client_vms
+          rdb_resource_id: 31157
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+          ansible_user: root
+          ansible_port: 22
+        kube3-dv-worker-3:
+          ansible_user: root
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 31157
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+        Rancher-GUI:
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 29176
+          rdb_cpu: 2
+          rdb_ram: 4
+          rdb_disk: 50
+          ansible_user: root
+        Rancher-GUI:
+          rdb_resource_type: client_vms
+          rdb_resource_id: 29176
+          rdb_cpu: 2
+          rdb_ram: 4
+          rdb_disk: 50
+          ansible_user: root
+          ansible_port: 22
+        Redis-cluster-AMS-01:
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 30707
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+          ansible_user: root
+        Redis-cluster-AMS-01:
+          rdb_ram: 8
+          rdb_disk: 100
+          ansible_user: root
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 30707
+          rdb_cpu: 4
+        kube3-dv-master-1:
+          rdb_resource_id: 31007
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+          ansible_user: root
+          ansible_port: 22
+          rdb_resource_type: client_vms
+        kube3-dv-master-1:
+          rdb_ram: 8
+          rdb_disk: 100
+          ansible_user: root
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 31007
+          rdb_cpu: 4
+        kube3-dv-master-3:
+          ansible_user: root
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 31067
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+        kube3-dv-master-3:
+          ansible_port: 22
+          rdb_resource_type: client_vms
+          rdb_resource_id: 31067
+          rdb_cpu: 4
+          rdb_ram: 8
+          rdb_disk: 100
+          ansible_user: root
+      vars:
+        ansible_user: root
+        ansible_port: 22
+        ansible_ssh_common_args: "-o StrictHostKeyChecking=no"
+

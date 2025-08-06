@@ -1,0 +1,16 @@
+# Group variables for client_vms
+# Generated from RDB CLI on 2025-08-05 17:15:09
+
+# VM-specific settings
+ansible_user: root
+ansible_port: 22
+ansible_ssh_common_args: '-o StrictHostKeyChecking=no'
+
+# Common packages for VMs
+common_packages:
+  - curl
+  - wget
+  - vim
+  - htop
+  - unzip
+

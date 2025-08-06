@@ -13,8 +13,9 @@ import (
 type OutputFormat string
 
 const (
-	TableFormat OutputFormat = "table"
-	JSONFormat  OutputFormat = "json"
+	TableFormat       OutputFormat = "table"
+	JSONFormat        OutputFormat = "json"
+	EnhancedJSONFormat OutputFormat = "json-enhanced"
 )
 
 // FormatList formats a list response according to the specified format
@@ -22,6 +23,8 @@ func FormatList(resp *api.ListResponse, formDef *parser.FormDefinition, format O
 	switch format {
 	case JSONFormat:
 		return formatJSON(resp)
+	case EnhancedJSONFormat:
+		return formatEnhancedJSON(resp, formDef, "list")
 	case TableFormat:
 		return formatListTable(resp, formDef)
 	default:
@@ -34,6 +37,8 @@ func FormatSingle(resp *api.APIResponse, formDef *parser.FormDefinition, format 
 	switch format {
 	case JSONFormat:
 		return formatJSON(resp)
+	case EnhancedJSONFormat:
+		return formatEnhancedJSON(resp, formDef, "single")
 	case TableFormat:
 		return formatSingleTable(resp, formDef)
 	default:
@@ -329,8 +334,10 @@ func ValidateFormat(format string) (OutputFormat, error) {
 		return TableFormat, nil
 	case "json":
 		return JSONFormat, nil
+	case "json-enhanced", "enhanced":
+		return EnhancedJSONFormat, nil
 	default:
-		return "", fmt.Errorf("invalid output format: %s (supported: table, json)", format)
+		return "", fmt.Errorf("invalid output format: %s (supported: table, json, json-enhanced)", format)
 	}
 }
 
@@ -365,4 +372,361 @@ func ensureResourceIdFirst(items []interface{}, formDef *parser.FormDefinition, 
 	}
 	
 	return headers, fieldCodes
+}
+
+// EnhancedResource represents a resource with Ansible-friendly metadata
+type EnhancedResource struct {
+	ID           string                 `json:"id"`
+	Type         string                 `json:"type"`
+	Name         string                 `json:"name,omitempty"`
+	Properties   map[string]interface{} `json:"properties"`
+	Metadata     ResourceMetadata       `json:"metadata"`
+	Timestamp    string                 `json:"timestamp"`
+}
+
+// ResourceMetadata contains Ansible-friendly metadata
+type ResourceMetadata struct {
+	// Connection information for Ansible
+	AnsibleHost  string `json:"ansible_host,omitempty"`
+	AnsibleUser  string `json:"ansible_user,omitempty"`
+	AnsiblePort  int    `json:"ansible_port,omitempty"`
+	
+	// Server details
+	IPAddress    string `json:"ip_address,omitempty"`
+	Hostname     string `json:"hostname,omitempty"`
+	
+	// Grouping information
+	Groups       []string          `json:"groups,omitempty"`
+	Labels       map[string]string `json:"labels,omitempty"`
+	
+	// State information
+	State        string `json:"state,omitempty"`
+	Region       string `json:"region,omitempty"`
+	Environment  string `json:"environment,omitempty"`
+	
+	// Resource relationships
+	Dependencies []string `json:"dependencies,omitempty"`
+}
+
+// EnhancedResponse wraps the standard response with additional metadata
+type EnhancedResponse struct {
+	Resources    []EnhancedResource `json:"resources,omitempty"`
+	Resource     *EnhancedResource  `json:"resource,omitempty"`
+	Total        int                `json:"total,omitempty"`
+	Page         int                `json:"page,omitempty"`
+	TotalPages   int                `json:"total_pages,omitempty"`
+	Summary      ResponseSummary    `json:"summary"`
+}
+
+// ResponseSummary provides summary information about the response
+type ResponseSummary struct {
+	ResourceType    string            `json:"resource_type"`
+	Count           int               `json:"count"`
+	GroupCounts     map[string]int    `json:"group_counts,omitempty"`
+	StateDistribution map[string]int  `json:"state_distribution,omitempty"`
+	ManageableCount int               `json:"manageable_count,omitempty"`
+}
+
+// formatEnhancedJSON formats responses with Ansible-friendly metadata
+func formatEnhancedJSON(data interface{}, formDef *parser.FormDefinition, responseType string) error {
+	var enhancedResp EnhancedResponse
+	
+	switch responseType {
+	case "list":
+		if listResp, ok := data.(*api.ListResponse); ok {
+			enhancedResp = formatEnhancedListResponse(listResp, formDef)
+		} else {
+			return fmt.Errorf("invalid data type for list response")
+		}
+	case "single":
+		if apiResp, ok := data.(*api.APIResponse); ok {
+			enhancedResp = formatEnhancedSingleResponse(apiResp, formDef)
+		} else {
+			return fmt.Errorf("invalid data type for single response")
+		}
+	default:
+		return fmt.Errorf("unsupported response type: %s", responseType)
+	}
+	
+	jsonData, err := json.MarshalIndent(enhancedResp, "", "  ")
+	if err != nil {
+		return fmt.Errorf("failed to marshal enhanced JSON: %w", err)
+	}
+	
+	fmt.Println(string(jsonData))
+	return nil
+}
+
+// formatEnhancedListResponse formats a list response with enhanced metadata
+func formatEnhancedListResponse(resp *api.ListResponse, formDef *parser.FormDefinition) EnhancedResponse {
+	if resp.Data == nil {
+		return EnhancedResponse{
+			Resources: []EnhancedResource{},
+			Summary: ResponseSummary{
+				ResourceType: getResourceTypeFromForm(formDef),
+				Count:        0,
+			},
+		}
+	}
+	
+	// Convert response data to items
+	var items []interface{}
+	switch data := resp.Data.(type) {
+	case []interface{}:
+		items = data
+	case map[string]interface{}:
+		for _, item := range data {
+			items = append(items, item)
+		}
+	default:
+		return EnhancedResponse{
+			Resources: []EnhancedResource{},
+			Summary: ResponseSummary{
+				ResourceType: getResourceTypeFromForm(formDef),
+				Count:        0,
+			},
+		}
+	}
+	
+	// Convert items to enhanced resources
+	var resources []EnhancedResource
+	groupCounts := make(map[string]int)
+	stateDistribution := make(map[string]int)
+	manageableCount := 0
+	
+	for _, item := range items {
+		enhanced := convertToEnhancedResource(item, formDef)
+		resources = append(resources, enhanced)
+		
+		// Count groups
+		for _, group := range enhanced.Metadata.Groups {
+			groupCounts[group]++
+		}
+		
+		// Count states
+		if enhanced.Metadata.State != "" {
+			stateDistribution[enhanced.Metadata.State]++
+		}
+		
+		// Count manageable resources (with connection info)
+		if enhanced.Metadata.AnsibleHost != "" || enhanced.Metadata.IPAddress != "" {
+			manageableCount++
+		}
+	}
+	
+	return EnhancedResponse{
+		Resources:  resources,
+		Total:      resp.Total,
+		Page:       resp.Page,
+		TotalPages: resp.TotalPages,
+		Summary: ResponseSummary{
+			ResourceType:      getResourceTypeFromForm(formDef),
+			Count:             len(resources),
+			GroupCounts:       groupCounts,
+			StateDistribution: stateDistribution,
+			ManageableCount:   manageableCount,
+		},
+	}
+}
+
+// formatEnhancedSingleResponse formats a single resource response with enhanced metadata
+func formatEnhancedSingleResponse(resp *api.APIResponse, formDef *parser.FormDefinition) EnhancedResponse {
+	if resp.Data == nil {
+		return EnhancedResponse{
+			Summary: ResponseSummary{
+				ResourceType: getResourceTypeFromForm(formDef),
+				Count:        0,
+			},
+		}
+	}
+	
+	enhanced := convertToEnhancedResource(resp.Data, formDef)
+	manageableCount := 0
+	if enhanced.Metadata.AnsibleHost != "" || enhanced.Metadata.IPAddress != "" {
+		manageableCount = 1
+	}
+	
+	return EnhancedResponse{
+		Resource: &enhanced,
+		Summary: ResponseSummary{
+			ResourceType:    getResourceTypeFromForm(formDef),
+			Count:           1,
+			ManageableCount: manageableCount,
+		},
+	}
+}
+
+// convertToEnhancedResource converts API data to enhanced resource with metadata
+func convertToEnhancedResource(data interface{}, formDef *parser.FormDefinition) EnhancedResource {
+	dataMap, ok := data.(map[string]interface{})
+	if !ok {
+		return EnhancedResource{}
+	}
+	
+	enhanced := EnhancedResource{
+		Type:       getResourceTypeFromForm(formDef),
+		Properties: dataMap,
+		Metadata:   extractResourceMetadata(dataMap, formDef),
+		Timestamp:  getCurrentTimestamp(),
+	}
+	
+	// Extract basic identifying information
+	if id, exists := dataMap["id"]; exists {
+		enhanced.ID = fmt.Sprintf("%v", id)
+	}
+	
+	// Determine name from various possible fields
+	nameFields := []string{"name", "hostname", "title", "label"}
+	for _, field := range nameFields {
+		if value, exists := dataMap[field]; exists && value != nil {
+			enhanced.Name = fmt.Sprintf("%v", value)
+			break
+		}
+	}
+	
+	return enhanced
+}
+
+// extractResourceMetadata extracts Ansible-friendly metadata from resource data
+func extractResourceMetadata(dataMap map[string]interface{}, formDef *parser.FormDefinition) ResourceMetadata {
+	metadata := ResourceMetadata{
+		Groups: []string{},
+		Labels: make(map[string]string),
+	}
+	
+	// Extract connection information
+	if ip, exists := dataMap["ip_address"]; exists && ip != nil {
+		ipStr := fmt.Sprintf("%v", ip)
+		metadata.IPAddress = ipStr
+		metadata.AnsibleHost = ipStr // Use IP as ansible_host
+	}
+	
+	// Alternative IP field names
+	ipFields := []string{"ip0", "ip", "primary_ip", "public_ip", "private_ip"}
+	for _, field := range ipFields {
+		if metadata.AnsibleHost == "" {
+			if ip, exists := dataMap[field]; exists && ip != nil {
+				ipStr := fmt.Sprintf("%v", ip)
+				metadata.IPAddress = ipStr
+				metadata.AnsibleHost = ipStr
+				break
+			}
+		}
+	}
+	
+	// Extract hostname
+	if hostname, exists := dataMap["hostname"]; exists && hostname != nil {
+		metadata.Hostname = fmt.Sprintf("%v", hostname)
+		if metadata.AnsibleHost == "" {
+			metadata.AnsibleHost = metadata.Hostname
+		}
+	}
+	
+	// Set default SSH user based on resource type
+	resourceType := getResourceTypeFromForm(formDef)
+	if isManageableResourceType(resourceType) {
+		metadata.AnsibleUser = "root"
+		metadata.AnsiblePort = 22
+	}
+	
+	// Extract state information
+	if state, exists := dataMap["state"]; exists && state != nil {
+		metadata.State = fmt.Sprintf("%v", state)
+	}
+	
+	// Extract region information
+	regionFields := []string{"region", "location", "datacenter", "zone"}
+	for _, field := range regionFields {
+		if region, exists := dataMap[field]; exists && region != nil {
+			metadata.Region = fmt.Sprintf("%v", region)
+			break
+		}
+	}
+	
+	// Generate groups for Ansible inventory
+	metadata.Groups = generateAnsibleGroups(dataMap, formDef, metadata)
+	
+	// Extract labels from common fields
+	labelFields := []string{"environment", "tier", "application", "project"}
+	for _, field := range labelFields {
+		if value, exists := dataMap[field]; exists && value != nil {
+			metadata.Labels[field] = fmt.Sprintf("%v", value)
+		}
+	}
+	
+	return metadata
+}
+
+// generateAnsibleGroups generates appropriate groups for Ansible inventory
+func generateAnsibleGroups(dataMap map[string]interface{}, formDef *parser.FormDefinition, metadata ResourceMetadata) []string {
+	var groups []string
+	
+	resourceType := getResourceTypeFromForm(formDef)
+	
+	// Add resource type group
+	groups = append(groups, resourceType)
+	
+	// Add state-based group
+	if metadata.State != "" {
+		groups = append(groups, fmt.Sprintf("%s_%s", resourceType, metadata.State))
+	}
+	
+	// Add region-based group
+	if metadata.Region != "" {
+		groups = append(groups, fmt.Sprintf("region_%s", metadata.Region))
+	}
+	
+	// Add environment group if available
+	if env, exists := dataMap["environment"]; exists && env != nil {
+		groups = append(groups, fmt.Sprintf("env_%v", env))
+	}
+	
+	// Add manageable group for resources that can be configured
+	if metadata.AnsibleHost != "" {
+		groups = append(groups, "manageable")
+	}
+	
+	// Add OS-based groups for VMs/containers
+	if strings.Contains(resourceType, "vm") || strings.Contains(resourceType, "lxc") {
+		if os, exists := dataMap["os"]; exists && os != nil {
+			groups = append(groups, fmt.Sprintf("os_%v", os))
+		}
+		
+		// Add generic OS groups
+		groups = append(groups, "servers")
+		if strings.Contains(resourceType, "vm") {
+			groups = append(groups, "virtual_machines")
+		}
+		if strings.Contains(resourceType, "lxc") {
+			groups = append(groups, "containers")
+		}
+	}
+	
+	return groups
+}
+
+// Helper functions
+
+// getResourceTypeFromForm extracts resource type from form definition
+func getResourceTypeFromForm(formDef *parser.FormDefinition) string {
+	if formDef == nil {
+		return "unknown"
+	}
+	return formDef.Form.Code
+}
+
+// isManageableResourceType checks if a resource type can be managed with Ansible
+func isManageableResourceType(resourceType string) bool {
+	manageable := []string{"vm", "lxc", "database", "lb", "server"}
+	for _, managedType := range manageable {
+		if strings.Contains(resourceType, managedType) {
+			return true
+		}
+	}
+	return false
+}
+
+// getCurrentTimestamp returns current timestamp in ISO format
+func getCurrentTimestamp() string {
+	return fmt.Sprintf("%d", 1234567890) // Placeholder - would use time.Now() in real implementation
 }

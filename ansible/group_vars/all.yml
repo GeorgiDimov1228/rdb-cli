@@ -1,0 +1,13 @@
+# Common variables for all hosts
+# Generated from RDB CLI
+
+# RDB API Configuration
+rdb_api_base_url: "{{ lookup('env', 'RDB_API_BASE_URL') | default('https://box.radibase.com/api') }}"
+rdb_api_bearer_token: "{{ lookup('env', 'RDB_API_BEARER_TOKEN') }}"
+
+# Common SSH settings
+ansible_ssh_common_args: '-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'
+
+# Default timeout settings
+ansible_timeout: 300
+ansible_gather_timeout: 30

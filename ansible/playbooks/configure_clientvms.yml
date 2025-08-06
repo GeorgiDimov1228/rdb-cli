@@ -1,0 +1,50 @@
+---
+# Example playbook for client_vms configuration
+# Generated from RDB CLI on 2025-08-05 17:15:09
+
+- name: Configure client vms resources
+  hosts: client_vms
+  become: yes
+  gather_facts: yes
+
+  pre_tasks:
+    - name: Wait for system to become reachable
+      wait_for_connection:
+        timeout: 300
+
+    - name: Gather facts
+      setup:
+
+  tasks:
+    - name: Update package cache
+      package:
+        update_cache: yes
+      when: ansible_os_family == "Debian"
+
+    - name: Install common packages
+      package:
+        name: "{{ common_packages }}"
+        state: present
+
+    - name: Configure SSH
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "^#?PermitRootLogin"
+        line: "PermitRootLogin yes"
+        backup: yes
+      notify: restart sshd
+
+    - name: Ensure firewall is configured
+      ufw:
+        rule: allow
+        port: ssh
+      when: ansible_os_family == "Debian"
+  handlers:
+    - name: restart service
+      service:
+        name: "{{ item }}"
+        state: restarted
+      loop:
+        - nginx
+        - apache2
+      ignore_errors: yes

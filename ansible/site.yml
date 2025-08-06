@@ -1,0 +1,12 @@
+---
+# Main site playbook for RDB infrastructure
+# Generated from RDB CLI on 2025-08-05 17:15:09
+
+- name: Configure Client Vms
+  hosts: client_vms
+  become: yes
+  gather_facts: yes
+  roles:
+    - common
+    - clientvms
+
