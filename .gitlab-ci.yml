@@ -14,6 +14,7 @@ test:
     - go mod download
     - make test
   rules:
+    - if: $CI_COMMIT_TAG
     - if: $CI_COMMIT_REF_NAME == "main" || $CI_COMMIT_REF_NAME == "dev" || $CI_MERGE_REQUEST_ID
 
 # Build stage - compile binaries for all platforms
@@ -22,7 +23,7 @@ build:
   image: golang:${GO_VERSION}
   script:
     - go mod download
-    - make build-all
+    - make build-release
   artifacts:
     paths:
       - rdb-linux-amd64
@@ -56,7 +57,7 @@ release:
     - |
       if ! command -v release-cli &> /dev/null; then
         echo "Installing release-cli..."
-        curl -fsSL "https://gitlab.com/gitlab-org/release-cli/-/releases/v0.16.0/downloads/release-cli-linux-amd64" -o release-cli
+        curl -fsSL "https://gitlab.com/api/v4/projects/gitlab-org%2Frelease-cli/packages/generic/release-cli/latest/release-cli-linux-amd64" -o release-cli
         chmod +x release-cli
         sudo mv release-cli /usr/local/bin/ || mv release-cli ~/bin/ || export PATH="$PWD:$PATH"
       fi

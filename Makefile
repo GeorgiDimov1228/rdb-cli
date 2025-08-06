@@ -9,7 +9,18 @@ VERSION := $(shell cat VERSION)
 build:
 	go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb .
 
-# Build for multiple platforms
+# Build for release (only platforms that get uploaded)
+build-release:
+	# Linux distributions
+	GOOS=linux GOARCH=amd64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-linux-amd64 .
+	GOOS=linux GOARCH=arm64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-linux-arm64 .
+	# macOS distributions
+	GOOS=darwin GOARCH=amd64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-darwin-amd64 .
+	GOOS=darwin GOARCH=arm64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-darwin-arm64 .
+	# Windows distributions
+	GOOS=windows GOARCH=amd64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-windows-amd64.exe .
+
+# Build for multiple platforms (all supported)
 build-all:
 	# Linux distributions
 	GOOS=linux GOARCH=amd64 go build -ldflags "-X rdb-cli/cmd.version=$(VERSION)" -o rdb-linux-amd64 .
@@ -76,7 +87,8 @@ install: build
 help:
 	@echo "Available targets:"
 	@echo "  build                - Build the CLI binary"
-	@echo "  build-all            - Build for multiple platforms"
+	@echo "  build-release        - Build only platforms used in releases (5 binaries)"
+	@echo "  build-all            - Build for all supported platforms (15 binaries)"
 	@echo "  clean                - Clean build artifacts and coverage files"
 	@echo "  test                 - Run tests (fast, minimal output)"
 	@echo "  test-verbose         - Run tests with verbose output"
