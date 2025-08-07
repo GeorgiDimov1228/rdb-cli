@@ -114,6 +114,100 @@ rdb vm create --interactive
 # SSH Key: type "devops" → matches your DevOps key
 ```
 
+## Infrastructure as Code (IaC)
+
+### YAML-Based Infrastructure Management
+Define your infrastructure using human-readable YAML files:
+
+```yaml
+# infrastructure.yaml
+---
+resources:
+  # Virtual Machine
+  web-server:
+    type: client_vm
+    fields:
+      hostname: web-server-01
+      cloud_provider_id: radibase
+      cloud_region_id: sof
+      dc_id: SOF1
+      product_group_id: VPS-SOF1
+      product_id: Z1-VM4-SOF1
+      vpc_id: rdb
+      vm_image_id: ubuntu-22.04
+      ssh_key_id: my-ssh-key
+      
+  # Network
+  app-network:
+    type: client_net
+    fields:
+      name: application-network
+      code: app-net-001
+      vpc_id: rdb
+```
+
+### IaC Commands
+```bash
+# Validate infrastructure definition
+rdb iac validate infrastructure.yaml
+
+# Deploy infrastructure  
+rdb iac apply infrastructure.yaml
+```
+
+### Key Features
+- **Human-friendly names**: Use `vpc_id: rdb` instead of `vpc_id: 2`
+- **Automatic ID resolution**: Names are resolved to IDs automatically
+- **Multi-resource support**: Define entire environments in one file
+- **Validation**: Check infrastructure before deployment
+- **Any resource type**: Supports all 400+ resource types
+
+### Understanding Field Types
+Fields ending with `_id` reference other resources and accept human-readable names:
+
+```yaml
+fields:
+  # Reference fields (ending with _id) - use human names
+  vpc_id: rdb                    # Resolves "rdb" → VPC ID 2
+  cloud_provider_id: radibase    # Resolves "radibase" → Provider ID 121
+  ssh_key_id: my-ssh-key        # Resolves "my-ssh-key" → SSH Key ID 3586
+  product_id: Z1-VM4-SOF1       # Resolves "Z1-VM4-SOF1" → Product ID 331
+  
+  # Direct value fields (no _id suffix) - use values directly
+  hostname: web-server-01       # Used as-is
+  name: my-network             # Used as-is
+  code: net-001                # Used as-is
+  active: true                 # Used as-is
+```
+
+**Rule**: If the field name ends with `_id`, you can use human-readable names that will be automatically resolved to database IDs.
+
+### Example Files
+```bash
+# Single VM
+resources:
+  my-server:
+    type: client_vm
+    fields:
+      hostname: my-app-server
+      vpc_id: rdb
+      ssh_key_id: my-key
+
+# Multiple resources
+resources:
+  network:
+    type: client_net
+    fields: 
+      name: app-net
+      vpc_id: rdb
+  server:
+    type: client_vm
+    fields:
+      hostname: app-server
+      vpc_id: rdb
+      net0: app-net  # References network above
+```
+
 ## Common Workflows
 
 ### 1. Create and Start a VM
@@ -130,7 +224,26 @@ rdb database list             # Find database ID
 rdb database backup 67890     # Use ID from list
 ```
 
-### 3. Automation Scripts
+### 3. Infrastructure as Code
+```bash
+# Create infrastructure.yaml file
+cat > infrastructure.yaml << EOF
+---
+resources:
+  web-server:
+    type: client_vm
+    fields:
+      hostname: web-01
+      vpc_id: rdb
+      ssh_key_id: my-key
+EOF
+
+# Validate and deploy
+rdb iac validate infrastructure.yaml
+rdb iac apply infrastructure.yaml
+```
+
+### 4. Automation Scripts
 ```bash
 #!/bin/bash
 export RDB_API_BEARER_TOKEN="your_token"
@@ -186,6 +299,10 @@ rdb <resource> list                    # List all
 rdb <resource> view <id>               # View details
 rdb <resource> create --interactive    # Create new
 rdb <resource> <action> <id>           # Perform action
+
+# Infrastructure as Code
+rdb iac validate <file.yaml>          # Validate infrastructure
+rdb iac apply <file.yaml>             # Deploy infrastructure
 
 # Useful flags
 --output json          # JSON output
