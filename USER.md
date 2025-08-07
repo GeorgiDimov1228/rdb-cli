@@ -229,13 +229,20 @@ rdb database backup 67890     # Use ID from list
 # Create infrastructure.yaml file
 cat > infrastructure.yaml << EOF
 ---
+# Test complex dependency chain: cloud_provider → cloud_region → dc
 resources:
-  web-server:
+  dependency-test:
     type: client_vm
     fields:
-      hostname: web-01
-      vpc_id: rdb
-      ssh_key_id: my-key
+      hostname: iac-test-01
+      cloud_provider_id: radibase    # Level 1: Independent
+      cloud_region_id: sof           # Level 2: Depends on cloud_provider_id  
+      dc_id: SOF1                    # Level 3: Depends on cloud_region_id
+      product_group_id: VPS-SOF1     # Level 1: Independent
+      product_id: Z1-VM2-SOF1        # Level 2: Depends on product_group_id
+      vpc_id: rdb                    # Level 1: Independent name)
+      ssh_key_id: ssh-EP-test-01     # Independent
+      vm_image_id: debian-10         # Direct ID - no resolution needed
 EOF
 
 # Validate and deploy
