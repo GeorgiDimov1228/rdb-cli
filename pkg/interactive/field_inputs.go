@@ -90,20 +90,6 @@ func (p *Prompter) promptForCheckbox(field parser.Field) (bool, error) {
 	}
 }
 
-// promptForSelect prompts for select input with options
-func (p *Prompter) promptForSelect(field parser.Field) (string, error) {
-	// Try to fetch options if we have an options fetcher
-	if p.optionsFetcher != nil {
-		if options, err := p.optionsFetcher.FetchOptions(field); err == nil && len(options) > 0 {
-			return p.promptWithOptions(field, options)
-		} else if err != nil {
-			fmt.Printf("Note: Could not fetch options for %s (%v)\n", field.Title, err)
-		}
-	}
-
-	// Fallback to simple text input
-	return p.promptForText(field)
-}
 
 // promptForSelectWithContext prompts for select input with context for dependent fields
 func (p *Prompter) promptForSelectWithContext(field parser.Field, formDef *parser.FormDefinition, existingData map[string]interface{}) (string, error) {

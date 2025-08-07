@@ -69,25 +69,3 @@ func GetActionConfirmationText(action ActionInfo) string {
 	}
 	return ""
 }
-
-// GetActionExampleComment returns a comment for action examples
-func GetActionExampleComment(action ActionInfo) string {
-	comment := action.Title
-	confirmText := GetActionConfirmationText(action)
-	if confirmText != "" {
-		comment += " " + confirmText
-	}
-	return comment
-}
-
-// HasActions checks if a form definition has any documentable actions
-func HasActions(formDef *parser.FormDefinition) bool {
-	actions := formDef.GetActions()
-	for _, action := range actions {
-		// Skip form-type actions
-		if action.Type != "form" {
-			return true
-		}
-	}
-	return false
-}

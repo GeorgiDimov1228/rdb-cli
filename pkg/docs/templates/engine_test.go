@@ -209,42 +209,6 @@ func TestHasTemplate(t *testing.T) {
 	}
 }
 
-func TestListTemplates(t *testing.T) {
-	engine := NewEngine()
-	
-	// Test with no templates
-	templates := engine.ListTemplates()
-	if len(templates) != 0 {
-		t.Errorf("Expected 0 templates, got %d", len(templates))
-	}
-	
-	// Load some templates
-	templateNames := []string{"template1", "template2", "template3"}
-	for _, name := range templateNames {
-		err := engine.LoadTemplate(name, "Hello {{.Name}}")
-		if err != nil {
-			t.Fatalf("Failed to load template %s: %v", name, err)
-		}
-	}
-	
-	// Check listed templates
-	listedTemplates := engine.ListTemplates()
-	if len(listedTemplates) != len(templateNames) {
-		t.Errorf("Expected %d templates, got %d", len(templateNames), len(listedTemplates))
-	}
-	
-	// Verify all templates are listed (order doesn't matter)
-	templateMap := make(map[string]bool)
-	for _, name := range listedTemplates {
-		templateMap[name] = true
-	}
-	
-	for _, expected := range templateNames {
-		if !templateMap[expected] {
-			t.Errorf("Expected template '%s' to be listed", expected)
-		}
-	}
-}
 
 func TestTemplateWithFieldsHelpers(t *testing.T) {
 	engine := NewEngine()

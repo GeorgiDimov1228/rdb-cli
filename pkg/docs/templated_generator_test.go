@@ -30,19 +30,11 @@ func TestNewTemplatedGenerator(t *testing.T) {
 		t.Error("Expected engine to be initialized")
 	}
 	
-	// Verify built-in templates are loaded
-	templateNames := generator.Engine.ListTemplates()
+	// Verify built-in templates are loaded by checking a few key ones
 	expectedTemplates := []string{"markdown_resource", "html_resource", "markdown_index", "html_index"}
 	
 	for _, expected := range expectedTemplates {
-		found := false
-		for _, actual := range templateNames {
-			if actual == expected {
-				found = true
-				break
-			}
-		}
-		if !found {
+		if !generator.Engine.HasTemplate(expected) {
 			t.Errorf("Expected template '%s' to be loaded", expected)
 		}
 	}
@@ -414,8 +406,7 @@ func TestTemplatedGeneratorStructure(t *testing.T) {
 	}
 	
 	// Test that templates are loaded
-	templateNames := generator.Engine.ListTemplates()
-	if len(templateNames) == 0 {
+	if !generator.Engine.HasTemplate("markdown_resource") {
 		t.Error("Expected built-in templates to be loaded")
 	}
 }
