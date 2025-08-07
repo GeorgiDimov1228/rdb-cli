@@ -1,42 +1,10 @@
 ---
-# Network infrastructure examples
+# Network infrastructure examples using existing VPCs
 resources:
-  # VPC network
-  app-vpc:
-    type: vpcs
+  # Use existing RDB Bulgaria VPC
+  app-network:
+    type: client_net
     fields:
-      vpc_name: application-vpc
-      cloud_provider: radibase
-      cloud_region: sof
-      dc: SOF1
-      cidr_block: 10.1.0.0/16
-      description: Main application VPC
-      
-  # Subnet
-  web-subnet:
-    type: subnets
-    fields:
-      subnet_name: web-tier-subnet
-      vpc: application-vpc
-      cidr_block: 10.1.1.0/24
-      availability_zone: sof-1a
-      public: true
-      description: Web tier subnet for load balancers
-      
-  # Security group
-  web-sg:
-    type: security_groups
-    fields:
-      group_name: web-servers-sg
-      vpc: application-vpc
-      description: Security group for web servers
-      ingress_rules:
-        - protocol: tcp
-          port: 80
-          source: 0.0.0.0/0
-        - protocol: tcp
-          port: 443
-          source: 0.0.0.0/0
-        - protocol: tcp
-          port: 22
-          source: 10.1.0.0/16
+      name: app-network-iac-test
+      code: app-net-001
+      vpc_id: rdb

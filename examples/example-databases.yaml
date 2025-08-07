@@ -1,33 +1,7 @@
 ---
-# Database infrastructure examples
+# Database infrastructure - skip optional fields if no groups exist
 resources:
-  # MySQL database
+  # Database without group (empty fields)
   production-db:
-    type: client_databases
-    fields:
-      database_name: production-app
-      cloud_provider: radibase
-      cloud_region: sof  
-      dc: SOF1
-      product_group: DB-SOF1
-      product: MySQL-8.0-SOF1
-      vpc: rdb
-      database_user: app_user
-      database_password: secure_password_123
-      backup_enabled: true
-      
-  # PostgreSQL database  
-  analytics-db:
-    type: client_databases
-    fields:
-      database_name: analytics-warehouse
-      cloud_provider: radibase
-      cloud_region: amsterdam
-      dc: AMS1
-      product_group: DB-AMS1
-      product: PostgreSQL-15-AMS1
-      vpc: rdb
-      database_user: analytics_user
-      database_password: analytics_pass_456
-      backup_enabled: true
-      backup_retention_days: 30
+    type: client_database
+    fields: {}

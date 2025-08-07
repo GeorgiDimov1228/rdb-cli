@@ -1,0 +1,30 @@
+---
+# Simple working examples - no need for host/common prefixes!
+resources:
+  # VPC with basic fields
+  test-vpc:
+    type: vpc
+    fields:
+      name: test-vpc-001
+      code: test-vpc
+      active: true
+      
+  # Virtual Machine - this worked before  
+  test-vm:
+    type: client_vm
+    fields:
+      hostname: test-server-iac
+      cloud_provider_id: radibase  
+      cloud_region_id: sof
+      dc_id: SOF1
+      product_group_id: VPS-SOF1
+      product_id: Z1-VM4-SOF1
+      vpc_id: rdb
+      vm_image_id: ubuntu-22.04
+      ssh_key_id: georgi-runner
+      
+      
+  # User profile (no fields needed)
+  test-profile:
+    type: client_user_profile
+    fields: {}
