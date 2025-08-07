@@ -1,7 +1,6 @@
 ---
-# Simple working examples - no need for host/common prefixes!
+# Simple working examples
 resources:
-  # Virtual Machine - this worked before  
   test-vm:
     type: client_vm
     fields:
