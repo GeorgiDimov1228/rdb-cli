@@ -1,0 +1,10 @@
+---
+# Network infrastructure examples using existing VPCs
+resources:
+  # Use existing RDB Bulgaria VPC
+  app-network:
+    type: client_net
+    fields:
+      name: app-network-iac-test
+      code: app-net-001
+      vpc_id: rdb

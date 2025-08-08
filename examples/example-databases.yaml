@@ -1,0 +1,7 @@
+---
+# Database infrastructure - skip optional fields if no groups exist
+resources:
+  # Database without group (empty fields)
+  production-db:
+    type: client_database
+    fields: {}

@@ -1,0 +1,15 @@
+---
+# Simple working examples
+resources:
+  test-vm:
+    type: client_vm
+    fields:
+      hostname: test-server-iac
+      cloud_provider_id: radibase  
+      cloud_region_id: sof
+      dc_id: SOF1
+      product_group_id: VPS-SOF1
+      product_id: Z1-VM4-SOF1
+      vpc_id: rdb
+      vm_image_id: ubuntu-22.04
+      ssh_key_id: georgi-runner
