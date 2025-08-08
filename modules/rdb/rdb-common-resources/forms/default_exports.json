@@ -1,0 +1,199 @@
+{
+    "form": {
+        "code": "common_default_exports",
+        "title": "Default Exports",
+        "title_bg": "Експорти по подразбиране"
+    },
+    "item": {
+        "code": "default_export",
+        "title": "Default Export",
+        "title_bg": "Експорт по подразбиране"
+    },
+    "templates": {
+        "form": "common_default_exports",
+        "item": "common_default_export",
+        "item_edit": "common_default_export_edit",
+        "item_view": "common_default_export_view"
+    },
+    "urls": {
+        "base": "/common/default_exports"
+    },
+    "filter_fields": {
+        "export_site_id": {
+            "code": "export_site_id",
+            "title": "Site",
+            "title_bg": "Сайт",
+            "type": "select",
+            "init_function": "loadExportSiteOptions",
+            "init_helper": "cms"
+        },
+        "model_id": {
+            "code": "model_id",
+            "title": "Model",
+            "title_bg": "Модел",
+            "type": "select",
+            "init_function": "loadModelDefaultExportsOptions",
+            "init_helper": "common"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "export_site_domain": {
+            "code": "export_site_domain",
+            "title": "Domain",
+            "title_bg": "Домейн",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "export_site_id",
+            "init_function": "loadExportSiteOptions",
+            "init_helper": "cms"
+        },
+        "model_name": {
+            "code": "model_name",
+            "title": "Model",
+            "title_bg": "Модел",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "model_id",
+            "init_function": "loadModelDefaultExportsOptions",
+            "init_helper": "common"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "export_site_id": {
+            "code": "export_site_id",
+            "title": "Site",
+            "title_bg": "Сайт",
+            "type": "select",
+            "init_function": "loadExportSiteOptions",
+            "init_helper": "cms",
+            "default_code": "export_site_id"
+        },
+        "model_id": {
+            "code": "model_id",
+            "title": "Model",
+            "title_bg": "Модел",
+            "type": "select",
+            "init_function": "loadModelDefaultExportsOptions",
+            "init_helper": "common",
+            "default_code": "model_id"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "view_fields": {
+        "export_site_domain": {
+            "code": "export_site_domain",
+            "title": "Domain",
+            "title_bg": "Домейн",
+            "type": "text"
+        },
+        "model_name": {
+            "code": "model_name",
+            "title": "Model",
+            "title_bg": "Модел",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "actions": {
+
+    },
+    "quick_fields": {
+        "export_site_id": {
+            "code": "export_site_id",
+            "default_code": "export_site_id",
+            "default_title": "Site",
+            "default_title_bg": "Сайт",
+            "required": false
+        },
+        "model_id": {
+            "code": "model_id",
+            "default_code": "model_id",
+            "default_title": "Model",
+            "default_title_bg": "Модел",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "model_name",
+    "order_server": "models.name",
+    "table": "default_exports",
+    "join_table": "models",
+    "join_foreign_key": "model_id",
+    "join_owner_key": "models.id"
+}

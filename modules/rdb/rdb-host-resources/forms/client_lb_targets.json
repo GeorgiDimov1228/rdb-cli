@@ -1,0 +1,86 @@
+{
+    "form": {
+        "code": "host_client_lb_targets",
+        "title": "LB Targets",
+        "title_bg": "LB Таргети",
+        "add_quick": 0,
+        "edit_quick": 0
+    },
+    "item": {
+        "code": "client_lb_target",
+        "title": "LB Target",
+        "title_bg": "LB Таргет"
+    },
+    "templates": {
+        "form": "host_client_lb_targets",
+        "item": "host_client_lb_target",
+        "item_edit": "host_client_lb_target_edit",
+        "item_update": "host_client_lb_target_update",
+        "item_view": "host_client_lb_target_view"
+    },
+    "urls": {
+        "base": "/host/client_lb_targets"
+    },
+    "filter_fields": {
+        "address": null,
+        "health_check_setting_id": null,
+        "weight": null,
+        "vm_id": null,
+        "vm_int_id": null,
+        "lxc_id": null,
+        "lxc_int_id": null,
+        "active": null,
+        "is_active": null,
+        "no_active": null
+    },
+    "list_fields": {
+        "health_check_setting_name": null,
+        "weight": null,
+        "lxc_name": null,
+        "active": null
+    },
+    "edit_fields": {
+        "address": null,
+        "health_check_setting_id": null,
+        "weight": null,
+        "vm_id": null,
+        "vm_int_id": null,
+        "lxc_id": null,
+        "lxc_int_id": null,
+        "web_server_type_id": {
+            "update_disabled": "1"
+        },
+        "active": null,
+        "installed": null,
+        "cloud_provider_id": {
+            "update_disabled": "1"
+        },
+        "cloud_region_id": {
+            "update_disabled": "1"
+        },
+        "dc_id": {
+            "update_disabled": "1"
+        },
+        "vpc_id": {
+            "update_disabled": "1"
+        },
+        "net0_id": {
+            "update_disabled": "1"
+        },
+        "net1_id": {
+            "update_disabled": "1"
+        }
+    },
+    "actions": {
+        "install_lb_target": null
+    },
+    "quick_fields": {
+        "address": null,
+        "health_check_setting_id": null,
+        "weight": null,
+        "active": null
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name"
+}

@@ -1,0 +1,152 @@
+{
+    "form": {
+        "code": "host_user_kube_storage_types",
+        "title": "Kubernetes Storage Types Users",
+        "title_bg": "Потребители на типове Kubernetes сториджи"
+    },
+    "item": {
+        "code": "host_user_kube_storage_type",
+        "title": "Kubernetes Storage Type Users",
+        "title_bg": "Потребители на тип Kubernetes сторидж"
+    },
+    "templates": {
+        "form": "host_user_kube_storage_types",
+        "item": "host_user_kube_storage_type",
+        "item_edit": "host_user_kube_storage_type_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_kube_storage_types"
+    },
+    "model": {
+        "model_name": "UserKubeStorageType",
+        "service": "UserKubeStorageTypesService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "kube_storage_type_name",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "kube_storage_type_id": {
+            "code": "kube_storage_type_id",
+            "title": "Kubernetes Storage Type",
+            "title_bg": "Тип Kubernetes сторидж",
+            "type": "select",
+            "init_function": "loadKubeStorageTypeOptions",
+            "init_helper": "host"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "kube_storage_type_name": {
+            "code": "kube_storage_type_name",
+            "title": "Kubernetes Storage Type",
+            "title_bg": "Тип Kubernetes сторидж",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "kube_storage_type_id",
+            "init_function": "loadKubeStorageTypeOptions",
+            "init_helper": "host"
+        },
+        "user_email": {
+            "code": "user_email",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "kube_storage_type_id": {
+            "code": "kube_storage_type_id",
+            "title": "Kubernetes Storage Type",
+            "title_bg": "Тип Kubernetes сторидж",
+            "type": "select",
+            "init_function": "loadKubeStorageTypeOptions",
+            "init_helper": "host",
+            "default_code": "kube_storage_type_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "kube_storage_type_id": {
+            "code": "kube_storage_type_id",
+            "default_code": "kube_storage_type_id",
+            "default_title": "Kubernetes Storage Type",
+            "default_title_bg": "Тип Kubernetes сторидж",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

@@ -1,0 +1,123 @@
+{
+    "form": {
+        "code": "sell_product_group_params",
+        "title": "Product Group Params",
+        "title_bg": "Параметри на групи артикули"
+    },
+    "item": {
+        "code": "sell_product_group_param",
+        "title": "Product Group Param",
+        "title_bg": "Параметри на група артикули"
+    },
+    "templates": {
+        "form": "sell_product_group_params",
+        "item": "sell_product_group_param",
+        "item_edit": "sell_product_group_param_edit"
+    }, 
+    "urls": {
+        "base": "/sell/product_group_params"
+    },
+    "filter_fields": {
+        "product_group_id": {
+            "code": "product_group_id",
+            "title": "Product Group",
+            "title_bg": "Група артикули",
+            "type": "select",
+            "init_function": "loadProductGroupOptions",
+            "init_helper": "sell"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "title": {
+            "code": "title",
+            "title": "Title",
+            "title_bg": "Заглавие",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "title": {
+            "code": "title",
+            "title": "Title",
+            "title_bg": "Заглавие",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "product_group_id": {
+            "code": "product_group_id",
+            "title": "Product Group",
+            "title_bg": "Група артикули",
+            "type": "select",
+            "init_function": "loadProductGroupOptions",
+            "init_helper": "sell",
+            "default_code": "product_group_id"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "title": {
+            "code": "title",
+            "title": "Title",
+            "title_bg": "Заглавие",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "product_group_id": {
+            "code": "product_group_id",
+            "default_code": "product_group_id",
+            "default_title": "Product Group",
+            "default_title_bg": "Група артикули",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "title": {
+            "code": "title",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

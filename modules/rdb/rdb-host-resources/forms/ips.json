@@ -1,0 +1,393 @@
+{
+    "form": {
+        "code": "host_ips",
+        "title": "IP Addresses",
+        "title_bg": "IP адреси"
+    },
+    "item": {
+        "code": "ip",
+        "title": "IP Address",
+        "title_bg": "IP адрес"
+    },
+    "templates": {
+        "form": "host_ips",
+        "item": "host_ip",
+        "item_edit": "host_ip_edit"
+    }, 
+    "urls": {
+        "base": "/host/ips"
+    },
+    "model": {
+        "model_name": "Ip",
+        "service": "IpsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "name",
+            "code",
+            "address",
+            "active",
+            "vpc_uuid",
+            "net_uuid",
+            "vm_uuid",
+            "vm_int_uuid",
+            "lxc_uuid",
+            "lxc_int_uuid",
+            "pm_cluster_uuid",
+            "pm_node_uuid",
+            "pm_node_int_uuid",
+            "number",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "dependent_code": "net_id",
+            "dependent_function": "loadNetOptions",
+            "dependent_helper": "host"
+        },
+        "net_id": {
+            "code": "net_id",
+            "title": "Network",
+            "title_bg": "Мрежа",
+            "type": "dependentselect"
+        },
+        "address": {
+            "code": "address",
+            "title": "Address",
+            "title_bg": "Адрес",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        },
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host",
+            "dependent_code": "vm_int_id",
+            "dependent_function": "loadVmIntOptions",
+            "dependent_helper": "host"
+        },
+        "vm_int_id": {
+            "code": "vm_int_id",
+            "title": "VM Interface",
+            "title_bg": "VM интерфейс",
+            "type": "dependentselect"
+        },
+        "lxc_id": {
+            "code": "lxc_id",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "select",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host",
+            "dependent_code": "lxc_int_id",
+            "dependent_function": "loadLxcIntOptions",
+            "dependent_helper": "host"
+        },
+        "lxc_int_id": {
+            "code": "lxc_int_id",
+            "title": "LXC Interface",
+            "title_bg": "LXC интерфейс",
+            "type": "dependentselect"
+        },
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "title": "Proxmox Cluster",
+            "title_bg": "Proxmox клъстер",
+            "type": "select",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host",
+            "dependent_code": "pm_node_id",
+            "dependent_function": "loadPmNodeOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "pm_node_int_id",
+            "dependent_function2": "loadPmNodeIntOptions",
+            "dependent_helper2": "host"
+        },
+        "pm_node_id": {
+            "code": "pm_node_id",
+            "title": "Proxmox Node",
+            "title_bg": "Proxmox node",
+            "type": "dependentselect",
+            "init_function": "loadPmNodeOptions",
+            "init_helper": "host",
+            "dependent_code": "pm_node_int_id",
+            "dependent_function": "loadPmNodeIntOptions",
+            "dependent_helper": "host"
+        },
+        "pm_node_int_id": {
+            "code": "pm_node_int_id",
+            "title": "Proxmox Node Interface",
+            "title_bg": "Proxmox node интерфейс",
+            "type": "dependentselect"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "select",
+            "init_function": "loadSourceDomainOptions",
+            "init_helper": "cms"
+        }
+    },
+    "list_fields": {
+        "vm_name": {
+            "code": "vm_name",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "readonly"
+        },
+        "lxc_name": {
+            "code": "lxc_name",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "readonly"
+        },
+        "pm_node_name": {
+            "code": "pm_node_name",
+            "title": "Proxmox Node",
+            "title_bg": "Proxmox node",
+            "type": "readonly"
+        },
+        "address": {
+            "code": "address",
+            "title": "Address",
+            "title_bg": "Адрес",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive", 
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "dependent_code": "net_id",
+            "dependent_function": "loadNetOptions",
+            "dependent_helper": "host",
+            "default_code": "vpc_id",
+            "dependent_default_code": "net_id"
+        },
+        "net_id": {
+            "code": "net_id",
+            "title": "Network",
+            "title_bg": "Мрежа",
+            "type": "dependentselect"
+        },
+        "address": {
+            "code": "address",
+            "title": "Address",
+            "title_bg": "Адрес",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        },
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host",
+            "dependent_code": "vm_int_id",
+            "dependent_function": "loadVmIntOptions",
+            "dependent_helper": "host",
+            "default_code": "vm_id",
+            "dependent_default_code": "vm_int_id"
+        },
+        "vm_int_id": {
+            "code": "vm_int_id",
+            "title": "VM Interface",
+            "title_bg": "VM интерфейс",
+            "type": "dependentselect"
+        },
+        "lxc_id": {
+            "code": "lxc_id",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "select",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host",
+            "dependent_code": "lxc_int_id",
+            "dependent_function": "loadLxcIntOptions",
+            "dependent_helper": "host",
+            "default_code": "lxc_id",
+            "dependent_default_code": "lxc_int_id"
+        },
+        "lxc_int_id": {
+            "code": "lxc_int_id",
+            "title": "LXC Interface",
+            "title_bg": "LXC интерфейс",
+            "type": "dependentselect"
+        },
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "title": "Proxmox Cluster",
+            "title_bg": "Proxmox клъстер",
+            "type": "select",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host",
+            "dependent_code": "pm_node_id",
+            "dependent_function": "loadPmNodeOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "pm_node_int_id",
+            "dependent_function2": "loadPmNodeIntOptions",
+            "dependent_helper2": "host",
+            "default_code": "pm_cluster_id",
+            "dependent_default_code": "pm_node_id",
+            "dependent_default_code2": "pm_node_int_id"
+        },
+        "pm_node_id": {
+            "code": "pm_node_id",
+            "title": "Proxmox Node",
+            "title_bg": "Proxmox node",
+            "type": "dependentselect",
+            "init_function": "loadPmNodeOptions",
+            "init_helper": "host",
+            "dependent_code": "pm_node_int_id",
+            "dependent_function": "loadPmNodeIntOptions",
+            "dependent_helper": "host"
+        },
+        "pm_node_int_id": {
+            "code": "pm_node_int_id",
+            "title": "Proxmox Node Interface",
+            "title_bg": "Proxmox node интерфейс",
+            "type": "dependentselect"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "address": {
+            "code": "address",
+            "default_value": "",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "address"
+}

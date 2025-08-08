@@ -1,0 +1,13 @@
+#!/bin/bash
+
+vm_package_version={vm_package_version}
+
+curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup | sudo bash -s -- --mariadb-server-version="mariadb-{vm_package_version}"
+service mariadb stop
+apt remove -y mariadb-server
+apt install -y mariadb-server
+if [[ $vm_package_version =~ 10\.[4-5]{1} ]]; then
+  mysql_upgrade
+else
+  mariadb-upgrade
+fi

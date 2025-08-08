@@ -1,0 +1,76 @@
+{
+    "form": {
+        "code": "common_params",
+        "title": "Common Params",
+        "title_bg": "Общи параметри"
+    },
+    "item": {
+        "code": "common_param",
+        "title": "Common Param",
+        "title_bg": "Общ параметър"
+    },
+    "templates": {
+        "form": "common_params",
+        "item": "common_param",
+        "item_edit": "common_param_edit"
+    }, 
+    "urls": {
+        "base": "/common/params"
+    },
+    "filter_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

@@ -1,0 +1,230 @@
+{
+    "form": {
+        "code": "sell_own_invoice_companies",
+        "title": "Own Invoice Companies",
+        "title_bg": "Собствени фирми за фактура"
+    },
+    "item": {
+        "code": "sell_own_invoice_company",
+        "title": "Own Invoice Company",
+        "title_bg": "Собствена фирма за фактура"
+    },
+    "templates": {
+        "form": "sell_own_invoice_companies",
+        "item": "sell_own_invoice_company",
+        "item_edit": "sell_own_invoice_company_edit",
+        "item_view": "sell_own_invoice_company_view"
+    }, 
+    "urls": {
+        "base": "/sell/own_invoice_companies"
+    },
+    "filter_fields": {
+        "group_id": {
+            "code": "group_id",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "select",
+            "init_function": "loadOwnInvoiceCompanyGroupOptions",
+            "init_helper": "sell"
+        },
+        "country_id": {
+            "code": "country_id",
+            "title": "Country",
+            "title_bg": "Държава",
+            "type": "select",
+            "init_function": "loadCountryOptions",
+            "init_helper": "common",
+            "dependent_code": "city_id",
+            "dependent_function": "loadCityOptions",
+            "dependent_helper": "common"
+        },
+        "city_id": {
+            "code": "city_id",
+            "title": "City",
+            "title_bg": "Населено място",
+            "type": "dependentselect"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "email": {
+            "code": "email",
+            "title": "E-mail",
+            "title_bg": "Е-мейл",
+            "type": "text"
+        },
+        "url": {
+            "code": "url",
+            "title": "URL",
+            "title_bg": "уеб адрес",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "city_name": {
+            "code": "city_name",
+            "title": "City",
+            "title_bg": "Населено място",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "city_id",
+            "init_function": "loadCityOptions",
+            "init_helper": "common",
+            "master_code": "country_id"
+        },
+        "email": {
+            "code": "email",
+            "title": "E-mail",
+            "title_bg": "Е-мейл",
+            "type": "text"
+        },
+        "url": {
+            "code": "url",
+            "title": "URL",
+            "title_bg": "Уеб адрес",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "group_id": {
+            "code": "group_id",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "select",
+            "init_function": "loadOwnInvoiceCompanyGroupOptions",
+            "init_helper": "sell",
+            "default_code": "group_id"
+        },
+        "country_id": {
+            "code": "country_id",
+            "title": "Country",
+            "title_bg": "Държава",
+            "type": "select",
+            "init_function": "loadCountryOptions",
+            "init_helper": "common",
+            "dependent_function": "loadCityOptions",
+            "dependent_helper": "common",
+            "dependent_code": "city_id",
+            "default_code": "country_id",
+            "dependent_default_code": "city_id"
+        },
+        "city_id": {
+            "code": "city_id",
+            "title": "City",
+            "title_bg": "Населено място",
+            "type": "dependentselect"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "email": {
+            "code": "email",
+            "title": "E-mail",
+            "title_bg": "Е-мейл",
+            "type": "text"
+        },
+        "url": {
+            "code": "url",
+            "title": "URL",
+            "title_bg": "Уеб адрес",
+            "type": "text"
+        }
+    },
+    "view_fields": {
+        "group_id": {
+            "code": "group_id",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "text"
+        },
+        "country_id": {
+            "code": "country_id",
+            "title": "Country",
+            "title_bg": "Държава",
+            "type": "text"
+        },
+        "city_id": {
+            "code": "city_id",
+            "title": "City",
+            "title_bg": "Населено място",
+            "type": "text"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "email": {
+            "code": "email",
+            "title": "E-mail",
+            "title_bg": "Е-мейл",
+            "type": "text"
+        },
+        "phone": {
+            "code": "phone",
+            "title": "Phone",
+            "title_bg": "Телефон",
+            "type": "text"
+        },
+        "url": {
+            "code": "url",
+            "title": "URL",
+            "title_bg": "Уеб адрес",
+            "type": "text"
+        }
+    },
+    "actions": [
+    ],
+    "quick_fields": {
+        "group_id": {
+            "code": "group_id",
+            "default_code": "group_id",
+            "default_title": "Group",
+            "defautt_title_bg": "Група",
+            "required": true
+        },
+        "country_id": {
+            "code": "country_id",
+            "default_code": "country_id",
+            "default_title": "Country",
+            "default_title_bg": "Държава",
+            "required": true
+        },
+        "city_id": {
+            "code": "city_id",
+            "default_code": "city_id",
+            "default_title_bg": "Населено място",
+            "required": false
+        },
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "email": {
+            "code": "email",
+            "default_value": "",
+            "required": false
+        },
+        "url": {
+            "code": "url",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

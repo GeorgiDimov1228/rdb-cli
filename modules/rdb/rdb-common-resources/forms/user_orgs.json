@@ -1,0 +1,207 @@
+{
+    "form": {
+        "code": "common_user_orgs",
+        "title": "Organizations Users",
+        "title_bg": "Потребители на организации"
+    },
+    "item": {
+        "code": "common_user_org",
+        "title": "Organization User",
+        "title_bg": "Потребител на организация"
+    },
+    "templates": {
+        "form": "common_user_orgs",
+        "item": "common_user_org",
+        "item_edit": "common_user_org_edit"
+    }, 
+    "urls": {
+        "base": "/common/user_orgs"
+    },
+    "filter_fields": {
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        },
+        "default": {
+            "code": "default",
+            "title": "Default",
+            "title_bg": "По подразбиране",
+            "type": "group"
+        },
+        "is_default": {
+            "code": "is_default",
+            "title": "Is Default",
+            "title_bg": "По подразбиране",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "default",
+            "value": 1
+        },
+        "no_default": {
+            "code": "no_default",
+            "title": "No Default",
+            "title_bg": "Не по подразбиране",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "default",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "org_name": {
+            "code": "org_name",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "org_id",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "owner_name": {
+            "code": "owner_name",
+            "title": "Owner",
+            "title_bg": "Собственик",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "owner_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_name": {
+            "code": "role_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        },
+        "default": {
+            "code": "default",
+            "title": "Default",
+            "title_bg": "По подразбиране",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "No Default",
+                    "title_bg": "Не по подразбиране"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Default",
+                    "title_bg": "По подразбиране"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common",
+            "default_code": "org_id"
+        },
+        "owner_id": {
+            "code": "owner_id",
+            "title": "Owner",
+            "title_bg": "Собствеик",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        },
+        "default": {
+            "code": "default",
+            "title": "Default",
+            "title_bg": "По подразбиране",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "org_id": {
+            "code": "org_id",
+            "default_code": "org_id",
+            "default_title": "Organization",
+            "default_title_bg": "Организация",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        },
+        "default": {
+            "code": "default",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

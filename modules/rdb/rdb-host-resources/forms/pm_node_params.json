@@ -1,0 +1,150 @@
+{
+    "form": {
+        "code": "host_pm_node_params",
+        "title": "PM Node Params",
+        "title_bg": "Параметри на PM nodes"
+    },
+    "item": {
+        "code": "host_pm_node_param",
+        "title": "PM Node Params",
+        "title_bg": "Параметри на PM node"
+    },
+    "templates": {
+        "form": "host_pm_node_params",
+        "item": "host_pm_node_param",
+        "item_edit": "host_pm_node_param_edit"
+    }, 
+    "urls": {
+        "base": "/host/pm_node_params"
+    },
+    "filter_fields": {
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "title": "Proxmox Cluster",
+            "title_bg": "Proxmox клъстер",
+            "type": "select",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host",
+            "dependent_code": "pm_node_id",
+            "dependent_function": "loadPmNodeOptions",
+            "dependent_helper": "host"
+        },
+        "pm_node_id": {
+            "code": "pm_node_id",
+            "title": "Proxmox Node",
+            "title_bg": "Proxmox node",
+            "type": "dependentselect",
+            "init_function": "loadPmNodeOptions",
+            "init_helper": "host"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "pm_cluster_name": {
+            "code": "pm_cluster_name",
+            "title": "Proxmox Cluster",
+            "title_bg": "Proxmox клъстер",
+            "type": "readonly"
+        },
+        "pm_node_name": {
+            "code": "pm_node_name",
+            "title": "Proxmox Node",
+            "title_bg": "Proxmox node",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "pm_node_id",
+            "init_function": "loadPmNodeOptions",
+            "init_helper": "host",
+            "master_code": "pm_cluster_id"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "title": "Proxmox Cluster",
+            "title_bg": "Proxmox клъстер",
+            "type": "select",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host",
+            "dependent_code": "pm_node_id",
+            "dependent_function": "loadPmNodeOptions",
+            "dependent_helper": "host",
+            "default_code": "pm_cluster_id",
+            "dependent_default_code": "pm_node_id"
+        },
+        "pm_node_id": {
+            "code": "pm_node_id",
+            "title": "Proxmox Node",
+            "title_bg": "Proxmox node",
+            "type": "dependentselect",
+            "init_function": "loadPmNodeOptions",
+            "init_helper": "host"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "default_code": "pm_cluster_id",
+            "default_title": "Proxmox Cluster",
+            "default_title_bg": "Proxmox клъстер",
+            "required": true
+        },
+        "pm_node_id": {
+            "code": "pm_node_id",
+            "default_code": "pm_node_id",
+            "default_title": "Proxmox Node",
+            "default_title_bg": "Proxmox node",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "code",
+    "order2": "pm_cluster_id",
+    "order3": "pm_node_id"
+}

@@ -1,0 +1,132 @@
+{
+    "form": {
+        "code": "common_org_support",
+        "title": "Organizations Support",
+        "title_bg": "Поддръжка на организации"
+    },
+    "item": {
+        "code": "common_org_support_item",
+        "title": "Organization Support",
+        "title_bg": "Поддръжка на организация"
+    },
+    "templates": {
+        "form": "common_org_support",
+        "item": "common_org_support_item",
+        "item_edit": "common_org_support_item_edit"
+    }, 
+    "urls": {
+        "base": "/common/org_support"
+    },
+    "filter_fields": {
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "support_org_id": {
+            "code": "support_org_id",
+            "title": "Support Organization",
+            "title_bg": "Поддържаща организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "org_name": {
+            "code": "org_name",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "org_id",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "support_org_name": {
+            "code": "support_org_name",
+            "title": "Support Organization",
+            "title_bg": "Поддържаща организация",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "org_id",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "role_name": {
+            "code": "role_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common",
+            "default_code": "org_id"
+        },
+        "support_org_id": {
+            "code": "support_org_id",
+            "title": "Support Organization",
+            "title_bg": "Поддържаща организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common",
+            "default_code": "support_org_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "org_id": {
+            "code": "org_id",
+            "default_code": "org_id",
+            "default_title": "Organization",
+            "default_title_bg": "Организация",
+            "required": true
+        },
+        "support_org_id": {
+            "code": "support_org_id",
+            "default_code": "support_org_id",
+            "default_title": "Support Organization",
+            "default_title_bg": "Поддържаща организация",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

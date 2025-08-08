@@ -1,0 +1,90 @@
+{
+    "form": {
+        "code": "host_log_file_records",
+        "title": "Log File Records",
+        "title_bg": "Записи на журнални файлове"
+    },
+    "item": {
+        "code": "log_file_record",
+        "title": "Log File Record",
+        "title_bg": "Запис на журнален файл"
+    },
+    "templates": {
+        "form": "host_log_file_records",
+        "item": "host_log_file_record",
+        "item_edit": "host_log_file_record_edit"
+    }, 
+    "urls": {
+        "base": "/host/log_file_records"
+    },
+    "filter_fields": {
+        "log_file_id": {
+            "code": "log_file_id",
+            "title": "Log File",
+            "title_bg": "Журнален файл",
+            "type": "select",
+            "init_function": "loadLogFileOptions",
+            "init_helper": "host"
+        }
+    },
+    "list_fields": {
+        "log_file_name": {
+            "code": "log_file_name",
+            "title": "Log File",
+            "title_bg": "Журнален файл",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "log_file_id",
+            "init_function": "loadLogFileOptions",
+            "init_helper": "host"
+        },
+        "size": {
+            "code": "size",
+            "title": "Size",
+            "title_bg": "Размер",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "log_file_id": {
+            "code": "log_file_id",
+            "title": "Log File",
+            "title_bg": "Журнален файл",
+            "type": "select",
+            "init_function": "loadLogFileOptions",
+            "init_helper": "host",
+            "default_code": "log_file_id"
+        },
+        "size": {
+            "code": "size",
+            "title": "Size",
+            "title_bg": "Размер",
+            "type": "text"
+        },
+        "data": {
+            "code": "data",
+            "title": "Data",
+            "title_bg": "Данни",
+            "type": "textarea"
+        }
+    },
+    "quick_fields": {
+        "log_file_id": {
+            "code": "log_file_id",
+            "default_code": "log_file_id",
+            "default_title": "Log File",
+            "default_title_bg": "Журнален файл",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "created_at",
+    "order_direction": "desc"
+}

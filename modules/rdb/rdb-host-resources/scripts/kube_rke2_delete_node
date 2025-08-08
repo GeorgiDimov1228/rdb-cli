@@ -1,0 +1,8 @@
+#!/bin/bash
+
+#Draining node
+kubectl drain {node_name} --force --ignore-daemonsets
+#Deleting node from cluster
+kubectl delete node {node_name}
+
+

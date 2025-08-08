@@ -1,0 +1,148 @@
+{
+    "form": {
+        "code": "host_user_lb_health_check_full_logs",
+        "title": "LB Health Check Full Log Users",
+        "title_bg": "Потребители на LB health check пълен журнал"
+    },
+    "item": {
+        "code": "host_user_lb_health_check_full_log",
+        "title": "LB Health Check Full Log Record Users",
+        "title_bg": "Потребители на запис от LB health check пълен журнал"
+    },
+    "templates": {
+        "form": "host_user_lb_health_check_full_logs",
+        "item": "host_user_lb_health_check_full_log",
+        "item_edit": "host_user_lb_health_check_full_log_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_lb_health_check_full_logs"
+    },
+    "model": {
+        "model_name": "UserLbHealthCheckFullLog",
+        "service": "UserLbHealthCheckFullLogsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "lb_health_check_full_log_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "lb_health_check_full_log_id": {
+            "code": "lb_health_check_full_log_id",
+            "title": "LB Health Check Full Log Record",
+            "title_bg": "Запис от LB health check пълен журнал",
+            "type": "select",
+            "init_function": "loadLbHealthCheckFullLogOptions",
+            "init_helper": "host"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "lb_health_check_full_log_name": {
+            "code": "lb_health_check_full_log_name",
+            "title": "LB Health Check Full Log Record",
+            "title_bg": "Запис от LB health check пълен журнал ",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "lb_health_check_full_log_id",
+            "init_function": "loadLbHealthCheckFullLogOptions",
+            "init_helper": "host"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "lb_health_check_full_log_id": {
+            "code": "lb_health_check_full_log_id",
+            "title": "LB Health Check Full Log Record",
+            "title_bg": "Запис от LB health check пълен журнал",
+            "type": "select",
+            "init_function": "loadLbHealthCheckFullLogOptions",
+            "init_helper": "host",
+            "default_code": "lb_health_check_full_log_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "lb_health_check_full_log_id": {
+            "code": "lb_health_check_full_log_id",
+            "default_code": "lb_health_check_full_log_id",
+            "default_title": "LB Health Check Full Log Record",
+            "default_title_bg": "Запис от LB health check пълен журнал",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "lb_health_check_full_log_id",
+    "order_direction": "desc"
+}

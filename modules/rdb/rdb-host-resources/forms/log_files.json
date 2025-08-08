@@ -1,0 +1,211 @@
+{
+    "form": {
+        "code": "host_log_files",
+        "title": "Log Files",
+        "title_bg": "Журнални файлове"
+    },
+    "item": {
+        "code": "log_file",
+        "title": "Log File",
+        "title_bg": "Журнален файл"
+    },
+    "templates": {
+        "form": "host_log_files",
+        "item": "host_log_file",
+        "item_edit": "host_log_file_edit"
+    }, 
+    "urls": {
+        "base": "/host/log_files"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "file_name": {
+            "code": "file_name",
+            "title": "File Name",
+            "title_bg": "Име на файла",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        },
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host"
+        },
+        "lxc_id": {
+            "code": "lxc_id",
+            "title": "Linux Containter",
+            "title_bg": "Линукс контейнер",
+            "type": "select",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "file_name": {
+            "code": "file_name",
+            "title": "File Name",
+            "title_bg": "Име на файла",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive", 
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        },
+        "vm_name": {
+            "code": "vm_name",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vm_id",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host"
+        },
+        "lxc_name": {
+            "code": "lxc_name",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "lxc_id",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "file_name": {
+            "code": "file_name",
+            "title": "File Name",
+            "title_bg": "Име на файла",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        },
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host",
+            "default_code": "vm_id"
+        },
+        "lxc_id": {
+            "code": "lxc_id",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "select",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host",
+            "default_code": "lxc_id"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "file_name": {
+            "code": "file_name",
+            "default_value": "",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name"
+}

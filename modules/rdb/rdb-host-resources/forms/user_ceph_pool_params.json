@@ -1,0 +1,174 @@
+{
+    "form": {
+        "code": "host_user_ceph_pool_params",
+        "title": "CEPH Pool Params Users",
+        "title_bg": "Потребители на параметри на CEPH Pools"
+    },
+    "item": {
+        "code": "host_user_ceph_pool_param",
+        "title": "CEPH Pool Param Users",
+        "title_bg": "Потребители на параметър на CEPH Pool"
+    },
+    "templates": {
+        "form": "host_user_ceph_pool_params",
+        "item": "host_user_ceph_pool_param",
+        "item_edit": "host_user_ceph_pool_param_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_ceph_pool_params"
+    },
+    "model": {
+        "model_name": "UserCephPoolParam",
+        "service": "UserCephPoolParamsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "ceph_pool_param_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "ceph_pool_id": {
+            "code": "ceph_pool_id",
+            "title": "CEPH Pool",
+            "title_bg": "CEPH Pool",
+            "type": "select",
+            "init_function": "loadCephPoolOptions",
+            "init_helper": "host",
+            "dependent_code": "ceph_pool_param_id",
+            "dependent_function": "loadCephPoolParamOptions",
+            "dependent_helper": "host",
+            "relation": "ceph_pool_param",
+            "relation_code": "ceph_pool_id"
+        },
+        "ceph_pool_param_id": {
+            "code": "ceph_pool_param_id",
+            "title": "CEPH Pool Param",
+            "title_bg": "Параметър на CEPH Pool",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "ceph_pool_param_code": {
+            "code": "ceph_pool_param_code",
+            "title": "CEPH Pool Param",
+            "title_bg": "Параметър на CEPH Pool",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "ceph_pool_param_id",
+            "init_function": "loadCephPoolParamOptions",
+            "init_helper": "host",
+            "master_code": "ceph_pool_id"
+        },
+        "user_email": {
+            "code": "user_email",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "ceph_pool_id": {
+            "code": "ceph_pool_id",
+            "title": "CEPH Pool",
+            "title_bg": "CEPH Pool",
+            "type": "select",
+            "init_function": "loadCephPoolOptions",
+            "init_helper": "host",
+            "dependent_code": "ceph_pool_param_id",
+            "dependent_function": "loadCephPoolParamOptions",
+            "dependent_helper": "host",
+            "default_code": "ceph_pool_id",
+            "dependent_default_code": "ceph_pool_param_id"
+        },
+        "ceph_pool_param_id": {
+            "code": "ceph_pool_param_id",
+            "title": "CEPH Pool Param",
+            "title_bg": "Параметър на CEPH Pool",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "ceph_pool_param_id": {
+            "code": "ceph_pool_param_id",
+            "default_code": "ceph_pool_param_id",
+            "default_title": "CEPH Pool Param",
+            "default_title_bg": "Параметър на CEPH Pool",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

@@ -1,0 +1,174 @@
+{
+    "form": {
+        "code": "common_user_user_commands",
+        "title": "User Commands Users",
+        "title_bg": "Потребители на команди за потребители"
+    },
+    "item": {
+        "code": "common_user_user_command",
+        "title": "User Command Users",
+        "title_bg": "Потребители на команда за потребител"
+    },
+    "templates": {
+        "form": "common_user_user_commands",
+        "item": "common_user_user_command",
+        "item_edit": "common_user_user_command_edit"
+    }, 
+    "urls": {
+        "base": "/common/user_user_commands"
+    },
+    "model": {
+        "model_name": "UserUserCommand",
+        "service": "UserUserCommandsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "user_command_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "command_user_id": {
+            "code": "command_user_id",
+            "title": "Command User",
+            "title_bg": "Потребител за команда",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "dependent_code": "user_command_id",
+            "dependent_function": "loadUserCommandOptions",
+            "dependent_helper": "common",
+            "relation": "user_command",
+            "relation_code": "user_id"
+        },
+        "user_command_id": {
+            "code": "user_command_id",
+            "title": "User Command",
+            "title_bg": "Команда за потребител",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "user_command_name": {
+            "code": "user_command_name",
+            "title": "User Command",
+            "title_bg": "Команда за потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_command_id",
+            "init_function": "loadUserCommandOptions",
+            "init_helper": "common",
+            "master_code": "command_user_id"
+        },
+        "user_email": {
+            "code": "user_email",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "command_user_id": {
+            "code": "command_user_id",
+            "title": "Command User",
+            "title_bg": "Потребител за команда",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "dependent_code": "user_command_id",
+            "dependent_function": "loadUserCommandOptions",
+            "dependent_helper": "common",
+            "default_code": "command_user_id",
+            "dependent_default_code": "user_command_id"
+        },
+        "user_command_id": {
+            "code": "user_command_id",
+            "title": "User Command",
+            "title_bg": "Команда за потребител",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "user_command_id": {
+            "code": "user_command_id",
+            "default_code": "user_command_id",
+            "default_title": "User Command",
+            "default_title_bg": "Команда за потребител",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

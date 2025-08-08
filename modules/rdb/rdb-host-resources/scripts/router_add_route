@@ -1,0 +1,5 @@
+#!/bin/bash
+
+ssh -o "StrictHostKeyChecking no" -i host_id_rsa -T {host_user}@{host} <<ENDSSH
+/ip route add dst-address={dst_address} gateway={gateway} routing-table={routing_table}
+ENDSSH

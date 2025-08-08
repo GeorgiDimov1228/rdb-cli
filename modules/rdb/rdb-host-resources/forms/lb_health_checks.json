@@ -1,0 +1,344 @@
+{
+    "form": {
+        "code": "host_lb_health_checks",
+        "title": "LB Health Checks",
+        "title_bg": "LB Health checks"
+    },
+    "item": {
+        "code": "lb_health_check",
+        "title": "LB Health Check",
+        "title_bg": "LB Health check"
+    },
+    "templates": {
+        "form": "host_lb_health_checks",
+        "item": "host_lb_health_check",
+        "item_edit": "host_lb_health_check_edit"
+    }, 
+    "urls": {
+        "base": "/host/lb_health_checks"
+    },
+    "model": {
+        "model_name": "LbHealthCheck",
+        "user_model": "UserLbHealthCheck",
+        "foreign_key": "lb_health_check_id",
+        "service": "LbHealthChecksService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "lb_pool_uuid",
+            "lb_domain_uuid",
+            "lb_target_group_uuid",
+            "lb_uuid",
+            "health_check_region_uuid",
+            "failure_count",
+            "success_count",
+            "distance",
+            "weight",
+            "healthy",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "lb_pool_id": {
+            "code": "lb_pool_id",
+            "title": "LB Pool",
+            "title_bg": "LB pool",
+            "type": "select",
+            "init_function": "loadLbPoolOptions",
+            "init_helper": "host",
+            "dependent_code": "lb_target_group_id",
+            "dependent_function": "loadLbTargetGroupOptions",
+            "dependent_helper": "host",
+            "dependent_code_2": "lb_domain_id",
+            "dependent_function_2": "loadLbDomainOptions",
+            "dependent_helper_2": "host",
+            "dependent_code2": "lb_id",
+            "dependent_function2": "loadLbOptions",
+            "dependent_helper2": "host"
+        },
+        "lb_target_group_id": {
+            "code": "lb_target_group_id",
+            "title": "LB Target Group",
+            "title_bg": "LB Таргет група",
+            "type": "dependentselect",
+            "dependent_code": "lb_id",
+            "dependent_function": "loadLbOptions",
+            "dependent_helper": "host"
+        },
+        "lb_id": {
+            "code": "lb_id",
+            "title": "Load Balancer",
+            "title_bg": "Load Balancer",
+            "type": "dependentselect"
+        },
+        "lb_domain_id": {
+            "code": "lb_domain_id",
+            "title": "LB Domain",
+            "title_bg": "LB домейн",
+            "type": "dependentselect"
+        },
+        "health_check_region_id": {
+            "code": "health_check_region_id",
+            "title": "Health Check Region",
+            "title_bg": "Health Check Регион",
+            "type": "select",
+            "init_function": "loadHealthCheckRegionOptions",
+            "init_helper": "host"
+        },
+        "failure_count": {
+            "code": "failure_count",
+            "title": "Failure Count",
+            "title_bg": "Брояч на неуспехи",
+            "type": "text"
+        },
+        "success_count": {
+            "code": "success_count",
+            "title": "Success Count",
+            "title_bg": "Брояч на успехи",
+            "type": "text"
+        },
+        "distance": {
+            "code": "distance",
+            "title": "Distance",
+            "title_bg": "Дистанция",
+            "type": "text"
+        },
+        "weight": {
+            "code": "weight",
+            "title": "Weight",
+            "title_bg": "Тегло",
+            "type": "text"
+        },
+        "healthy": {
+            "code": "healthy",
+            "title": "Healthy",
+            "title_bg": "Healthy",
+            "type": "group"
+        },
+        "is_healthy": {
+            "code": "is_healthy",
+            "title": "Healthy",
+            "title_bg": "Healthy",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "healthy",
+            "value": 1
+        },
+        "not_healthy": {
+            "code": "not_healthy",
+            "title": "Not Healthy",
+            "title_bg": "Not Healthy",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "healthy",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "lb_target_group_name": {
+            "code": "lb_target_group_name",
+            "title": "LB Target Group",
+            "title_bg": "LB Таргет група",
+            "type": "readonly"
+        },
+        "lb_name": {
+            "code": "lb_name",
+            "title": "Load Balancer",
+            "title_bg": "Load Balancer",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "lb_id",
+            "init_function": "loadLbOptions",
+            "init_helper": "host",
+            "master_code": "lb_target_group_id"
+        },
+        "lb_domain_name": {
+            "code": "lb_domain_name",
+            "title": "LB Domain",
+            "title_bg": "LB домейн",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "lb_domain_id",
+            "init_function": "loadLbDomainOptions",
+            "init_helper": "host",
+            "master_code": "lb_pool_id"
+        },
+        "health_check_region_name": {
+            "code": "health_check_region_name",
+            "title": "Health Check Region",
+            "title_bg": "Health Check Регион",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "health_check_region_id",
+            "init_function": "loadHealthCheckRegionOptions",
+            "init_helper": "host"
+        },
+        "failure_count": {
+            "code": "failure_count",
+            "title": "Failure Count",
+            "title_bg": "Брояч на неуспехи",
+            "type": "text"
+        },
+        "success_count": {
+            "code": "success_count",
+            "title": "Success Count",
+            "title_bg": "Брояч на успехи",
+            "type": "text"
+        },
+        "distance": {
+            "code": "distance",
+            "title": "Distance",
+            "title_bg": "Дистанция",
+            "type": "text"
+        },
+        "weight": {
+            "code": "weight",
+            "title": "Weight",
+            "title_bg": "Тегло",
+            "type": "text"
+        },
+        "healthy": {
+            "code": "healthy",
+            "title": "Healthy",
+            "title_bg": "Healthy",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Healthy",
+                    "title_bg": "Not Healthy"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Healthy",
+                    "title_bg": "Healthy"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "lb_pool_id": {
+            "code": "lb_pool_id",
+            "title": "LB Pool",
+            "title_bg": "LB pool",
+            "type": "select",
+            "init_function": "loadLbPoolOptions",
+            "init_helper": "host",
+            "dependent_code": "lb_target_group_id",
+            "dependent_function": "loadLbTargetGroupOptions",
+            "dependent_helper": "host",
+            "dependent_code_2": "lb_domain_id",
+            "dependent_function_2": "loadLbDomainOptions",
+            "dependent_helper_2": "host",
+            "dependent_code2": "lb_id",
+            "dependent_function2": "loadLbOptions",
+            "dependent_helper2": "host",
+            "default_code": "lb_pool_id",
+            "dependent_default_code": "lb_target_group_id",
+            "dependent_default_code_2": "lb_domain_id",
+            "dependent_default_code2": "lb_id"
+        },
+        "lb_target_group_id": {
+            "code": "lb_target_group_id",
+            "title": "LB Target Group",
+            "title_bg": "LB Таргет група",
+            "type": "dependentselect",
+            "dependent_code": "lb_id",
+            "dependent_function": "loadLbOptions",
+            "dependent_helper": "host"
+        },
+        "lb_id": {
+            "code": "lb_id",
+            "title": "Load Balancer",
+            "title_bg": "Load Balancer",
+            "type": "dependentselect"
+        },
+        "lb_domain_id": {
+            "code": "lb_domain_id",
+            "title": "LB Domain",
+            "title_bg": "LB домейн",
+            "type": "dependentselect"
+        },
+        "health_check_region_id": {
+            "code": "health_check_region_id",
+            "title": "Health Check Region",
+            "title_bg": "Health Check Регион",
+            "type": "select",
+            "init_function": "loadHealthCheckRegionOptions",
+            "init_helper": "host",
+            "default_code": "health_check_region_id"
+        },
+        "failure_count": {
+            "code": "failure_count",
+            "title": "Failure Count",
+            "title_bg": "Брояч на неуспехи",
+            "type": "text",
+            "default_value": 0
+        },
+        "success_count": {
+            "code": "success_count",
+            "title": "Success Count",
+            "title_bg": "Брояч на успехи",
+            "type": "text",
+            "default_value": 0
+        },
+        "distance": {
+            "code": "distance",
+            "title": "Distance",
+            "title_bg": "Дистанция",
+            "type": "text",
+            "default_value": 100
+        },
+        "weight": {
+            "code": "weight",
+            "title": "Weight",
+            "title_bg": "Тегло",
+            "type": "text",
+            "default_value": 100
+        },
+        "healthy": {
+            "code": "healthy",
+            "title": "Healthy",
+            "title_bg": "Healthy",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "failure_count": {
+            "code": "failure_count",
+            "default_value": 0,
+            "required": false
+        },
+        "success_count": {
+            "code": "success_count",
+            "default_value": 0,
+            "required": false
+        },
+        "distance": {
+            "code": "distance",
+            "default_value": 100,
+            "required": false
+        },
+        "weight": {
+            "code": "weight",
+            "default_value": 100,
+            "required": false
+        },
+        "healthy": {
+            "code": "healthy",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "lb_pool_id",
+    "order2": "lb_domain_id",
+    "order3": "lb_id"
+}

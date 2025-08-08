@@ -1,0 +1,53 @@
+{
+    "form": {
+        "code": "host_int_types",
+        "title": "Inerface Types",
+        "title_bg": "Типове на интерфейси"
+    },
+    "item": {
+        "code": "int_type",
+        "title": "Interface Type",
+        "title_bg": "Тип на интерфейси"
+    },
+    "templates": {
+        "form": "host_int_types",
+        "item": "host_int_type",
+        "item_edit": "host_int_type_edit"
+    }, 
+    "urls": {
+        "base": "/host/int_types"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

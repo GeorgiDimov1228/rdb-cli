@@ -1,0 +1,132 @@
+{
+    "form": {
+        "code": "host_org_vpcs",
+        "title": "VPC Organizations",
+        "title_bg": "Организации на VPC"
+    },
+    "item": {
+        "code": "host_org_vpc",
+        "title": "VPC Organizations",
+        "title_bg": "Организации на VPC"
+    },
+    "templates": {
+        "form": "host_org_vpcs",
+        "item": "host_org_vpc",
+        "item_edit": "host_org_vpc_edit"
+    }, 
+    "urls": {
+        "base": "/host/org_vpcs"
+    },
+    "filter_fields": {
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host"
+        },
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "vpc_name": {
+            "code": "vpc_name",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vpc_id",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host"
+        },
+        "org_name": {
+            "code": "org_name",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "org_id",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "role_name": {
+            "code": "role_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "default_code": "vpc_id"
+        },
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common",
+            "default_code": "org_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "vpc_id": {
+            "code": "vpc_id",
+            "default_code": "vpc_id",
+            "default_title": "VPC",
+            "default_title_bg": "VPC",
+            "required": true
+        },
+        "org_id": {
+            "code": "org_id",
+            "default_code": "org_id",
+            "default_title": "Organization",
+            "default_title_bg": "Организация",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

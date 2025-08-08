@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# === CONFIGURATION ===
+REMOTE_USER="your_remote_user"
+REMOTE_HOST="your.remote.host"
+REMOTE_PATH="/path/to/remote/folder"
+LOCAL_BACKUP_DIR="/path/to/local/backup/destination"
+LOG_FILE="/var/log/remote_backup.log"
+TIMESTAMP=$(date +"%Y-%m-%d_%H-%M-%S")
+BACKUP_SUBDIR="${LOCAL_BACKUP_DIR}/backup_${TIMESTAMP}"
+
+# === CREATE BACKUP DIR ===
+mkdir -p "$BACKUP_SUBDIR"
+
+# === START BACKUP ===
+echo "[$(date)] Starting backup from $REMOTE_HOST:$REMOTE_PATH to $BACKUP_SUBDIR" >> "$LOG_FILE"
+
+rsync -avz -e ssh "${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_PATH}/" "$BACKUP_SUBDIR" >> "$LOG_FILE" 2>&1
+
+if [ $? -eq 0 ]; then
+    echo "[$(date)] Backup completed successfully." >> "$LOG_FILE"
+else
+    echo "[$(date)] Backup failed!" >> "$LOG_FILE"
+fi

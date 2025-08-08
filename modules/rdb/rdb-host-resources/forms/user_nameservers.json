@@ -1,0 +1,168 @@
+{
+    "form": {
+        "code": "host_user_nameservers",
+        "title": "Nameservers Users",
+        "title_bg": "Потребители на Nameservers"
+    },
+    "item": {
+        "code": "host_user_nameserver",
+        "title": "Nameserver Users",
+        "title_bg": "Потребители на Nameserver"
+    },
+    "templates": {
+        "form": "host_user_nameservers",
+        "item": "host_user_nameserver",
+        "item_edit": "host_user_nameserver_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_nameservers"
+    },
+    "model": {
+        "model_name": "UserNameserver",
+        "service": "UserNameserversService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "nameserver_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "nameserver_set_id": {
+            "code": "nameserver_set_id",
+            "title": "Nameserver Set",
+            "title_bg": "Набор от Nameservers",
+            "type": "select",
+            "init_function": "loadNameserverSetOptions",
+            "init_helper": "host",
+            "dependent_code": "nameserver_id",
+            "dependent_function": "loadNameserverOptions",
+            "dependent_helper": "host",
+            "relation": "nameserver",
+            "relation_code": "nameserver_set_id"
+        },
+        "nameserver_id": {
+            "code": "nameserver_id",
+            "title": "Nameserver",
+            "title_bg": "Nameserver",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "nameserver_name": {
+            "code": "nameserver_name",
+            "title": "Nameserver",
+            "title_bg": "Nameserver",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "nameserver_id",
+            "init_function": "loadNameserverOptions",
+            "init_helper": "host",
+            "master_code": "nameserver_set_id"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "nameserver_set_id": {
+            "code": "nameserver_set_id",
+            "title": "Nameserver Set",
+            "title_bg": "Набор от Nameservers",
+            "type": "select",
+            "init_function": "loadNameserverSetOptions",
+            "init_helper": "host",
+            "dependent_code": "nameserver_id",
+            "dependent_function": "loadNameserverOptions",
+            "dependent_helper": "host",
+            "default_code": "nameserver_set_id",
+            "dependent_default_code": "nameserver_id"
+        },
+        "nameserver_id": {
+            "code": "nameserver_id",
+            "title": "Nameserver",
+            "title_bg": "Nameserver",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "nameserver_id": {
+            "code": "nameserver_id",
+            "default_code": "nameserver_id",
+            "default_title": "Nameserver",
+            "default_title_bg": "Nameserver",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

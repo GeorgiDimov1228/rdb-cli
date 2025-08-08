@@ -1,0 +1,117 @@
+{
+    "form": {
+        "code": "host_vm_group_ssh_keys",
+        "title": "VM Group SSH Keys",
+        "title_bg": "VM Group SSH ключове"
+    },
+    "item": {
+        "code": "host_vm_group_ssh_key",
+        "title": "VM Group SSH Key",
+        "title_bg": "VM Group SSH ключ"
+    },
+    "templates": {
+        "form": "host_vm_group_ssh_keys",
+        "item": "host_vm_group_ssh_key",
+        "item_edit": "host_vm_group_ssh_key_edit"
+    }, 
+    "urls": {
+        "base": "/host/vm_group_ssh_keys"
+    },
+    "model": {
+        "model_name": "VmGroupSshKey",
+        "user_model": "UserVmGroupSshKey",
+        "foreign_key": "vm_group_ssh_key_id",
+        "service": "VmGroupSshKeysService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "vm_group_uuid",
+            "ssh_key_uuid",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "vm_group_id": {
+            "code": "vm_group_id",
+            "title": "VM Group",
+            "title_bg": "Група от VM",
+            "type": "select",
+            "init_function": "loadVmGroupOptions",
+            "init_helper": "host"
+        },
+        "ssh_key_id": {
+            "code": "ssh_key_id",
+            "title": "SSH Key",
+            "title_bg": "SSH ключ",
+            "type": "select",
+            "init_function": "loadSshKeyOptions",
+            "init_helper": "host"
+        }
+    },
+    "list_fields": {
+        "vm_group_name": {
+            "code": "vm_group_name",
+            "title": "VM Group",
+            "title_bg": "Група от VM",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vm_group_id",
+            "init_function": "loadVmGroupOptions",
+            "init_helper": "host"
+        },
+        "ssh_key_name": {
+            "code": "ssh_key_name",
+            "title": "SSH Key",
+            "title_bg": "SSH ключ",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "ssh_key_id",
+            "init_function": "loadSshKeyOptions",
+            "init_helper": "host"
+        }
+    },
+    "edit_fields": {
+        "vm_group_id": {
+            "code": "vm_group_id",
+            "title": "VM Group",
+            "title_bg": "Група от VM",
+            "type": "select",
+            "init_function": "loadVmGroupOptions",
+            "init_helper": "host",
+            "default_code": "vm_group_id",
+            "model": "VmGroup",
+            "permission": "update"
+        },
+        "ssh_key_id": {
+            "code": "ssh_key_id",
+            "title": "SSH Key",
+            "title_bg": "SSH ключ",
+            "type": "select",
+            "init_function": "loadSshKeyOptions",
+            "init_helper": "host",
+            "default_code": "ssh_key_id",
+            "model": "SshKey",
+            "permission": "read"
+        }
+    },
+    "quick_fields": {
+        "vm_group_id": {
+            "code": "vm_group_id",
+            "default_code": "vm_group_id",
+            "default_title": "VM Group",
+            "default_title_bg": "Група от VM",
+            "required": true
+        },
+        "ssh_key_id": {
+            "code": "ssh_key_id",
+            "default_code": "ssh_key_id",
+            "default_title": "SSH Key",
+            "default_title_bg": "SSH ключ",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

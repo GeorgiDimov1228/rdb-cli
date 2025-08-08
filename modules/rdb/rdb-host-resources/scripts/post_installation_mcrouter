@@ -1,0 +1,29 @@
+#!/bin/bash
+
+apt update
+apt install -y memcached
+apt install -y supervisor
+mkdir -p /home/logs
+mkdir -p /etc/mcrouter
+
+key=-p
+value=11212
+conf_value=$(sed -n "s/\(^$key \)\(.*\)/\2/p" /etc/memcached.conf)
+if [[ -n $conf_value ]]; then
+  sed -i "s/\(^$key \).*/\1$value/" /etc/memcached.conf
+else
+  echo "$key $value" >> /etc/memcached.conf
+fi
+
+service memcached restart
+
+wget -O - https://facebook.github.io/mcrouter/debrepo/bionic/PUBLIC.KEY | apt-key add
+echo "deb https://facebook.github.io/mcrouter/debrepo/bionic bionic contrib" >> /etc/apt/sources.list
+apt update
+apt install -y mcrouter
+
+cp {host_tmp_path}/mcrouter.json /etc/mcrouter/
+cp {host_tmp_path}/mcrouter-worker.conf /etc/supervisor/conf.d/
+
+supervisorctl reread
+supervisorctl update

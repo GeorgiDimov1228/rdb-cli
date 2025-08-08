@@ -1,0 +1,31 @@
+{
+    "form": {
+        "code": "host_client_lxcs",
+        "title": "Linux Containers",
+        "title_bg": "Линукс контейнери",
+        "add_quick": 0,
+        "edit_quick": 0
+    },
+    "item": {
+        "code": "client_lxc"
+    },
+    "templates": {
+        "form": "host_client_lxcs",
+        "item": "host_client_lxc",
+        "item_edit": "host_client_lxc_edit",
+        "item_view": null
+    }, 
+    "urls": {
+        "base": "/host/client_lxcs"
+    },
+    "filter_fields": {
+    },
+    "list_fields": {
+    },
+    "edit_fields": {
+    },
+    "view_fields": null,
+    "actions": null,
+    "quick_fields": {
+    }
+}

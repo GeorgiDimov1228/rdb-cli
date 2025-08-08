@@ -1,0 +1,304 @@
+{
+    "form": {
+        "code": "host_pm_clusters",
+        "title": "Proxmox Clusters",
+        "title_bg": "Proxmox клъстери"
+    },
+    "item": {
+        "code": "pm_cluster",
+        "title": "Proxmox Cluster",
+        "title_bg": "Proxmox клъстер"
+    },
+    "templates": {
+        "form": "host_pm_clusters",
+        "item": "host_pm_cluster",
+        "item_edit": "host_pm_cluster_edit",
+        "item_view": "host_pm_cluster_view"
+    },
+    "urls": {
+        "base": "/host/pm_clusters"
+    },
+    "model": {
+        "foreign_key": "pm_cluster_id",
+        "service": "PmClustersService",
+        "export_model": "ExportPmCluster",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "name",
+            "code",
+            "cloud_zone_code",
+            "priority",
+            "active",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "cloud_provider_id": {
+            "code": "cloud_provider_id",
+            "title": "Cloud Provider",
+            "title_bg": "Доставчик на облачни услуги",
+            "type": "select",
+            "init_function": "loadCloudProviderOptions",
+            "init_helper": "host",
+            "dependent_code": "cloud_zone_id",
+            "dependent_function": "loadCloudZoneOptions",
+            "dependent_helper": "host",
+            "relation": "cloud_zone",
+            "relation_code": "cloud_provider_id"
+        },
+        "cloud_zone_id": {
+            "code": "cloud_zone_id",
+            "title": "Cloud Zone",
+            "title_bg": "Зона на облачни услуги",
+            "type": "dependentselect"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "priority": {
+            "code": "priority",
+            "title": "Priority",
+            "title_bg": "Приоритет",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "cloud_zone_name": {
+            "code": "cloud_zone_name",
+            "title": "Cloud Zone",
+            "title_bg": "Зона на облачни услуги",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "cloud_zone_id",
+            "init_function": "loadCloudZoneOptions",
+            "init_helper": "host",
+            "master_code": "cloud_provider_id"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "priority": {
+            "code": "priority",
+            "title": "Priority",
+            "title_bg": "Приоритет",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive", 
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "cloud_provider_id": {
+            "code": "cloud_provider_id",
+            "title": "Cloud Provider",
+            "title_bg": "Доставчик на облачни услуги",
+            "type": "select",
+            "init_function": "loadCloudProviderOptions",
+            "init_helper": "host",
+            "dependent_code": "cloud_zone_id",
+            "dependent_function": "loadCloudZoneOptions",
+            "dependent_helper": "host",
+            "default_code": "cloud_provider_id",
+            "dependent_default_code": "cloud_zone_id"
+        },
+        "cloud_zone_id": {
+            "code": "cloud_zone_id",
+            "title": "Cloud Zone",
+            "title_bg": "Зона на облачни услуги",
+            "type": "dependentselect"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "priority": {
+            "code": "priority",
+            "title": "Priority",
+            "title_bg": "Приоритет",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "view_fields": {
+        "cloud_zone_name": {
+            "code": "cloud_zone_name",
+            "title": "Cloud Zone",
+            "title_bg": "Зона на облачни услуги",
+            "type": "text"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "priority": {
+            "code": "priority",
+            "title": "Priority",
+            "title_bg": "Приоритет",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "actions": {
+        "params-form": {
+            "code": "params-form",
+            "title": "Params",
+            "title_bg": "Параметри",
+            "type": "form",
+            "form_code": "host_pm_cluster_params",
+            "filter_fields": [
+                {
+                    "code": "pm_cluster_id",
+                    "source_code": "id",
+                    "type": "select"
+                }
+            ]
+        },
+        "scan_cluster_vm": {
+            "code": "scan_cluster_vm",
+            "title": "Scan VM",
+            "title_bg": "Сканира VM",
+            "type": "api",
+            "api_function": "start_scan_cluster_vm"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "priority": {
+            "code": "priority",
+            "default_value": 0,
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

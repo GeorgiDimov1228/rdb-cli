@@ -1,0 +1,445 @@
+{
+    "form": {
+        "code": "host_health_check_settings",
+        "title": "Health Check Settings",
+        "title_bg": "Health Check Settings"
+    },
+    "item": {
+        "code": "health_check_setting",
+        "title": "Health Check Settings",
+        "title_bg": "Health Check Setting"
+    },
+    "templates": {
+        "form": "host_health_check_settings",
+        "item": "host_health_check_setting",
+        "item_edit": "host_health_check_setting_edit"
+    }, 
+    "urls": {
+        "base": "/host/health_check_settings"
+    },
+    "model": {
+        "model_name": "HealthCheckSetting",
+        "user_model": "UserHealthCheckSetting",
+        "foreign_key": "health_check_setting_id",
+        "service": "HealthCheckSettingsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "name",
+            "code",
+            "net_protocol_name",
+            "host_header",
+            "path",
+            "checking_interval",
+            "failure_threshold",
+            "success_threshold",
+            "auto_checking",
+            "log",
+            "full_log",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "net_protocol_id": {
+            "code": "net_protocol_id",
+            "title": "Network Protocol",
+            "title_bg": "Мрежов протокол",
+            "type": "select",
+            "init_function": "loadNetProtocolHealthOptions",
+            "init_helper": "host"
+        },
+        "host_header": {
+            "code": "host_header",
+            "title": "Host Header",
+            "title_bg": "Host header",
+            "type": "text"
+        },
+        "path": {
+            "code": "path",
+            "title": "Path",
+            "title_bg": "Път",
+            "type": "text"
+        },
+        "checking_interval": {
+            "code": "checking_interval",
+            "title": "Checking Interval, sec",
+            "title_bg": "Интервал за проверка, сек",
+            "type": "select",
+            "map": {
+                "5": {
+                    "value": "5"
+                },
+                "10": {
+                    "value": "10"
+                },
+                "15": {
+                    "value": "15"
+                },
+                "20": {
+                    "value": "20"
+                },
+                "30": {
+                    "value": "30"
+                },
+                "60": {
+                    "value": "60"
+                },
+                "300": {
+                    "value": "300"
+                },
+                "600": {
+                    "value": "600"
+                }
+            }
+        },
+        "failure_threshold": {
+            "code": "failure_threshold",
+            "title": "Failure Threshold",
+            "title_bg": "Праг на неуспех",
+            "type": "text"
+        },
+        "success_threshold": {
+            "code": "success_threshold",
+            "title": "Success Threshold",
+            "title_bg": "Праг на успех",
+            "type": "text"
+        },
+        "auto_checking": {
+            "code": "auto_checking",
+            "title": "Auto Checking",
+            "title_bg": "Автоматична проверка",
+            "type": "group"
+        },
+        "auto_checking_on": {
+            "code": "auto_checking_on",
+            "title": "Auto Checking On",
+            "title_bg": "Автоматична проверка включена",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "auto_checking",
+            "value": 1
+        },
+        "auto_checking_off": {
+            "code": "auto_checking_off",
+            "title": "Auto Checking Off",
+            "title_bg": "Автоматична проверка изключена",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "auto_checking",
+            "value": 0
+        },
+        "log": {
+            "code": "log",
+            "title": "Log",
+            "title_bg": "Журнал",
+            "type": "group"
+        },
+        "log_on": {
+            "code": "log_on",
+            "title": "Log On",
+            "title_bg": "Журнал включен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "log",
+            "value": 1
+        },
+        "log_off": {
+            "code": "log_off",
+            "title": "Log Off",
+            "title_bg": "Журнал изключен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "log",
+            "value": 0
+        },
+        "full_log": {
+            "code": "full_log",
+            "title": "Full Log",
+            "title_bg": "Пълен журнал",
+            "type": "group"
+        },
+        "full_log_on": {
+            "code": "full_log_on",
+            "title": "Full Log On",
+            "title_bg": "Пълен журнал включен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "full_log",
+            "value": 1
+        },
+        "full_log_off": {
+            "code": "full_log_off",
+            "title": "Full Log Off",
+            "title_bg": "Пълен журнал изключен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "full_log",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "net_protocol_name": {
+            "code": "net_protocol_name",
+            "title": "Network Protocol",
+            "title_bg": "Mрежов протокол",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "net_protocol_id",
+            "init_function": "loadNetProtocolHealthOptions",
+            "init_helper": "host"
+        },
+        "host_header": {
+            "code": "host_header",
+            "title": "Host Header",
+            "title_bg": "Host header",
+            "type": "text"
+        },
+        "path": {
+            "code": "path",
+            "title": "Path",
+            "title_bg": "Път",
+            "type": "text"
+        },
+        "auto_checking": {
+            "code": "auto_checking",
+            "title": "Auto Checking",
+            "title_bg": "Автоматична проверка",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Auto Checking Off",
+                    "title_bg": "Автоматична проверка изключена"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Auto Checking On",
+                    "title_bg": "Автоматична проверка вкллючена"
+                }
+            }
+        },
+        "log": {
+            "code": "log",
+            "title": "Log",
+            "title_bg": "Журнал",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Log Off",
+                    "title_bg": "Журнал изключен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Log On",
+                    "title_bg": "Журнал включен"
+                }
+            }
+        },
+        "full_log": {
+            "code": "full_log",
+            "title": "Full Log",
+            "title_bg": "Пълен журнал",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Full Log Off",
+                    "title_bg": "Пълен журнал изключен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Full Log On",
+                    "title_bg": "Пълен журнал включен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "net_protocol_id": {
+            "code": "net_protocol_id",
+            "title": "Network Protocol",
+            "title_bg": "Мрежов протокол",
+            "type": "select",
+            "init_function": "loadNetProtocolHealthOptions",
+            "init_helper": "host",
+            "default_code": "net_protocol_id"
+        },
+        "host_header": {
+            "code": "host_header",
+            "title": "Host Header",
+            "title_bg": "Host header",
+            "type": "text"
+        },
+        "path": {
+            "code": "path",
+            "title": "Path",
+            "title_bg": "Път",
+            "type": "text"
+        },
+        "checking_interval": {
+            "code": "checking_interval",
+            "title": "Checking Interval, sec",
+            "title_bg": "Интервал за проверка, сек",
+            "type": "select",
+            "map": {
+                "5": {
+                    "value": "5"
+                },
+                "10": {
+                    "value": "10"
+                },
+                "15": {
+                    "value": "15"
+                },
+                "20": {
+                    "value": "20"
+                },
+                "30": {
+                    "value": "30"
+                },
+                "60": {
+                    "value": "60"
+                },
+                "300": {
+                    "value": "300"
+                },
+                "600": {
+                    "value": "600"
+                }
+            },
+            "default_value": 30
+        },
+        "failure_threshold": {
+            "code": "failure_threshold",
+            "title": "Failure Threshold",
+            "title_bg": "Праг на неуспех",
+            "type": "text",
+            "default_value": 3
+        },
+        "success_threshold": {
+            "code": "success_threshold",
+            "title": "Success Threshold",
+            "title_bg": "Праг на успех",
+            "type": "text",
+            "default_value": 3
+        },
+        "auto_checking": {
+            "code": "auto_checking",
+            "title": "Auto Checking",
+            "title_bg": "Автоматична проверка",
+            "type": "checkbox"
+        },
+        "log": {
+            "code": "log",
+            "title": "Log",
+            "title_bg": "Журнал",
+            "type": "checkbox"
+        },
+        "full_log": {
+            "code": "full_log",
+            "title": "Full Log",
+            "title_bg": "Пълен журнал",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "host_header": {
+            "code": "host_header",
+            "default_value": "",
+            "required": false
+        },
+        "path": {
+            "code": "path",
+            "default_value": "",
+            "required": false
+        },
+        "checking_interval": {
+            "code": "checking_interval",
+            "default_value": 30,
+            "required": false
+        },
+        "failure_threshold": {
+            "code": "failure_threshold",
+            "default_value": 3,
+            "required": false
+        },
+        "success_threshold": {
+            "code": "success_threshold",
+            "default_value": 3,
+            "required": false
+        },
+        "auto_checking": {
+            "code": "auto_checking",
+            "default_value": 0,
+            "required": false
+        },
+        "log": {
+            "code": "log",
+            "default_value": 0,
+            "required": false
+        },
+        "full_log": {
+            "code": "full_log",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name"
+}

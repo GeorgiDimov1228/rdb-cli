@@ -1,0 +1,155 @@
+{
+    "form": {
+        "code": "host_export_pm_clusters",
+        "title": "Export Proxmox Clusters",
+        "title_bg": "Proxmox клъстери за експорт"
+    },
+    "item": {
+        "code": "export_pm_cluster",
+        "title": "Export Proxmox Cluster",
+        "title_bg": "Proxmox клъстер за експорт"
+    },
+    "templates": {
+        "form": "host_export_pm_clusters",
+        "item": "host_export_pm_cluster",
+        "item_edit": "host_export_pm_cluster_edit"
+    }, 
+    "urls": {
+        "base": "/host/export_pm_clusters"
+    },
+    "filter_fields": {
+        "export_site_id": {
+            "code": "export_site_id",
+            "title": "Site",
+            "title_bg": "Сайт",
+            "type": "select",
+            "init_function": "loadExportSiteOptions",
+            "init_helper": "cms"
+        },
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "title": "Proxmox Cluster",
+            "title_bg": "Proxmox клъстер",
+            "type": "select",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "export_site_domain": {
+            "code": "export_site_domain",
+            "title": "Domain",
+            "title_bg": "Домейн",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "export_site_id",
+            "init_function": "loadExportSiteOptions",
+            "init_helper": "cms"
+        },
+        "pm_cluster_name": {
+            "code": "pm_cluster_name",
+            "title": "Proxmox Cluster",
+            "title_bg": "Proxmox клъстер",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "pm_cluster_id",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "export_site_id": {
+            "code": "export_site_id",
+            "title": "Site",
+            "title_bg": "Сайт",
+            "type": "select",
+            "init_function": "loadExportSiteOptions",
+            "init_helper": "cms",
+            "default_code": "export_site_id"
+        },
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "title": "Proxmox Cluster",
+            "title_bg": "Proxmox клъстер",
+            "type": "select",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host",
+            "default_code": "pm_cluster_id"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "export_site_id": {
+            "code": "export_site_id",
+            "default_code": "export_site_id",
+            "default_title": "Site",
+            "default_title_bg": "Сайт",
+            "required": false
+        },
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "default_code": "pm_cluster_id",
+            "default_title": "Proxmox Cluster",
+            "default_title_bg": "Proxmox клъстер",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

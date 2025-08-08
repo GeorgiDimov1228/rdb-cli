@@ -1,0 +1,35 @@
+#!/bin/bash
+
+apt update
+apt install -y autoconf
+apt install -y libtool
+apt install -y make
+apt install -y libssl-dev
+apt install -y supervisor
+mkdir -p /root/logs
+
+cd /root
+git clone https://git.zetdev.com/software/dynomite.git
+cd dynomite
+autoreconf -fvi
+./configure --enable-debug=yes
+make
+
+apt install -y redis
+
+key=port
+value=6380
+conf_value=$(sed -n "s/\(^$key \)\(.*\)/\2/p" /etc/redis/redis.conf)
+if [[ -n $conf_value ]]; then
+  sed -i "s/\(^$key \).*/\1$value/" /etc/redis/redis.conf
+else
+  echo "$key $value" >> /etc/redis/redis.conf
+fi
+
+service redis restart
+
+cp {host_tmp_path}/dynomite.yml /root/
+cp {host_tmp_path}/dynomite.conf /etc/supervisor/conf.d/
+
+supervisorctl reread
+supervisorctl update

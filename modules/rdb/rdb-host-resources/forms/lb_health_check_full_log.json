@@ -1,0 +1,176 @@
+{
+    "form": {
+        "code": "host_lb_health_check_full_log",
+        "title": "LB Health Check Full Log",
+        "title_bg": "LB Health check пълен журнал"
+    },
+    "item": {
+        "code": "lb_health_check_full_log_item",
+        "title": "LB Health Check Full Log Record",
+        "title_bg": "Запис от LB health check пълен журнал"
+    },
+    "templates": {
+        "form": "host_lb_health_check_full_log",
+        "item": "host_lb_health_check_full_log_item",
+        "item_edit": "host_lb_health_check_full_log_item_edit"
+    }, 
+    "urls": {
+        "base": "/host/lb_health_check_full_log"
+    },
+    "model": {
+        "model_name": "LbHealthCheckFullLog",
+        "user_model": "UserLbHealthCheckFullLog",
+        "foreign_key": "lb_health_check_full_log_id",
+        "service": "LbHealthCheckFullLogService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "lb_health_check_uuid",
+            "note",
+            "healthy",
+            "status_code",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "lb_health_check_id": {
+            "code": "lb_health_check_id",
+            "title": "LB Health Check",
+            "title_bg": "LB Health check",
+            "type": "select",
+            "init_function": "loadLbHealthCheckOptions",
+            "init_helper": "host"
+        },
+        "healthy": {
+            "code": "healthy",
+            "title": "Healthy",
+            "title_bg": "Healthy",
+            "type": "group"
+        },
+        "is_healthy": {
+            "code": "is_healthy",
+            "title": "Healthy",
+            "title_bg": "Healthy",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "healthy",
+            "value": 1
+        },
+        "not_healthy": {
+            "code": "not_healthy",
+            "title": "Not Healthy",
+            "title_bg": "Not Healthy",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "healthy",
+            "value": 0
+        },
+        "status_code": {
+            "code": "status_code",
+            "title": "Status Code",
+            "title_bg": "Код на статуса",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "note": {
+            "code": "note",
+            "title": "LB Health Check",
+            "title_bg": "LB Health Check",
+            "type": "text"
+        },
+        "healthy": {
+            "code": "healthy",
+            "title": "Healthy",
+            "title_bg": "Healthy",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Healthy",
+                    "title_bg": "Not Healthy"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Healthy",
+                    "title_bg": "Healthy"
+                }
+            }
+        },
+        "status_code": {
+            "code": "status_code",
+            "title": "Status Code",
+            "title_bg": "Код на статуса",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "lb_health_check_id": {
+            "code": "lb_health_check_id",
+            "title": "LB Health Check",
+            "title_bg": "LB Health check",
+            "type": "select",
+            "init_function": "loadLbHealthCheckOptions",
+            "init_helper": "host",
+            "default_code": "lb_health_check_id"
+        },
+        "note": {
+            "code": "note",
+            "title": "Note",
+            "title_bg": "Забележка",
+            "type": "text"
+        },
+        "healthy": {
+            "code": "healthy",
+            "title": "Healthy",
+            "title_bg": "Healthy",
+            "type": "checkbox"
+        },
+        "status_code": {
+            "code": "status_code",
+            "title": "Status Code",
+            "title_bg": "Код на статуса",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "lb_health_check_id": {
+            "code": "lb_health_check_id",
+            "default_code": "lb_health_check_id",
+            "default_title": "LB Health Check",
+            "default_title_bg": "LB Health check",
+            "required": false
+        },
+        "note": {
+            "code": "note",
+            "default_value": "",
+            "required": false
+        },
+        "healthy": {
+            "code": "healthy",
+            "default_value": 0,
+            "required": false
+        },
+        "status_code": {
+            "code": "status_code",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "created_at",
+    "order_direction": "desc"
+}

@@ -1,0 +1,121 @@
+{
+    "form": {
+        "code": "sell_invoice_company_params",
+        "title": "Invoice Company Params",
+        "title_bg": "Параметри на фирми за фактура"
+    },
+    "item": {
+        "code": "sell_invoice_company_param",
+        "title": "Invoice Company Param",
+        "title_bg": "Параметри на фирма за фактура"
+    },
+    "templates": {
+        "form": "sell_invoice_company_params",
+        "item": "sell_invoice_company_param",
+        "item_edit": "sell_invoice_company_param_edit"
+    }, 
+    "urls": {
+        "base": "/sell/invoice_company_params"
+    },
+    "filter_fields": {
+        "invoice_company_group_id": {
+            "code": "invoice_company_group_id",
+            "title": "Invoice Company Group",
+            "title_bg": "Група фирми за фактура",
+            "type": "select",
+            "init_function": "loadInvoiceCompanyGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "invoice_company_id",
+            "dependent_function": "loadInvoiceCompanyOptions",
+            "dependent_helper": "sell",
+            "relation": "invoice_company",
+            "relation_code": "group_id"
+        },
+        "invoice_company_id": {
+            "code": "invoice_company_id",
+            "title": "Invoice Company",
+            "title_bg": "Фирма за фактура",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "invoice_company_group_id": {
+            "code": "invoice_company_group_id",
+            "title": "Invoice Company Group",
+            "title_bg": "Група фирми за фактура",
+            "type": "select",
+            "init_function": "loadInvoiceCompanyGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "invoice_company_id",
+            "dependent_function": "loadInvoiceCompanyOptions",
+            "dependent_helper": "sell",
+            "default_code": "invoice_company_group_id",
+            "dependent_default_code": "invoice_company_id"
+        },
+        "invoice_company_id": {
+            "code": "invoice_company_id",
+            "title": "Invoice Company",
+            "title_bg": "Фирма за фактура",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "invoice_company_id": {
+            "code": "invoice_company_id",
+            "default_code": "invoice_company_id",
+            "default_title": "Invoice Company",
+            "default_title_bg": "Фирма за фактура",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

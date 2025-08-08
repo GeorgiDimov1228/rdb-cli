@@ -1,0 +1,27 @@
+#!/bin/bash
+
+master_code={master_code}
+new_master_code={new_master_code}
+new_master_host={new_master_host}
+db_version={db_version}
+
+if [[ -n $master_code ]]; then
+  if [[ $db_version == "8.4" ]]; then
+    mysql -e "stop replica;"
+    mysql -e "CHANGE REPLICATION SOURCE TO source_host='disabled'"
+  else
+    mysql -e "stop slave;"
+    mysql -e "CHANGE MASTER TO master_host='disabled'"
+  fi
+fi
+
+if [[ -n $new_master_code ]]; then
+  if [[ $db_version == "8.4" ]]; then
+    mysql -e "CHANGE REPLICATION SOURCE TO source_host='$new_master_host', source_port=3306, source_user='{replicate_user}', source_password='{replicate_user_password}', source_auto_position=1;"
+    mysql -e "start replica;"
+  else
+    mysql -e "CHANGE MASTER TO master_host='$new_master_host', master_port=3306, master_user='{replicate_user}', master_password='{replicate_user_password}', master_auto_position=1;"
+    mysql -e "start slave;"
+  fi
+fi
+

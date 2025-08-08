@@ -1,0 +1,418 @@
+{
+    "form": {
+        "code": "host_kube_nodes",
+        "title": "Kubernetes Nodes",
+        "title_bg": "Kubernetes Nodes"
+    },
+    "item": {
+        "code": "kube_nodes",
+        "title": "Kubernetes Node",
+        "title_bg": "Kubernetes Node"
+    },
+    "templates": {
+        "form": "host_kube_nodes",
+        "item": "host_kube_node",
+        "item_edit": "host_kube_node_edit",
+        "item_view": "host_kube_node_view"
+    },
+    "urls": {
+        "base": "/host/kube_nodes"
+    },
+    "model": {
+        "model_name": "KubeNode",
+        "user_model": "UserKubeNode",
+        "foreign_key": "kube_node_id",
+        "service": "KubeNodesService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "name",
+            "code",
+            "kube_cluster_uuid",
+            "kube_node_type_name",
+            "vm_uuid",
+            "active",
+            "installed",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "kube_cluster_id": {
+            "code": "kube_cluster_id",
+            "title": "Kubernetes Cluster",
+            "title_bg": "Kubernetes клъстер",
+            "type": "select",
+            "init_function": "loadKubeClusterOptions",
+            "init_helper": "host"
+        },
+        "kube_node_type_id": {
+            "code": "kube_node_type_id",
+            "title": "Kubernetes Node Type",
+            "title_bg": "Тип Kubernetes Node",
+            "type": "select",
+            "init_function": "loadKubeNodeTypeOptions",
+            "init_helper": "host"
+        },
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "relation": "users",
+            "relation_code": "users.id"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "select",
+            "init_function": "loadSourceDomainOptions",
+            "init_helper": "cms"
+        },
+        "installed": {
+            "code": "installed",
+            "title": "Installed",
+            "title_bg": "Инсталиран",
+            "type": "group"
+        },
+        "is_installed": {
+            "code": "is_installed",
+            "title": "Is Installed",
+            "title_bg": "Инсталиран",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "installed",
+            "value": 1
+        },
+        "no_installed": {
+            "code": "no_installed",
+            "title": "Not Installed",
+            "title_bg": "Неинсталиран",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "installed",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "kube_cluster_name": {
+            "code": "kube_cluster_name",
+            "title": "Kubernetes Cluster",
+            "title_bg": "Kubernetes клъстер",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "kube_cluster_id",
+            "init_function": "loadKubeClusterOptions",
+            "init_helper": "host"
+        },
+        "kube_node_type_name": {
+            "code": "kube_node_type_name",
+            "title": "Kubernetes Node Type",
+            "title_bg": "Тип Kubernetes Node",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "kube_node_type_id",
+            "init_function": "loadKubeNodeTypeOptions",
+            "init_helper": "host"
+        },
+        "vm_name": {
+            "code": "vm_name",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vm_id",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        },
+        "installed": {
+            "code": "installed",
+            "title": "Installed",
+            "title_bg": "Инсталиран",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Installed",
+                    "title_bg": "Неинсталиран"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Installed",
+                    "title_bg": "Инсталиран"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text",
+            "validation": "required"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text",
+            "validation": "required"
+        },
+        "kube_cluster_id": {
+            "code": "kube_cluster_id",
+            "title": "Kubernetes Cluster",
+            "title_bg": "Kubernetes клъстер",
+            "type": "select",
+            "init_function": "loadKubeClusterOptions",
+            "init_helper": "host",
+            "default_code": "kube_cluster_id"
+        },
+        "kube_node_type_id": {
+            "code": "kube_node_type_id",
+            "title": "Kubernetes Node Type",
+            "title_bg": "Тип Kubernetes Node",
+            "type": "select",
+            "init_function": "loadKubeNodeTypeOptions",
+            "init_helper": "host",
+            "default_code": "kube_node_type_id"
+        },
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host",
+            "default_code": "vm_id"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        },
+        "installed": {
+            "code": "installed",
+            "title": "Installed",
+            "title_bg": "Инсталиран",
+            "type": "checkbox"
+        }
+    },
+    "view_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "kube_cluster_name": {
+            "code": "kube_cluster_name",
+            "title": "Kubernetes Cluster",
+            "title_bg": "Kubernetes клъстер",
+            "type": "text"
+        },
+        "kube_node_type_name": {
+            "code": "kube_node_type_name",
+            "title": "Kubernetes Node Type",
+            "title_bg": "Тип Kubernetes Node",
+            "type": "text"
+        },
+        "vm_name": {
+            "code": "vm_name",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивна"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активна"
+                }
+            }
+        },
+        "installed": {
+            "code": "installed",
+            "title": "Installed",
+            "title_bg": "Инсталиран",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Installed",
+                    "title_bg": "Неинсталиран"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Installed",
+                    "title_bg": "Инсталиран"
+                }
+            }
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        }
+    },
+    "actions": {
+        "params-form": {
+            "code": "params-form",
+            "title": "Params",
+            "title_bg": "Параметри",
+            "type": "form",
+            "form_code": "host_kube_node_params",
+            "filter_fields": [
+                {
+                    "code": "database_id",
+                    "source_code": "id",
+                    "type": "select"
+                }
+            ]
+        },
+        "install_kube_node": {
+            "code": "install_kube_node",
+            "title": "Install Node",
+            "title_bg": "Инсталира Node",
+            "type": "api",
+            "api_function": "start_install_kube_node"
+        },
+        "delete_kube_node": {
+            "code": "delete_kube_node",
+            "title": "Delete Node",
+            "title_bg": "Изтрива Node",
+            "type": "confirm_api",
+            "confirm_string": "delete",
+            "api_function": "start_delete_kube_node"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name",
+    "poll": 0
+}

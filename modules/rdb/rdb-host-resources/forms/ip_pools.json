@@ -1,0 +1,207 @@
+{
+    "form": {
+        "code": "host_ip_pools",
+        "title": "IP Pools",
+        "title_bg": "IP pools"
+    },
+    "item": {
+        "code": "ip_pool",
+        "title": "IP Pool",
+        "title_bg": "IP pool"
+    },
+    "templates": {
+        "form": "host_ip_pools",
+        "item": "host_ip_pool",
+        "item_edit": "host_ip_pool_edit"
+    }, 
+    "urls": {
+        "base": "/host/ip_pools"
+    },
+    "filter_fields": {
+        "start_address": {
+            "code": "start_address",
+            "title": "Start Address",
+            "title_bg": "Начален адрес",
+            "type": "text"
+        },
+        "end_address": {
+            "code": "end_address",
+            "title": "End Address",
+            "title_bg": "Краен адрес",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "dependent_code": "net_id",
+            "dependent_function": "loadNetOptions",
+            "dependent_helper": "host"
+        },
+        "net_id": {
+            "code": "net_id",
+            "title": "Network",
+            "title_bg": "Мрежа",
+            "type": "dependentselect"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "start_address": {
+            "code": "start_address",
+            "title": "Start Address",
+            "title_bg": "Начален адрес",
+            "type": "text"
+        },
+        "end_address": {
+            "code": "end_address",
+            "title": "End Address",
+            "title_bg": "Краен адрес",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive", 
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "start_address": {
+            "code": "start_address",
+            "title": "Start Address",
+            "title_bg": "Начален адрес",
+            "type": "text"
+        },
+        "end_address": {
+            "code": "end_address",
+            "title": "End Address",
+            "title_bg": "Краен адрес",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "dependent_code": "net_id",
+            "dependent_function": "loadNetOptions",
+            "dependent_helper": "host",
+            "default_code": "vpc_id",
+            "dependent_default_code": "net_id"
+        },
+        "net_id": {
+            "code": "net_id",
+            "title": "Network",
+            "title_bg": "Мрежа",
+            "type": "dependentselect"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "start_address": {
+            "code": "start_address",
+            "default_value": "",
+            "required": false
+        },
+        "end_address": {
+            "code": "end_address",
+            "default_value": "",
+            "required": false
+        },
+        "number": {
+            "code": "number",
+            "default_value": 0,
+            "required": false
+        },
+        "vpc_id": {
+            "code": "vpc_id",
+            "default_code": "vpc_id",
+            "default_title": "VPC",
+            "default_title_bg": "VPC",
+            "required": true
+        },
+        "net_id": {
+            "code": "net_id",
+            "default_code": "net_id",
+            "default_title": "Network",
+            "default_title_bg": "Мрежа",
+            "required": true
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "start_address"
+}

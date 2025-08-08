@@ -1,0 +1,95 @@
+{
+    "form": {
+        "code": "host_client_vm_templates",
+        "title": "VM Templates",
+        "title_bg": "VM шаблони",
+        "add_quick": 0,
+        "edit_quick": 0
+    },
+    "item": {
+        "code": "client_vm_template",
+        "title": "VM Template",
+        "title_bg": "VM шаблон"
+    },
+    "templates": {
+        "form": "host_client_vm_templates",
+        "item": "host_client_vm_template",
+        "item_edit": "host_client_vm_template_edit",
+        "item_view": "host_client_vm_template_view"
+    }, 
+    "urls": {
+        "base": "/host/client_vm_templates"
+    },
+    "filter_fields": {
+        "dns_name": null,
+        "name": null,
+        "code": null,
+        "beg_date": null,
+        "end_date": null,
+        "pm_cluster_id": null,
+        "pm_node_id": null,
+        "lxd_cluster_id": null,
+        "active": null,
+        "is_active": null,
+        "no_active": null,
+        "installed": null,
+        "is_installed": null,
+        "no_installed": null,
+        "vpc_id": null,
+        "net0_id": null,
+        "net1_id": null,
+        "net2_id": null,
+        "user_id": null,
+        "source_domain": null,
+        "vm_image_version_id": null,
+        "queue_id": null,
+        "external": null,
+        "dedicated": null,
+        "bare_metal": null
+    },
+    "list_fields": {
+        "queue_name": null
+    },
+    "edit_fields": {
+        "dns_name": null,
+        "name": null,
+        "code": null,
+        "beg_date": null,
+        "end_date": null,
+        "pm_cluster_id": null,
+        "pm_node_id": null,
+        "lxd_cluster_id": null,
+        "active": null,
+        "installed": null,
+        "connect_mode": null,
+        "vm_image_version_id": null,
+        "ip0": null,
+        "ip1": null,
+        "ip2": null,
+        "ram": null,
+        "cpu": null,
+        "disk": null,
+        "v2": null,
+        "queue_id": null,
+        "external": null,
+        "dedicated": null,
+        "bare_metal": null
+    },
+    "view_fields": {
+        "name": null,
+        "code": null,
+        "beg_date": null,
+        "end_date": null,
+        "queue_name": null,
+        "dedicated": null
+    },
+    "actions": {
+        "lxc-form": null,
+        "install_vm": null,
+        "scan_lxc": null
+    },
+    "quick_fields": {
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

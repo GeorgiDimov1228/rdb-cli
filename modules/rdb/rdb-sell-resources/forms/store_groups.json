@@ -1,0 +1,63 @@
+{
+    "form": {
+        "code": "sell_store_groups",
+        "title": "Store Groups",
+        "title_bg": "Групи магазини"
+    },
+    "item": {
+        "code": "sell_store_group",
+        "title": "Store Group",
+        "title_bg": "Група магазини"
+    },
+    "templates": {
+        "form": "sell_store_groups",
+        "item": "sell_store_group",
+        "item_edit": "sell_store_group_edit"
+    }, 
+    "urls": {
+        "base": "/sell/store_groups"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Неименование",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

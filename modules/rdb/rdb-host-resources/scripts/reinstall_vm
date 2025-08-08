@@ -1,0 +1,29 @@
+#!/bin/bash
+
+disk_type={disk_type}
+
+qm stop {vmid}
+qm set {vmid} --delete scsi0
+qm set {vmid} --delete unused0
+if [[ $disk_type == "LVM-Thin" ]]; then
+  qm importdisk {vmid} {images_path}{image_file} {disk0}
+fi
+if [[ $disk_type == "Ceph-Pool" ]]; then
+  qm importdisk {vmid} {images_path}{image_file} {disk0}
+fi
+if [[ $disk_type == "Directory" ]]; then
+  qm importdisk {vmid} {images_path}{image_file} {disk0} --format qcow2
+fi
+if [[ $disk_type == "LVM-Thin" ]]; then
+  qm set {vmid} --scsihw virtio-scsi-pci --scsi0 {disk0}:vm-{vmid}-disk-0
+fi
+if [[ $disk_type == "Ceph-Pool" ]]; then
+  qm set {vmid} --scsihw virtio-scsi-pci --scsi0 {disk0}:vm-{vmid}-disk-0
+fi
+if [[ $disk_type == "Directory" ]]; then
+  qm set {vmid} --scsihw virtio-scsi-pci --scsi0 {disk0}:{vmid}/vm-{vmid}-disk-0.qcow2,discard=on
+fi
+qm set {vmid} --boot c --bootdisk scsi0
+sleep 30
+qm resize {vmid} scsi0 {disk0_size}G
+qm start {vmid}

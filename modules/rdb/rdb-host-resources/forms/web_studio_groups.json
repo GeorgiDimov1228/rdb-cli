@@ -1,0 +1,53 @@
+{
+    "form": {
+        "code": "host_web_studio_groups",
+        "title": "Web Studio Groups",
+        "title_bg": "Групи уеб студиа"
+    },
+    "item": {
+        "code": "host_web_studio_group",
+        "title": "Ad Agency Group",
+        "title_bg": "Група уеб студиа"
+    },
+    "templates": {
+        "form": "host_web_studio_groups",
+        "item": "host_web_studio_group",
+        "item_edit": "host_web_studio_group_edit"
+    }, 
+    "urls": {
+        "base": "/host/web_studio_groups"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

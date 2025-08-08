@@ -1,0 +1,209 @@
+{
+    "form": {
+        "code": "host_net_protocols",
+        "title": "Network Protocols",
+        "title_bg": "Мрежови протоколи"
+    },
+    "item": {
+        "code": "net_protocol",
+        "title": "Network Protocol",
+        "title_bg": "Мрежов протокол"
+    },
+    "templates": {
+        "form": "host_net_protocols",
+        "item": "host_net_protocol",
+        "item_edit": "host_net_protocol_edit"
+    }, 
+    "urls": {
+        "base": "/host/net_protocols"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "health": {
+            "code": "health",
+            "title": "Health",
+            "title_bg": "Health",
+            "type": "group"
+        },
+        "for_health": {
+            "code": "for_health",
+            "title": "For Health",
+            "title_bg": "For Health",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "health",
+            "value": 1
+        },
+        "not_for_health": {
+            "code": "not_for_health",
+            "title": "Not For Health",
+            "title_bg": "Not For Health",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "health",
+            "value": 0
+        },
+        "firewall": {
+            "code": "firewall",
+            "title": "Firewall",
+            "title_bg": "Firewall",
+            "type": "group"
+        },
+        "for_firewall": {
+            "code": "for_firewall",
+            "title": "For Firewall",
+            "title_bg": "For Firewall",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "firewall",
+            "value": 1
+        },
+        "not_for_firewall": {
+            "code": "not_for_firewall",
+            "title": "Not For Firewall",
+            "title_bg": "Not For Firewall",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "firewall",
+            "value": 0
+        },
+        "lb": {
+            "code": "lb",
+            "title": "Load Balancing",
+            "title_bg": "Load Balancing",
+            "type": "group"
+        },
+        "for_lb": {
+            "code": "for_lb",
+            "title": "For Load Balancing",
+            "title_bg": "For Load Balancing",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "lb",
+            "value": 1
+        },
+        "not_for_lb": {
+            "code": "not_for_lb",
+            "title": "Not For Load Balancing",
+            "title_bg": "Not For Load Balancing",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "lb",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "health": {
+            "code": "health",
+            "title": "Health",
+            "title_bg": "Health",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not For Health",
+                    "title_bg": "Not For Health"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "For Health",
+                    "title_bg": "For Health"
+                }
+            }
+        },
+        "firewall": {
+            "code": "firewall",
+            "title": "Firewall",
+            "title_bg": "Firewall",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not For Firewall",
+                    "title_bg": "Not For Firewall"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "For Firewall",
+                    "title_bg": "For Firewall"
+                }
+            }
+        },
+        "lb": {
+            "code": "lb",
+            "title": "Load Balancing",
+            "title_bg": "Load Balancing",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not For Load Balancing",
+                    "title_bg": "Not For Load Balancing"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "For Load Balancing",
+                    "title_bg": "For Load Balancing"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "health": {
+            "code": "health",
+            "title": "Health",
+            "title_bg": "Health",
+            "type": "checkbox"
+        },
+        "firewall": {
+            "code": "firewall",
+            "title": "Firewall",
+            "title_bg": "Firewall",
+            "type": "checkbox"
+        },
+        "lb": {
+            "code": "lb",
+            "title": "Load Balancing",
+            "title_bg": "Load Balancing",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

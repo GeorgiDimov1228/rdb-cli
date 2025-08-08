@@ -1,0 +1,225 @@
+{
+    "form": {
+        "code": "host_transport_ips",
+        "title": "Transport IP Addresses",
+        "title_bg": "Транспортни IP адреси"
+    },
+    "item": {
+        "code": "transport_ip",
+        "title": "Transport IP Address",
+        "title_bg": "Транспортен IP адрес"
+    },
+    "templates": {
+        "form": "host_transport_ips",
+        "item": "host_transport_ip",
+        "item_edit": "host_transport_ip_edit"
+    }, 
+    "urls": {
+        "base": "/host/transport_ips"
+    },
+    "model": {
+        "model_name": "TransportIp",
+        "user_model": "UserTransportIp",
+        "foreign_key": "transport_ip_id",
+        "service": "TransportIpsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "address",
+            "transport_net_uuid",
+            "routing_region_uuid",
+            "router_uuid",
+            "active",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "address": {
+            "code": "address",
+            "title": "Address",
+            "title_bg": "Адрес",
+            "type": "text"
+        },
+        "transport_net_id": {
+            "code": "transport_net_id",
+            "title": "Transport Net",
+            "title_bg": "Транспортна мрежа",
+            "type": "select",
+            "init_function": "loadTransportNetOptions",
+            "init_helper": "host"
+        },
+        "routing_region_id": {
+            "code": "routing_region_id",
+            "title": "Routing Region",
+            "title_bg": "Регион на рутиране",
+            "type": "select",
+            "init_function": "loadRoutingRegionOptions",
+            "init_helper": "host",
+            "dependent_code": "router_id",
+            "dependent_function": "loadRouterOptions",
+            "dependent_helper": "host"
+        },
+        "router_id": {
+            "code": "router_id",
+            "title": "Router",
+            "title_bg": "Рутер",
+            "type": "dependentselect"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "address": {
+            "code": "address",
+            "title": "Address",
+            "title_bg": "Адрес",
+            "type": "text"
+        },
+        "transport_net_name": {
+            "code": "transport_net_name",
+            "title": "Transport Net",
+            "title_bg": "Транспортна мрежа",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "transport_net_id",
+            "init_function": "loadTransportNetOptions",
+            "init_helper": "host"
+        },
+        "router_name": {
+            "code": "router_name",
+            "title": "Router",
+            "title_bg": "Рутер",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "router_id",
+            "init_function": "loadRouterOptions",
+            "init_helper": "host",
+            "master_code": "routing_region_id"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive", 
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "address": {
+            "code": "address",
+            "title": "Address",
+            "title_bg": "Адрес",
+            "type": "text"
+        },
+        "transport_net_id": {
+            "code": "transport_net_id",
+            "title": "Transport Net",
+            "title_bg": "Транспортна мрежа",
+            "type": "select",
+            "init_function": "loadTransportNetOptions",
+            "init_helper": "host",
+            "default_code": "transport_net_id"
+        },
+        "routing_region_id": {
+            "code": "routing_region_id",
+            "title": "Routing Region",
+            "title_bg": "Регион на рутиране",
+            "type": "select",
+            "init_function": "loadRoutingRegionOptions",
+            "init_helper": "host",
+            "dependent_code": "router_id",
+            "dependent_function": "loadRouterOptions",
+            "dependent_helper": "host",
+            "default_code": "routing_region_id",
+            "dependent_default_code": "router_id"
+        },
+        "router_id": {
+            "code": "router_id",
+            "title": "Router",
+            "title_bg": "Рутер",
+            "type": "dependentselect"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "address": {
+            "code": "address",
+            "default_value": "",
+            "required": false
+        },
+        "transport_net_id": {
+            "code": "transport_net_id",
+            "default_code": "transport_net_id",
+            "default_title": "Transport Net",
+            "default_title_bg": "Транспортна мрежа",
+            "required": false
+        },
+        "routing_region_id": {
+            "code": "routing_region_id",
+            "default_code": "routing_region_id",
+            "default_title": "Routing Region",
+            "default_title_bg": "Регион на рутиране",
+            "required": false
+        },
+        "router_id": {
+            "code": "router_id",
+            "default_code": "router_id",
+            "default_title": "Router",
+            "default_title_bg": "Рутер",
+            "required": true
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "transport_net_id",
+    "order2": "address"
+}

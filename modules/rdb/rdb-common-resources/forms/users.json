@@ -1,0 +1,171 @@
+{
+    "form": {
+        "code": "common_users",
+        "title": "Users",
+        "title_bg": "Потребители"
+    },
+    "item": {
+        "code": "common_user",
+        "title": "User",
+        "title_bg": "Потребител"
+    },
+    "templates": {
+        "form": "common_users",
+        "item": "common_user",
+        "item_edit": "common_user_edit"
+    }, 
+    "urls": {
+        "base": "/common/users"
+    },
+    "model": {
+        "foreign_key": "user_id",
+        "service": "UsersService",
+        "export_model": "ExportUser",
+        "source_domain": 1,
+        "export_id": "email",
+        "export_fields": [
+            "name",
+            "email",
+            "password",
+            "verified",
+            "source_domain"
+        ],
+        "export_fields2": [
+            "export_roles"
+        ]
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Username",
+            "title_bg": "Потребителско име",
+            "type": "text"
+        },
+        "email": {
+            "code": "email",
+            "title": "E-mail",
+            "title_bg": "Е-мейл",
+            "type": "text"
+        },
+        "verified": {
+            "code": "verified",
+            "title": "Verified",
+            "title_bg": "Проверен",
+            "type": "group"
+        },
+        "is_verified": {
+            "code": "is_verified",
+            "title": "Is Verified",
+            "title_bg": "Проверен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "verified",
+            "value": 1
+        },
+        "no_verified": {
+            "code": "no_verified",
+            "title": "No Verified",
+            "title_bg": "Непроверен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "verified",
+            "value": 0
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Username",
+            "title_bg": "Потребителско име",
+            "type": "text"
+        },
+        "email": {
+            "code": "email",
+            "title": "E-mail",
+            "title_bg": "Е-мейл",
+            "type": "text"
+        },
+        "verified": {
+            "code": "verified",
+            "title": "Verified",
+            "title_bg": "Проверен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Unverified", 
+                    "title_bg": "Непроверен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Verified" ,
+                    "title_bg": "Проверен"
+                }
+            }
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Username",
+            "title_bg": "Потребителско име",
+            "type": "text"
+        },
+        "email": {
+            "code": "email",
+            "title": "E-mail",
+            "title_bg": "Е-мейл",
+            "type": "text"
+        },
+        "verified": {
+            "code": "verified",
+            "title": "Verified",
+            "title_bg": "Проверен",
+            "type": "checkbox"
+        },
+        "roles": {
+            "code": "roles",
+            "title": "Roles",
+            "title_bg": "Роли",
+            "type": "multiselect",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "test",
+            "required": false
+        },
+        "password": {
+            "code": "password",
+            "default_value": "test",
+            "required": false
+        },
+        "email": {
+            "code": "email",
+            "default_value": "test@test.com",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "email"
+}

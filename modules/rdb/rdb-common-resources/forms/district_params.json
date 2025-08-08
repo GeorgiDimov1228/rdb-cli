@@ -1,0 +1,196 @@
+{
+    "form": {
+        "code": "common_district_params",
+        "title": "District Params",
+        "title_bg": "Параметри на райони"
+    },
+    "item": {
+        "code": "common_district_param",
+        "title": "District Param",
+        "title_bg": "Параметри на район"
+    },
+    "templates": {
+        "form": "common_district_params",
+        "item": "common_district_param",
+        "item_edit": "common_district_param_edit"
+    }, 
+    "urls": {
+        "base": "/common/district_params"
+    },
+    "filter_fields": {
+        "country_id": {
+            "code": "country_id",
+            "title": "Country",
+            "title_bg": "Държава",
+            "type": "select",
+            "init_function": "loadCountryOptions",
+            "init_helper": "common",
+            "dependent_code": "region_id",
+            "dependent_function": "loadRegionOptions",
+            "dependent_helper": "common",
+            "dependent_code2": "city_id",
+            "dependent_function2": "loadCityRegionOptions",
+            "dependent_helper2": "common",
+            "dependent_code3": "district_id",
+            "dependent_function3": "loadDistrictOptions",
+            "dependent_helper3": "common"
+        },
+        "region_id": {
+            "code": "region_id",
+            "title": "Region",
+            "title_bg": "Регион",
+            "type": "dependentselect",
+            "dependent_code": "city_id",
+            "dependent_function": "loadCityRegionOptions",
+            "dependent_helper": "common",
+            "dependent_code2": "district_id",
+            "dependent_function2": "loadDistrictOptions",
+            "dependent_helper2": "common"
+        },
+        "city_id": {
+            "code": "city_id",
+            "title": "City",
+            "title_bg": "Населено място",
+            "type": "dependentselect",
+            "dependent_code": "district_id",
+            "dependent_function": "loadDistrictOptions",
+            "dependent_helper": "common"
+        },
+        "district_id": {
+            "code": "district_id",
+            "title": "District",
+            "title_bg": "Район",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "country_id": {
+            "code": "country_id",
+            "title": "Country",
+            "title_bg": "Държава",
+            "type": "select",
+            "init_function": "loadCountryOptions",
+            "init_helper": "common",
+            "dependent_code": "region_id",
+            "dependent_function": "loadRegionOptions",
+            "dependent_helper": "common",
+            "dependent_code2": "city_id",
+            "dependent_function2": "loadCityRegionOptions",
+            "dependent_helper2": "common",
+            "dependent_code3": "district_id",
+            "dependent_function3": "loadDistrictOptions",
+            "dependent_helper3": "common",
+            "default_code": "country_id",
+            "dependent_default_code": "region_id",
+            "dependent_default_code2": "city_id",
+            "dependent_default_code3": "district_id"
+        },
+        "region_id": {
+            "code": "region_id",
+            "title": "Region",
+            "title_bg": "Регион",
+            "type": "dependentselect",
+            "dependent_code": "city_id",
+            "dependent_function": "loadCityRegionOptions",
+            "dependent_helper": "common",
+            "dependent_code2": "district_id",
+            "dependent_function2": "loadDistrictOptions",
+            "dependent_helper2": "common"
+        },
+        "city_id": {
+            "code": "city_id",
+            "title": "City",
+            "title_bg": "Населено място",
+            "type": "dependentselect",
+            "dependent_code": "district_id",
+            "dependent_function": "loadDistrictOptions",
+            "dependent_helper": "common"
+        },
+        "district_id": {
+            "code": "district_id",
+            "title": "District",
+            "title_bg": "Район",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "country_id": {
+            "code": "country_id",
+            "default_code": "country_id",
+            "default_title": "Country",
+            "default_title_bg": "Държава",
+            "required": true
+        },
+        "region_id": {
+            "code": "region_id",
+            "default_code": "region_id",
+            "default_title": "Region",
+            "default_title_bg": "Регион",
+            "required": true
+        },
+        "city_id": {
+            "code": "city_id",
+            "default_code": "city_id",
+            "default_title": "City",
+            "default_title_bg": "Населено място",
+            "required": true
+        },
+        "district_id": {
+            "code": "district_id",
+            "default_code": "district_id",
+            "default_title": "District",
+            "default_title_bg": "Район",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

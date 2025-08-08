@@ -1,0 +1,229 @@
+{
+    "form": {
+        "code": "common_api_tokens",
+        "title": "API Tokens",
+        "title_bg": "API Токени"
+    },
+    "item": {
+        "code": "api_token",
+        "title": "API Token",
+        "title_bg": "API Токен"
+    },
+    "templates": {
+        "form": "common_api_tokens",
+        "item": "common_api_token",
+        "item_edit": "common_api_token_edit",
+        "item_update": "common_api_token_update",
+        "item_view": "common_api_token_view"
+    },
+    "urls": {
+        "base": "/common/api_tokens"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "org_name": {
+            "code": "org_name",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "org_id",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "expires_at": {
+            "code": "expires_at",
+            "title": "Expires At",
+            "title_bg": "Изтича на",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common",
+            "default_code": "org_id"
+        },
+        "expires_at": {
+            "code": "expires_at",
+            "title": "Expires At",
+            "title_bg": "Изтича на",
+            "type": "text"
+        },
+        "token_id": {
+            "code": "token_id",
+            "title": "Token ID",
+            "title_bg": "Токен ID",
+            "type": "textarea"
+        },
+        "token": {
+            "code": "token",
+            "title": "Token",
+            "title_bg": "Токен",
+            "type": "textarea"
+        }
+    },
+    "view_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text"
+        },
+        "org_name": {
+            "code": "org_name",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "text"
+        },
+        "expires_at": {
+            "code": "expires_at",
+            "title": "Expires At",
+            "title_bg": "Изтича на",
+            "type": "text"
+        },
+        "token_id": {
+            "code": "token_id",
+            "title": "Token ID",
+            "title_bg": "Токен ID",
+            "type": "textarea"
+        },
+        "token": {
+            "code": "token",
+            "title": "Token",
+            "title_bg": "Токен",
+            "type": "textarea"
+        }
+    },
+    "actions": {
+        "generate": {
+            "code": "generate",
+            "title": "Generate",
+            "title_bg": "Генерира",
+            "type": "api",
+            "api_function": "start_generate"
+        },
+        "delete": {
+            "code": "delete",
+            "title": "Delete",
+            "title_bg": "Изтрива",
+            "type": "confirm_api",
+            "confirm_string": "delete",
+            "api_function": "start_delete"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "token": {
+            "code": "token",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

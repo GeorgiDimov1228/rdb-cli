@@ -1,0 +1,266 @@
+{
+    "form": {
+        "code": "common_param_template_fields",
+        "title": "Param Template Fields",
+        "title_bg": "Полета на шаблони на параметри"
+    },
+    "item": {
+        "code": "common_param_template_field",
+        "title": "Param Template Field",
+        "title_bg": "Поле на шаблони на параметри"
+    },
+    "templates": {
+        "form": "common_param_template_fields",
+        "item": "common_param_template_field",
+        "item_edit": "common_param_template_field_edit"
+    }, 
+    "urls": {
+        "base": "/common/param_template_fields"
+    },
+    "filter_fields": {
+        "model_id": {
+            "code": "model_id",
+            "title": "Model",
+            "title_bg": "Модел",
+            "type": "select",
+            "init_function": "loadModelParamsOptions",
+            "init_helper": "common"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "on_search": {
+            "code": "on_search",
+            "title": "On Search",
+            "title_bg": "При търсене",
+            "type": "group"
+        },
+        "on_search_on": {
+            "code": "on_search_on",
+            "title": "On Search On",
+            "title_bg": "При търсене включено",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "on_search",
+            "value": 1
+        },
+        "on_search_off": {
+            "code": "on_search_off",
+            "title": "On Search Off",
+            "title_bg": "При търсене изключено",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "on_search",
+            "value": 0
+        },
+        "on_create": {
+            "code": "on_create",
+            "title": "On Create",
+            "title_bg": "При създаване",
+            "type": "group"
+        },
+        "on_create_on": {
+            "code": "on_create_on",
+            "title": "On Create On",
+            "title_bg": "При създаване включено",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "on_create",
+            "value": 1
+        },
+        "on_create_off": {
+            "code": "on_create_off",
+            "title": "On Create Off",
+            "title_bg": "При създаване изключено",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "on_create",
+            "value": 0
+        },
+        "on_update": {
+            "code": "on_update",
+            "title": "On Update",
+            "title_bg": "При актуализация",
+            "type": "group"
+        },
+        "on_update_on": {
+            "code": "on_update_on",
+            "title": "On Update On",
+            "title_bg": "При актуализация включено",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "on_update",
+            "value": 1
+        },
+        "on_update_off": {
+            "code": "on_update_off",
+            "title": "On Update Off",
+            "title_bg": "При актуализация изключено",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "on_update",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "model_name": {
+            "code": "model_name",
+            "title": "Model",
+            "title_bg": "Модел",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "model_id",
+            "init_function": "loadModelParamsOptions",
+            "init_helper": "common"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "on_search": {
+            "code": "on_search",
+            "title": "On Search",
+            "title_bg": "При търсене",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "On Search Off",
+                    "title_bg": "При търсене изключено"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "On Search On",
+                    "title_bg": "При търсене включено"
+                }
+            }
+        },
+        "on_create": {
+            "code": "on_create",
+            "title": "On Create",
+            "title_bg": "При създаване",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "On Create Off",
+                    "title_bg": "При създаване изключено"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "On Create On",
+                    "title_bg": "При създаване включено"
+                }
+            }
+        },
+        "on_update": {
+            "code": "on_update",
+            "title": "On Update",
+            "title_bg": "При актуализация",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "On Update Off",
+                    "title_bg": "При актуализация изключено"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "On Update On",
+                    "title_bg": "При актуализация включено"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "model_id": {
+            "code": "model_id",
+            "title": "Model",
+            "title_bg": "Модел",
+            "type": "select",
+            "init_function": "loadModelParamsOptions",
+            "init_helper": "common",
+            "default_code": "model_id"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "on_search": {
+            "code": "on_search",
+            "title": "On Search",
+            "title_bg": "При търсене",
+            "type": "checkbox"
+        },
+        "on_create": {
+            "code": "on_create",
+            "title": "On Create",
+            "title_bg": "При създаване",
+            "type": "checkbox"
+        },
+        "on_update": {
+            "code": "on_update",
+            "title": "On Update",
+            "title_bg": "При създаване",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "model_id": {
+            "code": "model_id",
+            "default_code": "model_id",
+            "default_title": "Model",
+            "default_title_bg": "Модел",
+            "required": true
+        },
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

@@ -1,0 +1,167 @@
+{
+    "form": {
+        "code": "sell_product_categories",
+        "title": "Product Categories",
+        "title_bg": "Продуктови категории"
+    },
+    "item": {
+        "code": "product_categories",
+        "title": "Product Category",
+        "title_bg": "Продуктова категория"
+    },
+    "templates": {
+        "form": "sell_product_categories",
+        "item": "sell_product_category",
+        "item_edit": "sell_product_category_edit"
+    }, 
+    "urls": {
+        "base": "/sell/product_categories"
+    },
+    "filter_fields": {
+        "group_id": {
+            "code": "group_id",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "select",
+            "init_function": "loadProductCategoryGroupOptions",
+            "init_helper": "sell"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активна",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивна",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивна"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active", 
+                    "title_bg": "Активна"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "group_id": {
+            "code": "group_id",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "select",
+            "init_function": "loadProductCategoryGroupOptions",
+            "init_helper": "sell",
+            "default_code": "group_id"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "number": {
+            "code": "number",
+            "default_value": 0,
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

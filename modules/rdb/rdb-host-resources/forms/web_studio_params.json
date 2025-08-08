@@ -1,0 +1,121 @@
+{
+    "form": {
+        "code": "host_web_studio_params",
+        "title": "Web Studio Params",
+        "title_bg": "Параметри на уеб студиа"
+    },
+    "item": {
+        "code": "host_web_studio_param",
+        "title": "Web Studio Param",
+        "title_bg": "Параметри на уеб студио"
+    },
+    "templates": {
+        "form": "host_web_studio_params",
+        "item": "host_web_studio_param",
+        "item_edit": "host_web_studio_param_edit"
+    }, 
+    "urls": {
+        "base": "/host/web_studio_params"
+    },
+    "filter_fields": {
+        "web_studio_group_id": {
+            "code": "web_studio_group_id",
+            "title": "Web Studio Group",
+            "title_bg": "Група уеб студиа",
+            "type": "select",
+            "init_function": "loadWebStudioGroupOptions",
+            "init_helper": "host",
+            "dependent_code": "web_studio_id",
+            "dependent_function": "loadWebStudioOptions",
+            "dependent_helper": "host",
+            "relation": "web_studio",
+            "relation_code": "group_id"
+        },
+        "web_studio_id": {
+            "code": "web_studio_id",
+            "title": "Web Studio",
+            "title_bg": "Уеб студио",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "web_studio_group_id": {
+            "code": "web_studio_group_id",
+            "title": "Web Studio Group",
+            "title_bg": "Група уеб студиа",
+            "type": "select",
+            "init_function": "loadAdAgencyGroupOptions",
+            "init_helper": "host",
+            "dependent_code": "web_studio_id",
+            "dependent_function": "loadWebStudioOptions",
+            "dependent_helper": "host",
+            "default_code": "web_studio_group_id",
+            "dependent_default_code": "web_studio_id"
+        },
+        "web_studio_id": {
+            "code": "web_studio_id",
+            "title": "Web Studio",
+            "title_bg": "Уеб студио",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "web_studio_id": {
+            "code": "web_studio_id",
+            "default_code": "web_studio_id",
+            "default_title": "Web Studio",
+            "default_title_bg": "Уеб студио",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

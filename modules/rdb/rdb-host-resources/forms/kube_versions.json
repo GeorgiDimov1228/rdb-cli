@@ -1,0 +1,218 @@
+{
+    "form": {
+        "code": "host_kube_versions",
+        "title": "Kubernetes Versions",
+        "title_bg": "Версии на Kubernetes"
+    },
+    "item": {
+        "code": "kube_version",
+        "title": "Kubernetes Version",
+        "title_bg": "Версия на Kubernetes"
+    },
+    "templates": {
+        "form": "host_kube_versions",
+        "item": "host_kube_version",
+        "item_edit": "host_kube_version_edit"
+    }, 
+    "urls": {
+        "base": "/host/kube_versions"
+    },
+    "filter_fields": {
+        "kube_distro_id": {
+            "code": "kube_distro_id",
+            "title": "Kubernetes Distribution",
+            "title_bg": "Дистрибуция на Kubernetes",
+            "type": "select",
+            "init_function": "loadKubeDistroOptions",
+            "init_helper": "host"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "vm_image_id": {
+            "code": "vm_image_id",
+            "title": "VM Image",
+            "title_bg": "VM image",
+            "type": "select",
+            "init_function": "loadVmImageOptions",
+            "init_helper": "host"
+        },
+        "post_installation_id": {
+            "code": "post_installation_id",
+            "title": "Post Installation",
+            "title_bg": "Пост инсталация",
+            "type": "select",
+            "init_function": "loadPostInstallationOptions",
+            "init_helper": "host"
+        },
+        "default": {
+            "code": "default",
+            "title": "Default",
+            "title_bg": "Default",
+            "type": "group"
+        },
+        "is_default": {
+            "code": "is_default",
+            "title": "Is Default",
+            "title_bg": "Is Default",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "default",
+            "value": 1
+        },
+        "no_default": {
+            "code": "no_default",
+            "title": "No Default",
+            "title_bg": "No Default",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "default",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "kube_distro_name": {
+            "code": "kube_distro_name",
+            "title": "Kubernetes Distribution",
+            "title_bg": "Дистрибуция на Kubernetes",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "kube_distro_id",
+            "init_function": "loadKubeDistroOptions",
+            "init_helper": "host"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "vm_image_name": {
+            "code": "vm_image_name",
+            "title": "VM Image",
+            "title_bg": "VM image",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vm_image_id",
+            "init_function": "loadVmImageOptions",
+            "init_helper": "host"
+        },
+        "post_installation_name": {
+            "code": "post_installation_name",
+            "title": "Post Installation",
+            "title_bg": "Пост инсталация",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "post_installation_id",
+            "init_function": "loadPostInstallationOptions",
+            "init_helper": "host"
+        },
+        "default": {
+            "code": "default",
+            "title": "Default",
+            "title_bg": "Default",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "No Default",
+                    "title_bg": "No Default"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Default",
+                    "title_bg": "Default"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "kube_distro_id": {
+            "code": "kube_distro_id",
+            "title": "Kubernetes Distribution",
+            "title_bg": "Дистрибуция на Kubernetes",
+            "type": "select",
+            "init_function": "loadKubeDistroOptions",
+            "init_helper": "host",
+            "default_code": "kube_distro_id"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "vm_image_id": {
+            "code": "vm_image_id",
+            "title": "VM Image",
+            "title_bg": "VM image",
+            "type": "select",
+            "init_function": "loadVmImageOptions",
+            "init_helper": "host",
+            "default_code": "vm_image_id"
+        },
+        "post_installation_id": {
+            "code": "post_installation_id",
+            "title": "Post Installation",
+            "title_bg": "Пост инсталация",
+            "type": "select",
+            "init_function": "loadPostInstallationOptions",
+            "init_helper": "host",
+            "default_code": "post_installation_id"
+        },
+        "default": {
+            "code": "default",
+            "title": "Default",
+            "title_bg": "Default",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "vm_image_id": {
+            "code": "vm_image_id",
+            "default_code": "vm_image_id",
+            "default_title": "VM Image",
+            "default_title_bg": "VM image",
+            "required": true
+        },
+        "default": {
+            "code": "default",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "number",
+    "order_direction": "desc"
+}

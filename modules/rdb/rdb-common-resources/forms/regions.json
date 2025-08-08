@@ -1,0 +1,147 @@
+{
+    "form": {
+        "code": "common_regions",
+        "title": "Regions",
+        "title_bg": "Региони"
+    },
+    "item": {
+        "code": "common_region",
+        "title": "Region",
+        "title_bg": "Регион"
+    },
+    "templates": {
+        "form": "common_regions",
+        "item": "common_region",
+        "item_edit": "common_region_edit"
+    }, 
+    "urls": {
+        "base": "/common/regions"
+    },
+    "filter_fields": {
+        "country_id": {
+            "code": "country_id",
+            "title": "Country",
+            "title_bg": "Държава",
+            "type": "select",
+            "init_function": "loadCountryOptions",
+            "init_helper": "common",
+            "dependent_code": "type_id",
+            "dependent_function": "loadRegionTypeOptions",
+            "dependent_helper": "common"
+        },
+        "type_id": {
+            "code": "type_id",
+            "title": "Type",
+            "title_bg": "Тип",
+            "type": "dependentselect",
+            "init_function": "loadRegionTypeOptions",
+            "init_helper": "common"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "type_name": {
+            "code": "type_name",
+            "title": "Type",
+            "title_bg": "Тип",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "type_id",
+            "init_function": "loadRegionTypeOptions",
+            "init_helper": "common",
+            "master_code": "country_id"
+        }
+    },
+    "edit_fields": {
+        "country_id": {
+            "code": "country_id",
+            "title": "Country",
+            "title_bg": "Държава",
+            "type": "select",
+            "init_function": "loadCountryOptions",
+            "init_helper": "common",
+            "dependent_code": "type_id",
+            "dependent_function": "loadRegionTypeOptions",
+            "dependent_helper": "common",
+            "default_code": "country_id",
+            "dependent_default_code": "type_id"
+        },
+        "type_id": {
+            "code": "type_id",
+            "title": "Type",
+            "title_bg": "Тип",
+            "type": "dependentselect",
+            "init_function": "loadRegionTypeOptions",
+            "init_helper": "common"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "in_form": {
+            "code": "in_form",
+            "title": "In-Form",
+            "title_bg": "В-форма",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "country_id": {
+            "code": "country_id",
+            "default_code": "country_id",
+            "default_title": "Country",
+            "default_title_bg": "Държава",
+            "required": true
+        },
+        "type_id": {
+            "code": "type_id",
+            "default_code": "type_id",
+            "default_title": "Type",
+            "default_title_bg": "Тип",
+            "required": false
+        },
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

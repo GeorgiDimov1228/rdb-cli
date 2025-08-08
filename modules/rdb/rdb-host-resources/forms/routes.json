@@ -1,0 +1,184 @@
+{
+    "form": {
+        "code": "host_routes",
+        "title": "Routes",
+        "title_bg": "Маршрути"
+    },
+    "item": {
+        "code": "route",
+        "title": "Route",
+        "title_bg": "Маршрут"
+    },
+    "templates": {
+        "form": "host_routes",
+        "item": "host_route",
+        "item_edit": "host_route_edit"
+    }, 
+    "urls": {
+        "base": "/host/routes"
+    },
+    "model": {
+        "model_name": "Route",
+        "user_model": "UserRoute",
+        "foreign_key": "route_id",
+        "service": "RoutesService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "route_set_uuid",
+            "destination",
+            "gateway",
+            "active",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "route_set_id": {
+            "code": "route_set_id",
+            "title": "Route Set",
+            "title_bg": "Набор от маршрути",
+            "type": "select",
+            "init_function": "loadRouteSetOptions",
+            "init_helper": "host"
+        },
+        "destination": {
+            "code": "destination",
+            "title": "Destination",
+            "title_bg": "Destination",
+            "type": "text"
+        },
+        "gateway": {
+            "code": "gateway",
+            "title": "Gateway",
+            "title_bg": "Gateway",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "route_set_name": {
+            "code": "route_set_name",
+            "title": "Route Set",
+            "title_bg": "Набор от маршрути",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "route_set_id",
+            "init_function": "loadRouteSetOptions",
+            "init_helper": "host"
+        },
+        "destination": {
+            "code": "destination",
+            "title": "Destination",
+            "title_bg": "Destination",
+            "type": "text"
+        },
+        "gateway": {
+            "code": "gateway",
+            "title": "Gateway",
+            "title_bg": "Gateway",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive", 
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "route_set_id": {
+            "code": "route_set_id",
+            "title": "Route Set",
+            "title_bg": "Набор от маршрути",
+            "type": "select",
+            "init_function": "loadRouteSetOptions",
+            "init_helper": "host",
+            "default_code": "route_set_id"
+        },
+        "destination": {
+            "code": "destination",
+            "title": "Destination",
+            "title_bg": "Destination",
+            "type": "text"
+        },
+        "gateway": {
+            "code": "gateway",
+            "title": "Gateway",
+            "title_bg": "Gateway",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "route_set_id": {
+            "code": "route_set_id",
+            "default_code": "route_set_id",
+            "default_title": "Route Set",
+            "default_title_bg": "Набор от маршрути",
+            "required": false
+        },
+        "destination": {
+            "code": "destination",
+            "default_value": "",
+            "required": false
+        },
+        "gateway": {
+            "code": "gateway",
+            "default_value": "",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

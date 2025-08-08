@@ -1,0 +1,80 @@
+#!/bin/bash
+
+master_host={master_host}
+db_version={db_version}
+conf_file={conf_file}
+daemon={daemon}
+
+apt update -y
+curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup | sudo bash -s -- --mariadb-server-version="mariadb-{db_version}"
+apt update -y
+apt install -y jq
+apt install -y mariadb-server
+
+cp {host_tmp_path}/id_rsa /root/.ssh/id_rsa
+chmod 600 /root/.ssh/id_rsa
+cp {host_tmp_path}/id_rsa.pub /root/.ssh/id_rsa.pub
+
+if [[ -z $conf_file ]]; then
+  conf_file="/etc/mysql/mariadb.conf.d/50-server.cnf"
+  if [[ $db_version =~ 10\.4 ]]; then
+    conf_file="/etc/mysql/my.cnf"
+  fi
+fi
+
+if [[ -z $conf_file ]]; then
+  daemon="mariadbd"
+  if [[ $db_version =~ 10\.[0-9]{1,2} ]]; then
+    daemon="mysqld"
+  fi
+fi
+
+db_vars=$(cat {host_tmp_path}/config.json | jq -r '.db_vars | keys | .[]')
+for key in $db_vars; do
+  value=$(cat {host_tmp_path}/config.json | jq -r ".db_vars.$key")
+  key1=${key//_/-}
+  env_key=$(sed -n "s/\(^$key\)\(\s*=.*\|\s*$\)/\1/p" $conf_file)
+  env_key1=$(sed -n "s/\(^$key1\)\(\s*=.*\|\s*$\)/\1/p" $conf_file)
+  if [[ -n $env_key1 ]]; then
+    if [[ -n $value ]]; then
+      sed -i "s/\(^$key1\)\(\s*=.*\|\s*$\)/$key1=$value/" $conf_file
+    else
+      sed -i "s/\(^$key1\)\(\s*=.*\|\s*$\)/$key1/" $conf_file
+    fi
+  elif [[ -n $env_key ]]; then
+    if [[ -n $value ]]; then
+      sed -i "s/\(^$key\)\(\s*=.*\|\s*$\)/$key=$value/" $conf_file
+    else
+      sed -i "s/\(^$key\)\(\s*=.*\|\s*$\)/$key/" $conf_file
+    fi
+  else
+    if [[ -n $value ]]; then
+      sed -i "0,/\[$daemon\]\s*/s,\(\[$daemon\]\s*\),\1\n$key=$value," $conf_file
+    else
+      sed -i "0,/\[$daemon\]\s*/s,\(\[$daemon\]\s*\),\1\n$key," $conf_file
+    fi
+  fi
+done
+
+service mariadb restart
+
+if [[ -z $master_host ]]; then
+  mysql -e "create user {replicate_user}@'%' identified by '{replicate_user_password}';"
+  mysql -e "grant replication slave on *.* to {replicate_user}@'%';"
+  mysql -e "create user {manage_user}@'%' identified by '{manage_user_password}';"
+  mysql -e "grant all privileges on *.* to {manage_user}@'%' with grant option;"
+  mysql -e "flush privileges;"
+else
+  scp -o "StrictHostKeyChecking no" root@{master_host}:/root/{master_code}.sql /root/{master_code}.sql
+  mysql < /root/{master_code}.sql
+
+  mysql -e "flush privileges;"
+  mysql -e "reset master;"
+
+  gtid_slave_pos=$(sed -n "s/\(^SET GLOBAL gtid_slave_pos=\)\(.*\)/\1\2/p" /root/{master_code}.sql)
+  service mariadb restart
+  mysql -u {manage_user} -p{manage_user_password} -e "$gtid_slave_pos"
+
+  mysql -u {manage_user} -p{manage_user_password} -e "CHANGE MASTER '{master_code}' TO master_host='{master_host}', master_port=3306, master_user='{replicate_user}', master_password='{replicate_user_password}', master_use_gtid=slave_pos;"
+  mysql -u {manage_user} -p{manage_user_password} -e "start slave '{master_code}';"
+fi

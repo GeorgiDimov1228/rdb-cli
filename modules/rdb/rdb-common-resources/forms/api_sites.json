@@ -1,0 +1,128 @@
+{
+    "form": {
+        "code": "common_api_sites",
+        "title": "API Sites",
+        "title_bg": "API Сайтове"
+    },
+    "item": {
+        "code": "api_site",
+        "title": "API Site",
+        "title_bg": "API Сайт"
+    },
+    "templates": {
+        "form": "common_api_sites",
+        "item": "common_api_site",
+        "item_edit": "common_api_site_edit"
+    }, 
+    "urls": {
+        "base": "/common/api_sites"
+    },
+    "model": {
+        "model_name": "ApiSite",
+        "service": "ApiSitesService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "site_domain",
+            "api_domain",
+            "token",
+            "expires_at",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "site_domain": {
+            "code": "site_domain",
+            "title": "Site Domain",
+            "title_bg": "Сайт домейн",
+            "type": "text"
+        },
+        "api_domain": {
+            "code": "api_domain",
+            "title": "API Domain",
+            "title_bg": "API домейн",
+            "type": "text"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "select",
+            "init_function": "loadSourceDomainOptions",
+            "init_helper": "cms"
+        }
+    },
+    "list_fields": {
+        "site_domain": {
+            "code": "site_domain",
+            "title": "Site Domain",
+            "title_bg": "Сайт домейн",
+            "type": "text"
+        },
+        "api_domain": {
+            "code": "api_domain",
+            "title": "API Domain",
+            "title_bg": "API домейн",
+            "type": "text"
+        },
+        "expires_at": {
+            "code": "expires_at",
+            "title": "Expires At",
+            "title_bg": "Изтича на",
+            "type": "text"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "site_domain": {
+            "code": "site_domain",
+            "title": "Site Domain",
+            "title_bg": "Сайт домейн",
+            "type": "text"
+        },
+        "api_domain": {
+            "code": "api_domain",
+            "title": "API Domain",
+            "title_bg": "API домейн",
+            "type": "text"
+        },
+        "expires_at": {
+            "code": "expires_at",
+            "title": "Expires At",
+            "title_bg": "Изтича на",
+            "type": "text"
+        },
+        "token": {
+            "code": "token",
+            "title": "Token",
+            "title_bg": "Токен",
+            "type": "textarea"
+        }
+    },
+    "quick_fields": {
+        "site_domain": {
+            "code": "site_domain",
+            "default_value": "",
+            "required": false
+        },
+        "api_domain": {
+            "code": "api_domain",
+            "default_value": "",
+            "required": false
+        },
+        "token": {
+            "code": "token",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

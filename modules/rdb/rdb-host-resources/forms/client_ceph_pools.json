@@ -1,0 +1,50 @@
+{
+    "form": {
+        "code": "host_client_ceph_pools",
+        "title": "CEPH Pools",
+        "title_bg": "CEPH Pools",
+        "add_quick": 0,
+        "edit_quick": 0
+    },
+    "item": {
+        "code": "client_ceph_pool",
+        "title": "CEPH Pool",
+        "title_bg": "CEPH Pool"
+    },
+    "templates": {
+        "form": "host_client_ceph_pools",
+        "item": "host_client_ceph_pool",
+        "item_edit": "host_client_ceph_pool_edit",
+        "item_update": "host_client_ceph_pool_update",
+        "item_view": "host_client_ceph_pool_view"
+    },
+    "urls": {
+        "base": "/host/client_ceph_pools"
+    },
+    "filter_fields": {
+        "user_id": null,
+        "source_domain": null
+    },
+    "list_fields": {
+    },
+    "edit_fields": {
+        "active": {
+            "update_only": "1",
+            "update_disabled": "1"
+        },
+        "installed": {
+            "update_only": "1",
+            "update_disabled": "1"
+        }
+    },
+    "view_fields": {
+    },
+    "actions": {
+        "install_ceph_pool": null
+    },
+    "quick_fields": {
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name"
+}

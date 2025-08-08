@@ -1,0 +1,154 @@
+{
+    "form": {
+        "code": "host_user_vm_image_versions",
+        "title": "VM Image Versions Users",
+        "title_bg": "Потребители на VM image versions"
+    },
+    "item": {
+        "code": "host_user_vm_image_version",
+        "title": "VM Image Version Users",
+        "title_bg": "Потребители на VM image version"
+    },
+    "templates": {
+        "form": "host_user_vm_image_versions",
+        "item": "host_user_vm_image_version",
+        "item_edit": "host_user_vm_image_version_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_vm_image_versions"
+    },
+    "filter_fields": {
+        "vm_image_id": {
+            "code": "vm_image_id",
+            "title": "VM Image",
+            "title_bg": "VM image",
+            "type": "select",
+            "init_function": "loadVmImageOptions",
+            "init_helper": "host",
+            "dependent_code": "vm_image_version_id",
+            "dependent_function": "loadVmImageVersionOptions",
+            "dependent_helper": "host",
+            "relation": "vm_image_version",
+            "relation_code": "vm_image_id"
+        },
+        "vm_image_version_id": {
+            "code": "vm_image_version_id",
+            "title": "VM Image Version",
+            "title_bg": "VM image version",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "vm_image_version_name": {
+            "code": "vm_image_version_name",
+            "title": "VM Image Version",
+            "title_bg": "VM image version",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vm_image_version_id",
+            "init_function": "loadVmImageVersionOptions",
+            "init_helper": "host",
+            "master_code": "vm_image_id"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_name": {
+            "code": "role_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "vm_image_id": {
+            "code": "vm_image_id",
+            "title": "VM Image",
+            "title_bg": "VM image",
+            "type": "select",
+            "init_function": "loadVmImageOptions",
+            "init_helper": "host",
+            "dependent_code": "vm_image_version_id",
+            "dependent_function": "loadVmImageVersionOptions",
+            "dependent_helper": "host",
+            "default_code": "vm_image_id",
+            "dependent_default_code": "vm_image_version_id"
+        },
+        "vm_image_version_id": {
+            "code": "vm_image_version_id",
+            "title": "VM Image Version",
+            "title_bg": "VM image version",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "vm_image_version_id": {
+            "code": "vm_image_version_id",
+            "default_code": "vm_image_version_id",
+            "default_title": "VM Image Version",
+            "default_title_bg": "VM image version",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

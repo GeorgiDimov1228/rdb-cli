@@ -1,0 +1,40 @@
+{
+    "form": {
+        "code": "common_client_company_profiles",
+        "title": "Company Profile",
+        "title_bg": "Фирмен профил",
+        "add_quick": 0,
+        "edit_quick": 0,
+        "close_icon": 1
+    },
+    "item": {
+        "code": "common_client_company_profile",
+        "title": "Company Profile",
+        "title_bg": "Фирмен профил"
+    },
+    "templates": {
+        "form": "common_client_company_profiles",
+        "item": "common_client_company_profile",
+        "item_edit": "common_client_company_profile_edit"
+    }, 
+    "urls": {
+        "base": "/common/client_company_profiles"
+    },
+    "filter_fields": {
+        "name": null,
+        "country_id": null,
+        "city": null,
+        "address": null,
+        "vat": null,
+        "company_number": null,
+        "user_id": null
+    },
+    "list_fields": {
+    },
+    "edit_fields": {
+    },
+    "quick_fields": {
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

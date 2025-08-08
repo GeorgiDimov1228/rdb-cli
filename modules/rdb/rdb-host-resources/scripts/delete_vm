@@ -1,0 +1,4 @@
+#!/bin/bash
+
+qm stop {vmid}
+qm destroy {vmid}

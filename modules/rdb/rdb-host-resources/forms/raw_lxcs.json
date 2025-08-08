@@ -1,0 +1,55 @@
+{
+    "form": {
+        "code": "host_raw_lxcs",
+        "title": "Raw LXCs",
+        "title_bg": "Raw LXCs"
+    },
+    "item": {
+        "code": "raw_lxc",
+        "title": "Raw LXC",
+        "title_bg": "Raw LXC"
+    },
+    "templates": {
+        "form": "host_raw_lxcs",
+        "item": "host_raw_lxc",
+        "item_edit": "host_raw_lxc_edit",
+        "item_view": "host_raw_lxc_view"
+    }, 
+    "urls": {
+        "base": "/host/raw_lxcs"
+    },
+    "filter_fields": {
+        "hostname": {
+            "code": "hostname",
+            "title": "Host Name",
+            "title_bg": "Име на хоста",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "hostname": {
+            "code": "hostname",
+            "title": "Host Name",
+            "title_bg": "Име на хоста",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "hostname": {
+            "code": "hostname",
+            "title": "Host Name",
+            "title_bg": "Име на хоста",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "hostname": {
+            "code": "hostname",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "hostname"
+}

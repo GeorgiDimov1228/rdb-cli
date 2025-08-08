@@ -1,0 +1,184 @@
+{
+    "form": {
+        "code": "host_it_provider_services",
+        "title": "IT Provider Services",
+        "title_bg": "Услуги на ИТ доставчици"
+    },
+    "item": {
+        "code": "it_provider_service",
+        "title": "IT Provider Service",
+        "title_bg": "Услуга на ИТ доставчик"
+    },
+    "templates": {
+        "form": "host_it_provider_services",
+        "item": "host_it_provider_service",
+        "item_edit": "host_it_provider_service_edit"
+    }, 
+    "urls": {
+        "base": "/host/it_provider_services"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "it_provider_id": {
+            "code": "it_provider_id",
+            "title": "IT Provider",
+            "title_bg": "ИТ доставчик",
+            "type": "select",
+            "init_function": "loadItProviderOptions",
+            "init_helper": "host"
+        },
+        "it_provider_service_type_id": {
+            "code": "it_provider_service_type_id",
+            "title": "IT Provider Service Type",
+            "title_bg": "Тип услуга на ИТ доставчик",
+            "type": "select",
+            "init_function": "loadItProviderServiceTypeOptions",
+            "init_helper": "host"
+        },
+        "param_template_id": {
+            "code": "param_template_id",
+            "title": "Param Template",
+            "title_bg": "Шаблон на параметри",
+            "type": "select",
+            "init_function": "loadParamTemplateOptions",
+            "init_helper": "common"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive", 
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "it_provider_id": {
+            "code": "it_provider_id",
+            "title": "IT Provider",
+            "title_bg": "ИТ доставчик",
+            "type": "select",
+            "init_function": "loadItProviderOptions",
+            "init_helper": "host",
+            "default_code": "it_provider_id"
+        },
+        "it_provider_service_type_id": {
+            "code": "it_provider_service_type_id",
+            "title": "IT Provider Service Type",
+            "title_bg": "Тип услуга на ИТ доставчик",
+            "type": "select",
+            "init_function": "loadItProviderServiceTypeOptions",
+            "init_helper": "host",
+            "default_code": "it_provider_service_type_id"
+        },
+        "param_template_id": {
+            "code": "param_template_id",
+            "title": "Param Template",
+            "title_bg": "Шаблон на параметри",
+            "type": "select",
+            "init_function": "loadParamTemplateOptions",
+            "init_helper": "common",
+            "default_code": "param_template_id"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

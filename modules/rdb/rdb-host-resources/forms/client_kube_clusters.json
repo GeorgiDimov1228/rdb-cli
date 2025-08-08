@@ -1,0 +1,99 @@
+{
+    "form": {
+        "code": "host_client_kube_clusters",
+        "title": "Kubernetes Clusters",
+        "title_bg": "Kubernetes клъстери",
+        "add_quick": 0,
+        "edit_quick": 0
+    },
+    "item": {
+        "code": "client_kube_cluster",
+        "title": "Kubernetes Cluster",
+        "title_bg": "Kubernetes клъстер"
+    },
+    "templates": {
+        "form": "host_client_kube_clusters",
+        "item": "host_client_kube_cluster",
+        "item_edit": "host_client_kube_cluster_edit",
+        "item_update": "host_client_kube_cluster_update",
+        "item_view": "host_client_kube_cluster_view"
+    },
+    "urls": {
+        "base": "/host/client_kube_clusters"
+    },
+    "filter_fields": {
+        "user_id": null,
+        "source_domain": null
+    },
+    "list_fields": {
+    },
+    "edit_fields": {
+        "kube_distro_id": {
+            "update_disabled": "1"
+        },
+        "kube_version_id": {
+            "update_disabled": "1"
+        },
+        "active": {
+            "update_only": "1",
+            "update_disabled": "1"
+        },
+        "cloud_provider_id": {
+            "update_disabled": "1"
+        },
+        "cloud_region_id": {
+            "update_disabled": "1"
+        },
+        "dc_id": {
+            "update_disabled": "1"
+        },
+        "master_product_group_id": {
+            "update_disabled": "1"
+        },
+        "master_product_id": {
+            "update_disabled": "1"
+        },
+        "worker_product_group_id": {
+            "update_disabled": "1"
+        },
+        "worker_product_id": {
+            "update_disabled": "1"
+        },
+        "vpc_id": {
+            "update_disabled": "1"
+        },
+        "net0_id": {
+            "update_disabled": "1"
+        },
+        "net1_id": {
+            "update_disabled": "1"
+        },
+        "installed": {
+            "update_only": "1",
+            "update_disabled": "1"
+        },
+        "key_pair_id": {
+            "update_disabled": "1"
+        },
+        "master_num": {
+            "update_disabled": "1"
+        },
+        "worker_num": {
+            "update_disabled": "1"
+        },
+        "ceph_disk": {
+            "update_disabled": "1"
+        }
+    },
+    "view_fields": {
+    },
+    "actions": {
+        "install_kube_cluster": null
+    },
+    "quick_fields": {
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name",
+    "poll": 0
+}

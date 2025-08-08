@@ -1,0 +1,3 @@
+#!/bin/bash
+
+ssh-copy-id -f -i {tmp_path}pub_key0.pub -o "IdentityFile {tmp_path}host_id_rsa" -o "StrictHostKeyChecking no" root@{host}

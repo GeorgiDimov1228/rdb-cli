@@ -1,0 +1,172 @@
+{
+    "form": {
+        "code": "host_vm_command_params",
+        "title": "VM Commands Params",
+        "title_bg": "Параметри на команди за VM"
+    },
+    "item": {
+        "code": "vm_command_param",
+        "title": "VM Command Param",
+        "title_bg": "Параметър на команда за VM"
+    },
+    "templates": {
+        "form": "host_vm_command_params",
+        "item": "host_vm_command_param",
+        "item_edit": "host_vm_command_param_edit"
+    }, 
+    "urls": {
+        "base": "/host/vm_command_params"
+    },
+    "model": {
+        "model_name": "VmCommandParam",
+        "user_model": "UserVmCommandParam",
+        "foreign_key": "vm_command_param_id",
+        "service": "VmCommandParamsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "vm_uuid",
+            "vm_command_uuid",
+            "code",
+            "value",
+            "number",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host",
+            "dependent_code": "vm_command_id",
+            "dependent_function": "loadVmCommandOptions",
+            "dependent_helper": "host"
+        },
+        "vm_command_id": {
+            "code": "vm_command_id",
+            "title": "Virtual Machine Command",
+            "title_bg": "Команда за виртуална машина",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "vm_command_name": {
+            "code": "vm_command_name",
+            "title": "VM Command",
+            "title_bg": "Команда за VM",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vm_command_id",
+            "init_function": "loadVmCommandOptions",
+            "init_helper": "host",
+            "master_code": "vm_id"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host",
+            "dependent_code": "vm_command_id",
+            "dependent_function": "loadVmCommandOptions",
+            "dependent_helper": "host",
+            "default_code": "vm_id",
+            "dependent_default_code": "vm_command_id"
+        },
+        "vm_command_id": {
+            "code": "vm_command_id",
+            "title": "VM Command",
+            "title_bg": "Команда за VM",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "vm_command_id": {
+            "code": "vm_command_id",
+            "default_code": "vm_command_id",
+            "default_title": "VM Command",
+            "default_title_bg": "Команда за VM",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        },
+        "number": {
+            "code": "number",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "number"
+}

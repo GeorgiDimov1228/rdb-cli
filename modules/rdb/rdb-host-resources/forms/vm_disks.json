@@ -1,0 +1,243 @@
+{
+    "form": {
+        "code": "host_vm_disks",
+        "title": "VM Disks",
+        "title_bg": "VM дискове"
+    },
+    "item": {
+        "code": "vm_disk",
+        "title": "VM Disk",
+        "title_bg": "VM диск"
+    },
+    "templates": {
+        "form": "host_vm_disks",
+        "item": "host_vm_disk",
+        "item_edit": "host_vm_disk_edit"
+    }, 
+    "urls": {
+        "base": "/host/vm_disks"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host"
+        },
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "title": "Proxmox Cluster",
+            "title_bg": "Proxmox клъстер",
+            "type": "select",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host",
+            "dependent_code": "pm_node_id",
+            "dependent_function": "loadPmNodeOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "pm_node_disk_id",
+            "dependent_function2": "loadPmNodeDiskOptions",
+            "dependent_helper2": "host"
+        },
+        "pm_node_id": {
+            "code": "pm_node_id",
+            "title": "Proxmox Node",
+            "title_bg": "Proxmox node",
+            "type": "dependentselect",
+            "init_function": "loadPmNodeOptions",
+            "init_helper": "host",
+            "dependent_code": "pm_node_disk_id",
+            "dependent_function": "loadPmNodeDiskOptions",
+            "dependent_helper": "host"
+        },
+        "pm_node_disk_id": {
+            "code": "pm_node_disk_id",
+            "title": "Proxmox Node Disk",
+            "title_bg": "Proxmox node диск",
+            "type": "dependentselect"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "vm_name": {
+            "code": "vm_name",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vm_id",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive", 
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host",
+            "default_code": "vm_id"
+        },
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "title": "Proxmox Cluster",
+            "title_bg": "Proxmox клъстер",
+            "type": "select",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host",
+            "dependent_code": "pm_node_id",
+            "dependent_function": "loadPmNodeOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "pm_node_disk_id",
+            "dependent_function2": "loadPmNodeDiskOptions",
+            "dependent_helper2": "host",
+            "default_code": "pm_cluster_id",
+            "dependent_default_code": "pm_node_id",
+            "dependent_default_code2": "pm_node_disk_id"
+        },
+        "pm_node_id": {
+            "code": "pm_node_id",
+            "title": "Proxmox Node",
+            "title_bg": "Proxmox node",
+            "type": "dependentselect",
+            "init_function": "loadPmNodeOptions",
+            "init_helper": "host",
+            "dependent_code": "pm_node_disk_id",
+            "dependent_function": "loadPmNodeDiskOptions",
+            "dependent_helper": "host"
+        },
+        "pm_node_disk_id": {
+            "code": "pm_node_disk_id",
+            "title": "Proxmox Node Disk",
+            "title_bg": "Proxmox node диск",
+            "type": "dependentselect"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

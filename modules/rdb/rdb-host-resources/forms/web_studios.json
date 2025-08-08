@@ -1,0 +1,264 @@
+{
+    "form": {
+        "code": "host_web_studios",
+        "title": "Web Studios",
+        "title_bg": "Уеб студиа"
+    },
+    "item": {
+        "code": "host_web_studio",
+        "title": "Web Studio",
+        "title_bg": "Уеб студио"
+    },
+    "templates": {
+        "form": "host_web_studios",
+        "item": "host_web_studio",
+        "item_edit": "host_web_studio_edit"
+    }, 
+    "urls": {
+        "base": "/host/web_studios"
+    },
+    "filter_fields": {
+        "group_id": {
+            "code": "group_id",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "select",
+            "init_function": "loadWebStudioGroupOptions",
+            "init_helper": "host"
+        },
+        "country_id": {
+            "code": "country_id",
+            "title": "Country",
+            "title_bg": "Държава",
+            "type": "select",
+            "init_function": "loadCountryOptions",
+            "init_helper": "common",
+            "dependent_function": "loadRegionOptions",
+            "dependent_helper": "common",
+            "dependent_code": "region_id",
+            "dependent_code2": "city_id",
+            "dependent_function2": "loadCityRegionOptions",
+            "dependent_helper2": "common"
+        },
+        "region_id": {
+            "code": "region_id",
+            "title": "Region",
+            "title_bg": "Регион",
+            "type": "dependentselect",
+            "dependent_code": "city_id",
+            "dependent_function": "loadCityRegionOptions",
+            "dependent_helper": "common"
+        },
+        "city_id": {
+            "code": "city_id",
+            "title": "City",
+            "title_bg": "Населено място",
+            "type": "dependentselect"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "email": {
+            "code": "email",
+            "title": "E-mail",
+            "title_bg": "Е-мейл",
+            "type": "text"
+        },
+        "url": {
+            "code": "url",
+            "title": "URL",
+            "title_bg": "Уеб адрес",
+            "type": "text"
+        },
+        "plan_id": {
+            "code": "plan_id",
+            "title": "Plan",
+            "title_bg": "План",
+            "type": "select",
+            "init_function": "loadCommonParamItemOptions",
+            "init_helper": "common",
+            "master_value": "NOMABON",
+            "relation": "plan",
+            "relation_code": "flag_item"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "city_name": {
+            "code": "city_name",
+            "title": "City",
+            "title_bg": "Населено място",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "city_id",
+            "init_function": "loadCityOptions",
+            "init_helper": "common",
+            "master_code": "region_id"
+        },
+        "email": {
+            "code": "email",
+            "title": "E-mail",
+            "title_bg": "Е-мейл",
+            "type": "text"
+        },
+        "url": {
+            "code": "url",
+            "title": "URL",
+            "title_bg": "Уеб адрес",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "group_id": {
+            "code": "group_id",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "select",
+            "init_function": "loadWebStudioGroupOptions",
+            "init_helper": "host",
+            "default_code": "group_id"
+        },
+        "country_id": {
+            "code": "country_id",
+            "title": "Country",
+            "title_bg": "Държава",
+            "type": "select",
+            "init_function": "loadCountryOptions",
+            "init_helper": "common",
+            "dependent_code": "region_id",
+            "dependent_function": "loadRegionOptions",
+            "dependent_helper": "common",
+            "dependent_code2": "city_id",
+            "dependent_function2": "loadCityRegionOptions",
+            "dependent_helper2": "common",
+            "default_code": "country_id",
+            "dependent_default_code": "region_id",
+            "dependent_default_code2": "city_id"
+        },
+        "region_id": {
+            "code": "region_id",
+            "title": "Region",
+            "title_bg": "Регион",
+            "type": "dependentselect",
+            "dependent_code": "city_id",
+            "dependent_function": "loadCityRegionOptions",
+            "dependent_helper": "common"
+        },
+        "city_id": {
+            "code": "city_id",
+            "title": "City",
+            "title_bg": "Населено място",
+            "type": "dependentselect"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "address": {
+            "code": "address",
+            "title": "Address",
+            "title_bg": "Адрес",
+            "type": "text"
+        },
+        "email": {
+            "code": "email",
+            "title": "E-mail",
+            "title_bg": "Е-мейл",
+            "type": "text"
+        },
+        "url": {
+            "code": "url",
+            "title": "URL",
+            "title_bg": "Уеб адрес",
+            "type": "text"
+        },
+        "rank": {
+            "code": "rank",
+            "title": "Rank",
+            "title_bg": "Ранг",
+            "type": "text"
+        },
+        "published": {
+            "code": "published",
+            "title": "Published",
+            "title_bg": "Публикуван",
+            "type": "checkbox"
+        },
+        "requested_city": {
+            "code": "requested_city",
+            "title": "City (requested)",
+            "title_bg": "Населено място (заявено)",
+            "type": "text"
+        },
+        "plan_id": {
+            "code": "plan_id",
+            "title": "Plan",
+            "title_bg": "План",
+            "type": "select",
+            "init_function": "loadCommonParamItemOptions",
+            "init_helper": "common",
+            "master_value": "NOMABON"
+        }
+    },
+    "quick_fields": {
+        "group_id": {
+            "code": "group_id",
+            "default_code": "group_id",
+            "default_title": "Group",
+            "default_title_bg": "Група",
+            "required": true
+        },
+        "country_id": {
+            "code": "country_id",
+            "default_code": "country_id",
+            "default_title": "Country",
+            "default_title_bg": "Държава",
+            "required": true
+        },
+        "region_id": {
+            "code": "region_id",
+            "default_code": "region_id",
+            "default_title": "Region",
+            "default_title_bg": "Регион",
+            "required": true
+        },
+        "city_id": {
+            "code": "city_id",
+            "default_code": "city_id",
+            "required": false
+        },
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "email": {
+            "code": "email",
+            "default_value": "",
+            "required": false
+        },
+        "url": {
+            "code": "url",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

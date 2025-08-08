@@ -1,0 +1,74 @@
+#!/bin/bash
+
+pm_cluster_code={pm_cluster_code}
+
+cp {host_tmp_path}/private_key /root/.ssh/id_rsa
+chmod 600 /root/.ssh/id_rsa
+cp {host_tmp_path}/pub_key /root/.ssh/id_rsa.pub
+
+apt update -y
+apt install -y jq
+apt install -y moreutils #sponge
+add-apt-repository -y ppa:ondrej/php
+apt update -y
+apt install -y php8.3
+apt install -y php8.3-xml
+apt install -y php8.3-curl
+apt install -y php8.3-memcached
+apt install -y php8.3-mysql
+apt install -y php8.3-zip
+update-alternatives --set php /usr/bin/php8.3
+apt install -y supervisor
+
+cd ~
+curl -sS https://getcomposer.org/installer -o composer-setup.php
+php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+
+if [ ! -n "$(grep "^git.zetdev.com " ~/.ssh/known_hosts)" ]; then ssh-keyscan git.zetdev.com >> ~/.ssh/known_hosts 2>/dev/null; fi
+
+mkdir -p /usr/local/lib/zomposer
+cd /usr/local/lib/zomposer
+git clone git@git.zetdev.com:zmp/zomposer.git .
+cd /usr/local/bin
+ln -s /usr/local/lib/zomposer/bin/zomposer zomposer
+ln -s zomposer zmp
+mkdir -p /home/sites
+mkdir -p /home/zomposer
+mkdir -p /home/logs
+mkdir -p /home/log
+mkdir -p /home/db
+
+mkdir -p /home/projects/rdb-box-5.5
+cd /home/projects/rdb-box-5.5
+git clone git@git.zetdev.com:rdb/rdb-box-5.5.git .
+echo "RDB_MT_ENABLED=1" > .env
+
+if [[ "$pm_cluster_code" == "rdb" || "$pm_cluster_code" == "rdb2" ]]; then
+  scp -o stricthostkeychecking=no web5.par:/usr/local/lib/zomposer/zomposer.json /usr/local/lib/zomposer/
+  scp -r -o stricthostkeychecking=no web5.par:/usr/local/lib/zomposer/conf /usr/local/lib/zomposer/
+
+  scp -o stricthostkeychecking=no web5.par:/home/projects/rdb-box-5.5/.env.radibase.com /home/projects/rdb-box-5.5/
+  scp -o stricthostkeychecking=no web5.par:/home/projects/rdb-box-5.5/.env.radibase.bg /home/projects/rdb-box-5.5/
+  scp -o stricthostkeychecking=no web5.par:/home/projects/rdb-box-5.5/.env.radibase.gr /home/projects/rdb-box-5.5/
+fi
+
+if [[ "$pm_cluster_code" == "rdb-ams" ]]; then
+  scp -o stricthostkeychecking=no web5.dus:/usr/local/lib/zomposer/zomposer.json /usr/local/lib/zomposer/
+  scp -r -o stricthostkeychecking=no web5.dus:/usr/local/lib/zomposer/conf /usr/local/lib/zomposer/
+
+  scp -o stricthostkeychecking=no web5.dus:/home/projects/rdb-box-5.5/.env.radibase.com /home/projects/rdb-box-5.5/
+  scp -o stricthostkeychecking=no web5.dus:/home/projects/rdb-box-5.5/.env.radibase.bg /home/projects/rdb-box-5.5/
+  scp -o stricthostkeychecking=no web5.dus:/home/projects/rdb-box-5.5/.env.radibase.gr /home/projects/rdb-box-5.5/
+fi
+
+zmp mt box-install site fox-box
+zmp mt install-res site fox-box
+zmp mt install site fox-box
+
+zmp mt box-fix-link radibase.com fox-box
+zmp mt box-fix-link radibase.bg fox-box
+zmp mt box-fix-link radibase.gr fox-box
+
+zmp mt queue2-create radibase.com fox-box --queue {queue}
+zmp mt queue2-create radibase.bg fox-box --queue {queue}
+zmp mt queue2-create radibase.gr fox-box --queue {queue}

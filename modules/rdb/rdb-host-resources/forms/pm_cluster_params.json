@@ -1,0 +1,111 @@
+{
+    "form": {
+        "code": "host_pm_cluster_params",
+        "title": "PM Cluster Params",
+        "title_bg": "Параметри на PM клъстери"
+    },
+    "item": {
+        "code": "host_pm_cluster_param",
+        "title": "PM Cluster Params",
+        "title_bg": "Параметри на PM клъстер"
+    },
+    "templates": {
+        "form": "host_pm_cluster_params",
+        "item": "host_pm_cluster_param",
+        "item_edit": "host_pm_cluster_param_edit"
+    }, 
+    "urls": {
+        "base": "/host/pm_cluster_params"
+    },
+    "filter_fields": {
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "title": "PM Cluster",
+            "title_bg": "PM клъстер",
+            "type": "select",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "pm_cluster_name": {
+            "code": "pm_cluster_name",
+            "title": "Proxmox Cluster",
+            "title_bg": "Proxmox клъстер",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "pm_cluster_id",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "title": "PM Cluster",
+            "title_bg": "PM клъстер",
+            "type": "select",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host",
+            "default_code": "pm_cluster_id"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "default_code": "pm_cluster_id",
+            "default_title": "PM Cluster",
+            "default_title_bg": "PM клъстер",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "code"
+}

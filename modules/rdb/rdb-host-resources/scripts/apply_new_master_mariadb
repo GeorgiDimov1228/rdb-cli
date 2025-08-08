@@ -1,0 +1,16 @@
+#!/bin/bash
+
+master_code={master_code}
+new_master_code={new_master_code}
+new_master_host={new_master_host}
+db_version={db_version}
+
+if [[ -n $master_code ]]; then
+  mysql -e "stop slave '$master_code';"
+  mysql -e "CHANGE MASTER '$master_code' TO master_host='disabled'"
+fi
+
+if [[ -n $new_master_code ]]; then
+  mysql -e "CHANGE MASTER '$new_master_code' TO master_host='$new_master_host', master_port=3306, master_user='{replicate_user}', master_password='{replicate_user_password}', master_use_gtid=slave_pos;"
+  mysql -e "start slave '$new_master_code';"
+fi

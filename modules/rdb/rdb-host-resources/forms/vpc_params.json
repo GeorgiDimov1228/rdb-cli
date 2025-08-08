@@ -1,0 +1,111 @@
+{
+    "form": {
+        "code": "host_vpc_params",
+        "title": "VPC Params",
+        "title_bg": "Параметри на VPC"
+    },
+    "item": {
+        "code": "host_vpc_param",
+        "title": "VPC Params",
+        "title_bg": "Параметри на VPC"
+    },
+    "templates": {
+        "form": "host_vpc_params",
+        "item": "host_vpc_param",
+        "item_edit": "host_vpc_param_edit"
+    }, 
+    "urls": {
+        "base": "/host/vpc_params"
+    },
+    "filter_fields": {
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "vpc_name": {
+            "code": "vpc_name",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vpc_id",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "default_code": "vpc_id"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "vpc_id": {
+            "code": "vpc_id",
+            "default_code": "vpc_id",
+            "default_title": "VPC",
+            "default_title_bg": "VPC",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "code"
+}

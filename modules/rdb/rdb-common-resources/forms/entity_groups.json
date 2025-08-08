@@ -1,0 +1,76 @@
+{
+    "form": {
+        "code": "common_entity_groups",
+        "title": "Object Groups",
+        "title_bg": "Групи обекти"
+    },
+    "item": {
+        "code": "common_entity_group",
+        "title": "Site Class",
+        "title_bg": "Група обекти"
+    },
+    "templates": {
+        "form": "common_entity_groups",
+        "item": "common_entity_group",
+        "item_edit": "common_entity_group_edit"
+    }, 
+    "urls": {
+        "base": "/common/entity_groups"
+    },
+    "filter_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

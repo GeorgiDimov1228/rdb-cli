@@ -1,0 +1,178 @@
+{
+    "form": {
+        "code": "common_system_log",
+        "title": "System Log",
+        "title_bg": "Системен журнал"
+    },
+    "item": {
+        "code": "common_system_log_item",
+        "title": "System Log Record",
+        "title_bg": "Запис от системен журнал"
+    },
+    "templates": {
+        "form": "common_system_log",
+        "item": "common_system_log_item",
+        "item_edit": "common_system_log_item_edit",
+        "item_view": "common_system_log_item_view"
+    },
+    "urls": {
+        "base": "/common/system_log"
+    },
+    "filter_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "queue_log_id": {
+            "code": "queue_log_id",
+            "title": "Queue Log ID",
+            "type": "readonly"
+        },
+        "status": {
+            "code": "status",
+            "title": "Status",
+            "title_bg": "Статус",
+            "type": "text"
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "relation": "users",
+            "relation_code": "users.id"
+        }
+    },
+    "list_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "queue_log_id": {
+            "code": "queue_log_id",
+            "title": "Queue Log ID",
+            "type": "readonly"
+        },
+        "status": {
+            "code": "status",
+            "title": "Status",
+            "title_bg": "Статус",
+            "type": "text"
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "queue_log_id": {
+            "code": "queue_log_id",
+            "title": "Queue Log ID",
+            "type": "readonly"
+        },
+        "status": {
+            "code": "status",
+            "title": "Status",
+            "title_bg": "Статус",
+            "type": "text"
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        }
+    },
+    "view_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "text"
+        },
+        "queue_log_id": {
+            "code": "queue_log_id",
+            "title": "Queue Log ID",
+            "type": "text"
+        },
+        "status": {
+            "code": "status",
+            "title": "Status",
+            "title_bg": "Статус",
+            "type": "text"
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        }
+    },
+    "actions": {
+        "queue_log": {
+            "code": "queue_log",
+            "title": "Queue Log",
+            "title_bg": "Журнал на опашката",
+            "type": "form",
+            "form_code": "common_queue_log",
+            "filter_fields": [
+                {
+                    "code": "id",
+                    "source_code": "queue_log_id",
+                    "type": "readonly"
+                }
+            ]
+        }
+    },
+    "quick_fields": {
+        "created_at": {
+            "code": "created_at",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "created_at",
+    "order_direction": "desc"
+}

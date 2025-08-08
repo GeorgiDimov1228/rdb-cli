@@ -1,0 +1,155 @@
+{
+    "form": {
+        "code": "sell_partner_params",
+        "title": "Partner Params",
+        "title_bg": "Параметри на партньори"
+    },
+    "item": {
+        "code": "sell_partner_param",
+        "title": "Partner Param",
+        "title_bg": "Параметри на партньор"
+    },
+    "templates": {
+        "form": "sell_partner_params",
+        "item": "sell_partner_param",
+        "item_edit": "sell_partner_param_edit"
+    }, 
+    "urls": {
+        "base": "/sell/partner_params"
+    },
+    "filter_fields": {
+        "partner_group_id": {
+            "code": "partner_group_id",
+            "title": "Partner Group",
+            "title_bg": "Група партньори",
+            "type": "select",
+            "init_function": "loadPartnerGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "partner_id",
+            "dependent_function": "loadPartnerOptions",
+            "dependent_helper": "sell",
+            "relation": "partner",
+            "relation_code": "group_id"
+        },
+        "partner_id": {
+            "code": "partner_id",
+            "title": "Partner",
+            "title_bg": "Партньор",
+            "type": "dependentselect"
+        },
+        "partner_type": {
+            "code": "partner_type",
+            "title": "Partner Type",
+            "title_bg": "Тип на партньора",
+            "type": "select",
+            "init_function": "loadCommonParamItemOptions",
+            "init_helper": "common",
+            "master_value": "ACCFIRMTYPE"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        },
+        "partner_type_name": {
+            "code": "partner_type_name",
+            "title": "Partner Type",
+            "title_bg": "Тип на партньор",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "partner_type",
+            "init_function": "loadCommonParamItemOptions",
+            "init_helper": "common",
+            "master_value": "ACCFIRMTYPE"
+        }
+    },
+    "edit_fields": {
+        "partner_group_id": {
+            "code": "partner_group_id",
+            "title": "Partner Group",
+            "title_bg": "Група партньори",
+            "type": "select",
+            "init_function": "loadPartnerGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "partner_id",
+            "dependent_function": "loadPartnerOptions",
+            "dependent_helper": "sell",
+            "default_code": "partner_group_id",
+            "dependent_default_code": "partner_id"
+        },
+        "partner_id": {
+            "code": "partner_id",
+            "title": "Partner",
+            "title_bg": "Партньор",
+            "type": "dependentselect"
+        },
+        "partner_type": {
+            "code": "partner_type",
+            "title": "Partner Type",
+            "title_bg": "Тип на партньора",
+            "type": "select",
+            "init_function": "loadCommonParamItemOptions",
+            "init_helper": "common",
+            "master_value": "ACCFIRMTYPE"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "partner_id": {
+            "code": "partner_id",
+            "default_code": "partner_id",
+            "default_title": "Partner",
+            "default_title_bg": "Партньор",
+            "required": true
+        },
+        "partner_type": {
+            "code": "partner_type",
+            "default_value": 0,
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

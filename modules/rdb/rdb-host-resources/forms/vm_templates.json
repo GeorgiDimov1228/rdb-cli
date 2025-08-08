@@ -1,0 +1,38 @@
+{
+    "form": {
+        "code": "host_vm_templates",
+        "title": "VM Templates",
+        "title_bg": "VM шаблони"
+    },
+    "item": {
+        "code": "vm_template",
+        "title": "VM Template",
+        "title_bg": "VM шаблон"
+    },
+    "templates": {
+        "form": "host_vm_templates",
+        "item": "host_vm_template",
+        "item_edit": "host_vm_template_edit",
+        "item_view": "host_vm_template_view"
+    }, 
+    "urls": {
+        "base": "/host/vm_templates"
+    },
+    "filter_fields": {
+    },
+    "list_fields": {
+    },
+    "edit_fields": {
+    },
+    "view_fields": {
+    },
+    "actions": {
+        "lxc-form": null,
+        "install_vm": null,
+        "scan_lxc": null
+    },
+    "quick_fields": {
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

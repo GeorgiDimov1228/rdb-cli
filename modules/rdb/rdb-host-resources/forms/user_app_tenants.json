@@ -1,0 +1,146 @@
+{
+    "form": {
+        "code": "host_user_app_tenants",
+        "title": "Application Tenants Users",
+        "title_bg": "Потребители на Application Tenants"
+    },
+    "item": {
+        "code": "host_user_app_tenant",
+        "title": "Application Tenant Users",
+        "title_bg": "Потребители на Application Tenant"
+    },
+    "templates": {
+        "form": "host_user_app_tenants",
+        "item": "host_user_app_tenant",
+        "item_edit": "host_user_app_tenant_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_app_tenants"
+    },
+    "model": {
+        "model_name": "UserAppTenant",
+        "service": "UserAppTenantsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "app_tenant_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "app_tenant_id": {
+            "code": "app_tenant_id",
+            "title": "Application Tenant",
+            "title_bg": "Application Tenant",
+            "type": "select",
+            "init_function": "loadAppTenantOptions",
+            "init_helper": "host"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "app_tenant_name": {
+            "code": "app_tenant_name",
+            "title": "Application Tenant",
+            "title_bg": "Application Tenant",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "app_tenant_id",
+            "init_function": "loadAppTenantOptions",
+            "init_helper": "host"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "app_tenant_id": {
+            "code": "app_tenant_id",
+            "title": "Application Tenant",
+            "title_bg": "Application Tenant",
+            "type": "select",
+            "init_function": "loadAppTenantOptions",
+            "init_helper": "host",
+            "default_code": "app_tenant_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "app_tenant_id": {
+            "code": "app_tenant_id",
+            "default_code": "app_tenant_id",
+            "default_title": "Application Tenant",
+            "default_title_bg": "Application Tenant",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

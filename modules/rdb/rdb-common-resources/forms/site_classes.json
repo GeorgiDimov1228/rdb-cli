@@ -1,0 +1,100 @@
+{
+    "form": {
+        "code": "common_site_classes",
+        "title": "Site Classes",
+        "title_bg": "Класове на сайта"
+    },
+    "item": {
+        "code": "common_site_class",
+        "title": "Site Class",
+        "title_bg": "Клас на сайта"
+    },
+    "templates": {
+        "form": "common_site_classes",
+        "item": "common_site_class",
+        "item_edit": "common_site_class_edit"
+    }, 
+    "urls": {
+        "base": "/common/site_classes"
+    },
+    "filter_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "section": {
+            "code": "section",
+            "title": "Section",
+            "title_bg": "Секция",
+            "type": "text"
+        },
+        "page_theme_id": {
+            "code": "page_theme_id",
+            "title": "Page Theme",
+            "title_bg": "Тема на страниците",
+            "type": "select",
+            "init_function": "loadPageThemeOptions",
+            "init_helper": "cms"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "section": {
+            "code": "section",
+            "title": "Section",
+            "title_bg": "Секция",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "section": {
+            "code": "section",
+            "title": "Section",
+            "title_bg": "Секция",
+            "type": "text"
+        },
+        "page_theme_id": {
+            "code": "page_theme_id",
+            "title": "Page Theme",
+            "title_bg": "Тема на страниците",
+            "type": "select",
+            "init_function": "loadPageThemeOptions",
+            "init_helper": "cms",
+            "default_code": "page_theme_id"
+        }
+    },
+    "quick_fields": {
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "section": {
+            "code": "section",
+            "default_value": "",
+            "required": false
+        },
+        "page_theme_id": {
+            "code": "page_theme_id",
+            "default_code": "page_theme_id",
+            "default_title": "Page Theme",
+            "default_title_bg": "Тема на страниците",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

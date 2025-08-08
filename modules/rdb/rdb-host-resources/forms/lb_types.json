@@ -1,0 +1,54 @@
+{
+    "form": {
+        "code": "host_lb_types",
+        "title": "LB Types",
+        "title_bg": "Типове на load balancers"
+    },
+    "item": {
+        "code": "lb_type",
+        "title": "LB Type",
+        "title_bg": "Тип на load balancer"
+    },
+    "templates": {
+        "form": "host_lb_types",
+        "item": "host_lb_type",
+        "item_edit": "host_lb_type_edit"
+    }, 
+    "urls": {
+        "base": "/host/lb_types"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name"
+}

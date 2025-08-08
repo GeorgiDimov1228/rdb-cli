@@ -1,0 +1,151 @@
+{
+    "form": {
+        "code": "common_cities",
+        "title": "Cities",
+        "title_bg": "Населени места"
+    },
+    "item": {
+        "code": "common_city",
+        "title": "City",
+        "title_bg": "Населено място"
+    },
+    "templates": {
+        "form": "common_cities",
+        "item": "common_city",
+        "item_edit": "common_city_edit"
+    }, 
+    "urls": {
+        "base": "/common/cities"
+    },
+    "filter_fields": {
+        "country_id": {
+            "code": "country_id",
+            "title": "Country",
+            "title_bg": "Държава",
+            "type": "select",
+            "init_function": "loadCountryOptions",
+            "init_helper": "common",
+            "dependent_code": "region_id",
+            "dependent_function": "loadRegionOptions",
+            "dependent_helper": "common"
+        },
+        "region_id": {
+            "code": "region_id",
+            "title": "Region",
+            "title_bg": "Регион",
+            "type": "dependentselect"
+        },
+        "type_id": {
+            "code": "type_id",
+            "title": "Type",
+            "title_bg": "Тип",
+            "type": "select",
+            "init_function": "loadCityTypeOptions",
+            "init_helper": "common"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "country_id": {
+            "code": "country_id",
+            "title": "Country",
+            "title_bg": "Държава",
+            "type": "select",
+            "init_function": "loadCountryOptions",
+            "init_helper": "common",
+            "dependent_code": "region_id",
+            "dependent_function": "loadRegionOptions",
+            "dependent_helper": "common",
+            "default_code": "country_id",
+            "dependent_default_code": "region_id"
+        },
+        "region_id": {
+            "code": "region_id",
+            "title": "Region",
+            "title_bg": "Регион",
+            "type": "dependentselect",
+            "init_function": "loadRegionOptions",
+            "init_helper": "common"
+        },
+        "type_id": {
+            "code": "type_id",
+            "title": "Type",
+            "title_bg": "Тип",
+            "type": "select",
+            "init_function": "loadCityTypeOptions",
+            "init_helper": "common",
+            "default_code": "type_id"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "in_form": {
+            "code": "in_form",
+            "title": "In-Form",
+            "title_bg": "В-форма",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "country_id": {
+            "code": "country_id",
+            "default_code": "country_id",
+            "default_title": "Country",
+            "default_title_bg": "Държава",
+            "required": true
+        },
+        "type_id": {
+            "code": "type_id",
+            "default_code": "type_id",
+            "default_title": "Type",
+            "default_title_bg": "Тип",
+            "required": false
+        },
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

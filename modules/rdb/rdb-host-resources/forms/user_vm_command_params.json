@@ -1,0 +1,195 @@
+{
+    "form": {
+        "code": "host_user_vm_command_params",
+        "title": "VM Command Params Users",
+        "title_bg": "Потребители на параметри на команди за VM"
+    },
+    "item": {
+        "code": "host_user_vm_command_param",
+        "title": "VM Command Param Users",
+        "title_bg": "Потребители на параметри на команда за VM"
+    },
+    "templates": {
+        "form": "host_user_vm_command_params",
+        "item": "host_user_vm_command_param",
+        "item_edit": "host_user_vm_command_param_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_vm_command_params"
+    },
+    "model": {
+        "model_name": "UserVmCommandParam",
+        "service": "UserVmCommandParamsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "vm_command_param_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host",
+            "dependent_code": "vm_command_id",
+            "dependent_function": "loadVmCommandOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "vm_command_param_id",
+            "dependent_function2": "loadVmCommandParamOptions",
+            "dependent_helper2": "host",
+            "relation": "vm_command_param",
+            "relation_code": "vm_id"
+        },
+        "vm_command_id": {
+            "code": "vm_command_id",
+            "title": "Virtual Machine Command",
+            "title_bg": "Команда за виртуална машина",
+            "type": "dependentselect",
+            "dependent_code": "vm_command_param_id",
+            "dependent_function": "loadVmCommandParamOptions",
+            "dependent_helper": "host",
+            "relation": "vm_command_param",
+            "relation_code": "vm_command_id"
+        },
+        "vm_command_param_id": {
+            "code": "vm_command_param_id",
+            "title": "VM Command Param",
+            "title_bg": "Параметър на команда за VM",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "vm_command_param_name": {
+            "code": "vm_command_param_name",
+            "title": "VM Command Param",
+            "title_bg": "Параметър на команда за VM",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vm_command_param_id",
+            "init_function": "loadVmCommandParamOptions",
+            "init_helper": "host",
+            "master_code": "vm_command_id"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host",
+            "dependent_code": "vm_command_id",
+            "dependent_function": "loadVmCommandOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "vm_command_param_id",
+            "dependent_function2": "loadVmCommandParamOptions",
+            "dependent_helper2": "host",
+            "default_code": "vm_id",
+            "dependent_default_code": "vm_command_id",
+            "dependent_default_code2": "vm_command_param_id"
+        },
+        "vm_command_id": {
+            "code": "vm_command_id",
+            "title": "Virtual Machine Command",
+            "title_bg": "Команда за виртуална машина",
+            "type": "dependentselect",
+            "dependent_code": "vm_command_param_id",
+            "dependent_function": "loadVmCommandParamOptions",
+            "dependent_helper": "host"
+        },
+        "vm_command_param_id": {
+            "code": "vm_command_param_id",
+            "title": "VM Command Param",
+            "title_bg": "Параметър на команда за VM",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "vm_command_param_id": {
+            "code": "vm_command_param_id",
+            "default_code": "vm_command_param_id",
+            "default_title": "VM Command Param",
+            "default_title_bg": "Параметър на команда за VM",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

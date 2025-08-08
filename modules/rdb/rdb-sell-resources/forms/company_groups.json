@@ -1,0 +1,63 @@
+{
+    "form": {
+        "code": "sell_company_groups",
+        "title": "Company Groups",
+        "title_bg": "Групи фирми"
+    },
+    "item": {
+        "code": "sell_company_group",
+        "title": "Company Group",
+        "title_bg": "Група фирми"
+    },
+    "templates": {
+        "form": "sell_company_groups",
+        "item": "sell_company_group",
+        "item_edit": "sell_company_group_edit"
+    }, 
+    "urls": {
+        "base": "/sell/company_groups"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Неименование",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

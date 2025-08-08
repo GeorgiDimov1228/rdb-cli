@@ -1,0 +1,100 @@
+{
+    "form": {
+        "code": "common_entity_types",
+        "title": "Entity Types",
+        "title_bg": "Типове обекти"
+    },
+    "item": {
+        "code": "common_entity_type",
+        "title": "Entity Type",
+        "title_bg": "Тип обекти"
+    },
+    "templates": {
+        "form": "common_entity_types",
+        "item": "common_entity_type",
+        "item_edit": "common_entity_type_edit"
+    }, 
+    "urls": {
+        "base": "/common/entity_types"
+    },
+    "filter_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "group_id": {
+            "code": "group_id",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "select",
+            "init_function": "loadEntityGroupOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "group_id": {
+            "code": "group_id",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "select",
+            "init_function": "loadEntityGroupOptions",
+            "init_helper": "common",
+            "default_code": "group_id"
+        }
+    },
+    "quick_fields": {
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "group_id": {
+            "code": "group_id",
+            "default_code": "group_id",
+            "default_title": "Group",
+            "default_title_bg": "Група",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

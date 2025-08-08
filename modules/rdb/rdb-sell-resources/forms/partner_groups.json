@@ -1,0 +1,97 @@
+{
+    "form": {
+        "code": "sell_partner_groups",
+        "title": "Partner Groups",
+        "title_bg": "Групи партньори"
+    },
+    "item": {
+        "code": "sell_partner_group",
+        "title": "Partner Group",
+        "title_bg": "Група партньори"
+    },
+    "templates": {
+        "form": "sell_partner_groups",
+        "item": "sell_partner_group",
+        "item_edit": "sell_partner_group_edit"
+    }, 
+    "urls": {
+        "base": "/sell/partner_groups"
+    },
+    "filter_fields": {
+        "partner_type": {
+            "code": "partner_type",
+            "title": "Partner Type",
+            "title_bg": "Тип на партньора",
+            "type": "select",
+            "init_function": "loadCommonParamItemOptions",
+            "init_helper": "common",
+            "master_value": "ACCFIRMTYPE"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Неименование",
+            "type": "text"
+        },
+        "partner_type_name": {
+            "code": "partner_type_name",
+            "title": "Partner Type",
+            "title_bg": "Тип на партньор",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "partner_type",
+            "init_function": "loadCommonParamItemOptions",
+            "init_helper": "common",
+            "master_value": "ACCFIRMTYPE"
+        }
+    },
+    "edit_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+       "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "partner_type": {
+            "code": "partner_type",
+            "title": "Partner Type",
+            "title_bg": "Тип на партньора",
+            "type": "select",
+            "init_function": "loadCommonParamItemOptions",
+            "init_helper": "common",
+            "master_value": "ACCFIRMTYPE"
+        }
+    },
+    "quick_fields": {
+        "partner_type": {
+            "code": "partner_type",
+            "default_value": 0,
+            "required": false
+        },
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

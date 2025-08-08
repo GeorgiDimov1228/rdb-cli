@@ -1,0 +1,168 @@
+{
+    "form": {
+        "code": "host_user_websites",
+        "title": "Web Sites Users",
+        "title_bg": "Потребители на уеб сайтове"
+    },
+    "item": {
+        "code": "host_user_website",
+        "title": "Web Site Users",
+        "title_bg": "Потребители на уеб сайт"
+    },
+    "templates": {
+        "form": "host_user_websites",
+        "item": "host_user_website",
+        "item_edit": "host_user_website_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_websites"
+    },
+    "model": {
+        "model_name": "UserWebsite",
+        "service": "UserWebsitesService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "website_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "web_stack_id": {
+            "code": "web_stack_id",
+            "title": "Web Stack",
+            "title_bg": "Уеб стек",
+            "type": "select",
+            "init_function": "loadWebStackOptions",
+            "init_helper": "host",
+            "dependent_code": "website_id",
+            "dependent_function": "loadWebsiteOptions",
+            "dependent_helper": "host",
+            "relation": "website",
+            "relation_code": "web_stack_id"
+        },
+        "website_id": {
+            "code": "website_id",
+            "title": "Web Site",
+            "title_bg": "Уеб сайт",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "website_name": {
+            "code": "website_name",
+            "title": "Web Site",
+            "title_bg": "Уеб сайт",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "website_id",
+            "init_function": "loadWebsiteOptions",
+            "init_helper": "host",
+            "master_code": "website_id"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "web_stack_id": {
+            "code": "web_stack_id",
+            "title": "Web Stack",
+            "title_bg": "Уеб стек",
+            "type": "select",
+            "init_function": "loadWebStackOptions",
+            "init_helper": "host",
+            "dependent_code": "website_id",
+            "dependent_function": "loadWebsiteOptions",
+            "dependent_helper": "host",
+            "default_code": "web_stack_id",
+            "dependent_default_code": "website_id"
+        },
+        "website_id": {
+            "code": "website_id",
+            "title": "Web Site",
+            "title_bg": "Уеб сайт",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "website_id": {
+            "code": "website_id",
+            "default_code": "website_id",
+            "default_title": "Web Site",
+            "default_title_bg": "Уеб сайт",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

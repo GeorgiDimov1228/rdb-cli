@@ -1,0 +1,644 @@
+{
+    "form": {
+        "code": "host_nets",
+        "title": "Networks",
+        "title_bg": "Мрежи"
+    },
+    "item": {
+        "code": "net",
+        "title": "Network",
+        "title_bg": "Мрежа"
+    },
+    "templates": {
+        "form": "host_nets",
+        "item": "host_net",
+        "item_edit": "host_net_edit"
+    }, 
+    "urls": {
+        "base": "/host/nets"
+    },
+    "model": {
+        "user_model": "UserNet",
+        "foreign_key": "net_id",
+        "service": "NetsService",
+        "export_model": "ExportNet",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "name",
+            "code",
+            "cidr",
+            "dhcp",
+            "gateway",
+            "vlan_tag",
+            "active",
+            "public",
+            "anycast",
+            "transport",
+            "on_link",
+            "uuid",
+            "source_domain",
+            "vpc_uuid",
+            "main_vpc_uuid",
+            "main_net_uuid",
+            "config",
+            "queue_slot_uuid"
+        ]
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host"
+        },
+        "cidr": {
+            "code": "cidr",
+            "title": "CIDR",
+            "title_bg": "CIDR",
+            "type": "text"
+        },
+        "vlan_tag": {
+            "code": "vlan_tag",
+            "title": "VLAN Tag",
+            "title_bg": "VLAN таг",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активна",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивна",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        },
+        "dhcp": {
+            "code": "dhcp",
+            "title": "DHCP",
+            "title_bg": "DHCP",
+            "type": "group"
+        },
+        "is_dhcp": {
+            "code": "is_dhcp",
+            "title": "DHCP On",
+            "title_bg": "DHCP включено",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "dhcp",
+            "value": 1
+        },
+        "no_dhcp": {
+            "code": "no_dhcp",
+            "title": "DHCP Off",
+            "title_bg": "DHCP изключено",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "dhcp",
+            "value": 0
+        },
+        "public": {
+            "code": "public",
+            "title": "Public",
+            "title_bg": "Публична",
+            "type": "group"
+        },
+        "is_public": {
+            "code": "is_public",
+            "title": "Public",
+            "title_bg": "Публична",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "public",
+            "value": 1
+        },
+        "no_public": {
+            "code": "no_public",
+            "title": "Not public",
+            "title_bg": "Не е публична",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "public",
+            "value": 0
+        },
+        "anycast": {
+            "code": "anycast",
+            "title": "Anycast",
+            "title_bg": "Anycast",
+            "type": "group"
+        },
+        "is_anycast": {
+            "code": "is_anycast",
+            "title": "Anycast",
+            "title_bg": "Anycast",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "anycast",
+            "value": 1
+        },
+        "no_anycast": {
+            "code": "no_anycast",
+            "title": "Not anycast",
+            "title_bg": "Not anycast",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "anycast",
+            "value": 0
+        },
+        "transport": {
+            "code": "transport",
+            "title": "Transport",
+            "title_bg": "Транспортна",
+            "type": "group"
+        },
+        "is_transport": {
+            "code": "is_transport",
+            "title": "Transport",
+            "title_bg": "Транспортна",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "transport",
+            "value": 1
+        },
+        "no_transport": {
+            "code": "no_transport",
+            "title": "Not transport",
+            "title_bg": "Не е транспортна",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "transport",
+            "value": 0
+        },
+        "on_link": {
+            "code": "on_link",
+            "title": "On Link",
+            "title_bg": "On link",
+            "type": "group"
+        },
+        "is_on_link": {
+            "code": "is_on_link",
+            "title": "On Link",
+            "title_bg": "On link",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "on_link",
+            "value": 1
+        },
+        "no_on_link": {
+            "code": "no_on_link",
+            "title": "Not On Link",
+            "title_bg": "Не е on link",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "on_link",
+            "value": 0
+        },
+        "gateway": {
+            "code": "gateway",
+            "title": "Gateway",
+            "title_bg": "Gateway",
+            "type": "text"
+        },
+        "main_vpc_id": {
+            "code": "main_vpc_id",
+            "title": "Main VPC",
+            "title_bg": "Main VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "dependent_code": "main_net_id",
+            "dependent_function": "loadNetOptions",
+            "dependent_helper": "host"
+        },
+        "main_net_id": {
+            "code": "main_net_id",
+            "title": "Main Network",
+            "title_bg": "Главна Мрежа",
+            "type": "dependentselect"
+        },
+        "queue_slot_id": {
+            "code": "queue_slot_id",
+            "title": "Queue Slot",
+            "title_bg": "Слот на опашката",
+            "type": "select",
+            "init_function": "loadQueueSlotOptions",
+            "init_helper": "common"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "relation": "users",
+            "relation_code": "users.id"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "vpc_name": {
+            "code": "vpc_name",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vpc_id",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host"
+        },
+        "cidr": {
+            "code": "cidr",
+            "title": "CIDR",
+            "title_bg": "CIDR",
+            "type": "text"
+        },
+        "vlan_tag": {
+            "code": "vlan_tag",
+            "title": "VLAN Tag",
+            "title_bg": "VLAN таг",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивна"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активна"
+                }
+            }
+        },
+        "dhcp": {
+            "code": "dhcp",
+            "title": "DHCP",
+            "title_bg": "DHCP",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "DHCP Off",
+                    "title_bg": "DHCP изключено"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "DHCP On",
+                    "title_bg": "DHCP включено"
+                }
+            }
+        },
+        "public": {
+            "code": "public",
+            "title": "Public",
+            "title_bg": "Публична",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Public",
+                    "title_bg": "Не е публична"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Public",
+                    "title_bg": "Публична"
+                }
+            }
+        },
+        "anycast": {
+            "code": "anycast",
+            "title": "Anycast",
+            "title_bg": "Anycast",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not аnycast",
+                    "title_bg": "Not anycast"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Anycast",
+                    "title_bg": "Anycast"
+                }
+            }
+        },
+        "transport": {
+            "code": "transport",
+            "title": "Transport",
+            "title_bg": "Транспортна",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not transport",
+                    "title_bg": "Не е транспортна"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Transport",
+                    "title_bg": "Транспортна"
+                }
+            }
+        },
+        "on_link": {
+            "code": "on_link",
+            "title": "On Link",
+            "title_bg": "On link",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not On Link",
+                    "title_bg": "Не е on link"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "On Link",
+                    "title_bg": "On link"
+                }
+            }
+        },
+        "gateway": {
+            "code": "gateway",
+            "title": "Gateway",
+            "title_bg": "Gateway",
+            "type": "text"
+        },
+        "main_vpc_name": {
+            "code": "main_vpc_name",
+            "title": "Main VPC",
+            "title_bg": "Main VPC",
+            "type": "readonly"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "default_code": "vpc_id"
+        },
+        "cidr": {
+            "code": "cidr",
+            "title": "CIDR",
+            "title_bg": "CIDR",
+            "type": "text"
+        },
+        "vlan_tag": {
+            "code": "vlan_tag",
+            "title": "VLAN Tag",
+            "title_bg": "VLAN таг",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "checkbox"
+        },
+        "dhcp": {
+            "code": "dhcp",
+            "title": "DHCP",
+            "title_bg": "DHCP",
+            "type": "checkbox"
+        },
+        "public": {
+            "code": "public",
+            "title": "Public",
+            "title_bg": "Публична",
+            "type": "checkbox"
+        },
+        "anycast": {
+            "code": "anycast",
+            "title": "Anycast",
+            "title_bg": "Anycast",
+            "type": "checkbox"
+        },
+        "transport": {
+            "code": "transport",
+            "title": "Transport",
+            "title_bg": "Транспортна",
+            "type": "checkbox"
+        },
+        "on_link": {
+            "code": "on_link",
+            "title": "On Link",
+            "title_bg": "On link",
+            "type": "checkbox"
+        },
+        "gateway": {
+            "code": "gateway",
+            "title": "Gateway",
+            "title_bg": "Gateway",
+            "type": "text"
+        },
+        "start_address": {
+            "code": "start_address",
+            "title": "Start Address",
+            "title_bg": "Начален адрес",
+            "type": "text"
+        },
+        "end_address": {
+            "code": "end_address",
+            "title": "End Address",
+            "title_bg": "Краен адрес",
+            "type": "text"
+        },
+        "main_vpc_id": {
+            "code": "main_vpc_id",
+            "title": "Main VPC",
+            "title_bg": "Main VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "dependent_code": "main_net_id",
+            "dependent_function": "loadNetOptions",
+            "dependent_helper": "host",
+            "default_code": "main_vpc_id",
+            "dependent_default_code": "main_net_id"
+        },
+        "main_net_id": {
+            "code": "main_net_id",
+            "title": "Main Network",
+            "title_bg": "Главна Мрежа",
+            "type": "dependentselect"
+        },
+        "queue_slot_id": {
+            "code": "queue_slot_id",
+            "title": "Queue Slot",
+            "title_bg": "Слот на опашката",
+            "type": "select",
+            "init_function": "loadQueueSlotOptions",
+            "init_helper": "common",
+            "default_code": "queue_slot_id"
+        },
+        "config": {
+            "code": "config",
+            "title": "Configuration",
+            "title_bg": "Настройки",
+            "type": "textarea"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "cidr": {
+            "code": "cidr",
+            "default_value": "",
+            "required": false
+        },
+        "vlan_tag": {
+            "code": "vlan_tag",
+            "default_value": "",
+            "required": false
+        },
+        "vpc_id": {
+            "code": "vpc_id",
+            "default_code": "vpc_id",
+            "default_title": "VPC",
+            "default_title_bg": "VPC",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        },
+        "dhcp": {
+            "code": "dhcp",
+            "default_value": 0,
+            "required": false
+        },
+        "public": {
+            "code": "public",
+            "default_value": 0,
+            "required": false
+        },
+        "anycast": {
+            "code": "anycast",
+            "default_value": 0,
+            "required": false
+        },
+        "transport": {
+            "code": "transport",
+            "default_value": 0,
+            "required": false
+        },
+        "on_link": {
+            "code": "on_link",
+            "default_value": 0,
+            "required": false
+        },
+        "gateway": {
+            "code": "gateway",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "cidr"
+}

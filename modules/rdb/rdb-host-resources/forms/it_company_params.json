@@ -1,0 +1,121 @@
+{
+    "form": {
+        "code": "host_it_company_params",
+        "title": "IT Company Params",
+        "title_bg": "Параметри на ИТ фирми"
+    },
+    "item": {
+        "code": "host_it_company_param",
+        "title": "IT Company Param",
+        "title_bg": "Параметри на ИТ фирма"
+    },
+    "templates": {
+        "form": "host_it_company_params",
+        "item": "host_it_company_param",
+        "item_edit": "host_it_company_param_edit"
+    }, 
+    "urls": {
+        "base": "/host/it_company_params"
+    },
+    "filter_fields": {
+        "it_company_group_id": {
+            "code": "it_company_group_id",
+            "title": "IT Company Group",
+            "title_bg": "Група ИТ фирми",
+            "type": "select",
+            "init_function": "loadItCompanyGroupOptions",
+            "init_helper": "host",
+            "dependent_code": "it_company_id",
+            "dependent_function": "loadItCompanyOptions",
+            "dependent_helper": "host",
+            "relation": "it_company",
+            "relation_code": "group_id"
+        },
+        "it_company_id": {
+            "code": "it_company_id",
+            "title": "IT Company",
+            "title_bg": "ИТ фирма",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "it_company_group_id": {
+            "code": "it_company_group_id",
+            "title": "IT Company Group",
+            "title_bg": "Група ИТ фирми",
+            "type": "select",
+            "init_function": "loadItCompanyGroupOptions",
+            "init_helper": "host",
+            "dependent_code": "it_company_id",
+            "dependent_function": "loadItCompanyOptions",
+            "dependent_helper": "host",
+            "default_code": "it_company_group_id",
+            "dependent_default_code": "it_company_id"
+        },
+        "it_company_id": {
+            "code": "it_company_id",
+            "title": "IT company",
+            "title_bg": "ИТ фирма",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "it_company_id": {
+            "code": "it_company_id",
+            "default_code": "it_company_id",
+            "default_title": "IT Company",
+            "default_title_bg": "ИТ фирма",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

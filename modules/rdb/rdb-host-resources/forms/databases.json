@@ -1,0 +1,1189 @@
+{
+    "form": {
+        "code": "host_databases",
+        "title": "Databases",
+        "title_bg": "Бази данни"
+    },
+    "item": {
+        "code": "database",
+        "title": "Database",
+        "title_bg": "База данни"
+    },
+    "templates": {
+        "form": "host_databases",
+        "item": "host_database",
+        "item_edit": "host_database_edit",
+        "item_view": "host_database_view"
+    },
+    "urls": {
+        "base": "/host/databases"
+    },
+    "model": {
+        "model_name": "Database",
+        "user_model": "UserDatabase",
+        "foreign_key": "database_id",
+        "service": "DatabasesService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "name",
+            "code",
+            "active",
+            "database_stack_uuid",
+            "database_group_uuid",
+            "vm_uuid",
+            "database_uuid",
+            "host",
+            "port",
+            "username",
+            "password",
+            "group",
+            "group_name",
+            "replica",
+            "db_type_name",
+            "db_version_name",
+            "channel",
+            "healthy",
+            "auto_checking",
+            "notifications",
+            "health_check_region_uuid",
+            "queue_uuid",
+            "uuid",
+            "source_domain",
+            "cloud_provider_code",
+            "cloud_region_code",
+            "dc_code",
+            "product_group_uuid",
+            "product_uuid",
+            "vpc_uuid",
+            "net0_uuid",
+            "net1_uuid",
+            "installed",
+            "key_pair_uuid",
+            "new_master_uuid"
+        ]
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host"
+        },
+        "lxc_id": {
+            "code": "lxc_id",
+            "title": "Linux Containter",
+            "title_bg": "Линукс контейнер",
+            "type": "select",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "db_type_id": {
+            "code": "db_type_id",
+            "title": "DB Type",
+            "title_bg": "Тип на база данни",
+            "type": "select",
+            "init_function": "loadDbTypeOptions",
+            "init_helper": "host",
+            "dependent_code": "db_version_id",
+            "dependent_function": "loadDbVersionOptions",
+            "dependent_helper": "host"
+        },
+        "db_version_id": {
+            "code": "db_version_id",
+            "title": "DB Version",
+            "title_bg": "Версия на база данни",
+            "type": "dependentselect"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        },
+        "replica": {
+            "code": "replica",
+            "title": "Replica",
+            "title_bg": "Реплика",
+            "type": "group"
+        },
+        "is_replica": {
+            "code": "is_replica",
+            "title": "Is Replica",
+            "title_bg": "Реплика",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "replica",
+            "value": 1
+        },
+        "no_replica": {
+            "code": "no_replica",
+            "title": "No Replica",
+            "title_bg": "Не е реплика",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "replica",
+            "value": 0
+        },
+        "healthy": {
+            "code": "healthy",
+            "title": "Healthy",
+            "title_bg": "Healthy",
+            "type": "group"
+        },
+        "is_healthy": {
+            "code": "is_healthy",
+            "title": "Healthy",
+            "title_bg": "Healthy",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "healthy",
+            "value": 1
+        },
+        "not_healthy": {
+            "code": "not_healthy",
+            "title": "Not Healthy",
+            "title_bg": "Not Healthy",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "healthy",
+            "value": 0
+        },
+        "auto_checking": {
+            "code": "auto_checking",
+            "title": "Auto Checking",
+            "title_bg": "Автоматична проверка",
+            "type": "group"
+        },
+        "auto_checking_on": {
+            "code": "auto_checking_on",
+            "title": "Auto Checking On",
+            "title_bg": "Автоматична проверка включена",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "auto_checking",
+            "value": 1
+        },
+        "auto_checking_off": {
+            "code": "auto_checking_off",
+            "title": "Auto Checking Off",
+            "title_bg": "Автоматична проверка изключена",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "auto_checking",
+            "value": 0
+        },
+        "notifications": {
+            "code": "notifications",
+            "title": "Notifications",
+            "title_bg": "Известия",
+            "type": "group"
+        },
+        "notifications_on": {
+            "code": "notifications_on",
+            "title": "Notifications On",
+            "title_bg": "Известия включени",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "notifications",
+            "value": 1
+        },
+        "notifications_off": {
+            "code": "notifications_off",
+            "title": "Notifications Off",
+            "title_bg": "Известия изключени",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "notifications",
+            "value": 0
+        },
+        "health_check_region_id": {
+            "code": "health_check_region_id",
+            "title": "Health Check Region",
+            "title_bg": "Health Check Регион",
+            "type": "select",
+            "init_function": "loadHealthCheckRegionOptions",
+            "init_helper": "host"
+        },
+        "queue_id": {
+            "code": "queue_id",
+            "title": "Queue",
+            "title_bg": "Опашка",
+            "type": "select",
+            "init_function": "loadQueueOptions",
+            "init_helper": "common"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "relation": "users",
+            "relation_code": "users.id"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "select",
+            "init_function": "loadSourceDomainOptions",
+            "init_helper": "cms"
+        },
+        "installed": {
+            "code": "installed",
+            "title": "Installed",
+            "title_bg": "Инсталирана",
+            "type": "group"
+        },
+        "is_installed": {
+            "code": "is_installed",
+            "title": "Is Installed",
+            "title_bg": "Инсталирана",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "installed",
+            "value": 1
+        },
+        "no_installed": {
+            "code": "no_installed",
+            "title": "Not Installed",
+            "title_bg": "Неинсталирана",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "installed",
+            "value": 0
+        },
+        "database_stack_id": {
+            "code": "database_stack_id",
+            "title": "Database Stack",
+            "title_bg": "Стек от бази данни",
+            "type": "select",
+            "init_function": "loadDatabaseStackOptions",
+            "init_helper": "host",
+            "dependent_code": "database_id",
+            "dependent_function": "loadDatabaseOptions",
+            "dependent_helper": "host"
+        },
+        "database_id": {
+            "code": "database_id",
+            "title": "Master",
+            "title_bg": "Мастър",
+            "type": "dependentselect"
+        },
+        "key_pair_id": {
+            "code": "key_pair_id",
+            "title": "Key Pair",
+            "title_bg": "Двойка ключове",
+            "type": "select",
+            "init_function": "loadSshKeyOptions",
+            "init_helper": "host"
+        },
+        "database_group_id": {
+            "code": "database_group_id",
+            "title": "Група от бази данни",
+            "type": "select",
+            "init_function": "loadDatabaseGroupOptions",
+            "init_helper": "host"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "vm_name": {
+            "code": "vm_name",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vm_id",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host"
+        },
+        "lxc_name": {
+            "code": "lxc_name",
+            "title": "Linux Containter",
+            "title_bg": "Линукс контейнер",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "lxc_id",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "host": {
+            "code": "host",
+            "title": "Host",
+            "title_bg": "Хост",
+            "type": "text"
+        },
+        "database_name": {
+            "code": "database_name",
+            "title": "Master",
+            "title_bg": "Мастър",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "database_id",
+            "init_function": "loadDatabaseOptions",
+            "init_helper": "host",
+            "master_code": "database_stack_id"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        },
+        "group": {
+            "code": "group",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "No group",
+                    "title_bg": "Не група"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Group",
+                    "title_bg": "Група"
+                }
+            }
+        },
+        "group_name": {
+            "code": "group_name",
+            "title": "Group Name",
+            "title_bg": "Име на група",
+            "type": "text"
+        },
+        "replica": {
+            "code": "replica",
+            "title": "Replica",
+            "title_bg": "Реплика",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "No replica",
+                    "title_bg": "Не реплика"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Replica",
+                    "title_bg": "Реплика"
+                }
+            }
+        },
+        "channel": {
+            "code": "channel",
+            "title": "Channel",
+            "title_bg": "Канал",
+            "type": "text"
+        },
+        "group_status": {
+            "code": "group_status",
+            "title": "Group Status",
+            "title_bg": "Статус на група",
+            "type": "readonly"
+        },
+        "replica_status": {
+            "code": "replica_status",
+            "title": "Replica Status",
+            "title_bg": "Статус на реплика",
+            "type": "readonly"
+        },
+        "server_uuid": {
+            "code": "server_uuid",
+            "title": "Server UUID",
+            "title_bg": "UUID на Сървъра",
+            "type": "readonly"
+        },
+        "server_id": {
+            "code": "server_id",
+            "title": "Server ID",
+            "title_bg": "ID на Сървъра",
+            "type": "readonly"
+        },
+        "server_version": {
+            "code": "server_version",
+            "title": "Server Version",
+            "title_bg": "Версия на Сървъра",
+            "type": "readonly"
+        },
+        "db_count": {
+            "code": "db_count",
+            "title": "DB Count",
+            "title_bg": "Брой БД",
+            "type": "readonly"
+        },
+        "gtid_pos": {
+            "code": "gtid_pos",
+            "title": "GTID Position",
+            "title_bg": "GTID позиция",
+            "type": "readonly"
+        },
+        "up_time": {
+            "code": "up_time",
+            "title": "Up Time",
+            "title_bg": "Up Time",
+            "type": "readonly"
+        },
+        "healthy": {
+            "code": "healthy",
+            "title": "Healthy",
+            "title_bg": "Healthy",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Healthy",
+                    "title_bg": "Not Healthy"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Healthy",
+                    "title_bg": "Healthy"
+                }
+            }
+        },
+        "auto_checking": {
+            "code": "auto_checking",
+            "title": "Auto Checking",
+            "title_bg": "Автоматична проверка",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Auto Checking Off",
+                    "title_bg": "Автоматична проверка изключена"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Auto Checking On",
+                    "title_bg": "Автоматична проверка вкллючена"
+                }
+            }
+        },
+        "notifications": {
+            "code": "notifications",
+            "title": "Notifications",
+            "title_bg": "Известия",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Notifications Off",
+                    "title_bg": "Известия изключени"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Notifications On",
+                    "title_bg": "Известия вкллючени"
+                }
+            }
+        },
+        "health_check_region_name": {
+            "code": "health_check_region_name",
+            "title": "Health Check Region",
+            "title_bg": "Health Check Регион",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "health_check_region_id",
+            "init_function": "loadHealthCheckRegionOptions",
+            "init_helper": "host"
+        },
+        "queue_name": {
+            "code": "queue_name",
+            "title": "Queue",
+            "title_bg": "Опашка",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "queue_id",
+            "init_function": "loadQueueOptions",
+            "init_helper": "common"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "text"
+        },
+        "installed": {
+            "code": "installed",
+            "title": "Installed",
+            "title_bg": "Инсталирана",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Installed",
+                    "title_bg": "Неинсталирана"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Installed",
+                    "title_bg": "Инсталирана"
+                }
+            }
+        },
+        "database_group_name": {
+            "code": "database_group_name",
+            "title": "Database Group",
+            "title_bg": "Група от бази данни",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "database_group_id",
+            "init_function": "loadDatabaseGroupOptions",
+            "init_helper": "host"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text",
+            "validation": "required"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text",
+            "validation": "required"
+        },
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host",
+            "default_code": "vm_id"
+        },
+        "lxc_id": {
+            "code": "lxc_id",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "select",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host",
+            "default_code": "lxc_id"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "host": {
+            "code": "host",
+            "title": "Host",
+            "title_bg": "Хост",
+            "type": "text"
+        },
+        "port": {
+            "code": "port",
+            "title": "Port",
+            "title_bg": "Порт",
+            "type": "text"
+        },
+        "username": {
+            "code": "username",
+            "title": "Username",
+            "title_bg": "Потребител",
+            "type": "text"
+        },
+        "password": {
+            "code": "password",
+            "title": "Password",
+            "title_bg": "Парола",
+            "type": "text"
+        },
+        "db_type_id": {
+            "code": "db_type_id",
+            "title": "DB Type",
+            "title_bg": "Тип на база данни",
+            "type": "select",
+            "init_function": "loadDbTypeOptions",
+            "init_helper": "host",
+            "dependent_code": "db_version_id",
+            "dependent_function": "loadDbVersionOptions",
+            "dependent_helper": "host",
+            "default_code": "db_type_id",
+            "dependent_default_code": "db_version_id"
+        },
+        "db_version_id": {
+            "code": "db_version_id",
+            "title": "DB Version",
+            "title_bg": "Версия на база данни",
+            "type": "dependentselect",
+            "validation": "required"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        },
+        "group": {
+            "code": "group",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "checkbox"
+        },
+        "group_name": {
+            "code": "group_name",
+            "title": "Group Name",
+            "title_bg": "Име на група",
+            "type": "text"
+        },
+        "replica": {
+            "code": "replica",
+            "title": "Replica",
+            "title_bg": "Реплика",
+            "type": "checkbox"
+        },
+        "channel": {
+            "code": "channel",
+            "title": "Channel",
+            "title_bg": "Канал",
+            "type": "text"
+        },
+        "auto_checking": {
+            "code": "auto_checking",
+            "title": "Auto Checking",
+            "title_bg": "Автоматична проверка",
+            "type": "checkbox"
+        },
+        "notifications": {
+            "code": "notifications",
+            "title": "Notifications",
+            "title_bg": "Известия",
+            "type": "checkbox"
+        },
+        "health_check_region_id": {
+            "code": "health_check_region_id",
+            "title": "Health Check Region",
+            "title_bg": "Health Check Регион",
+            "type": "select",
+            "init_function": "loadHealthCheckRegionOptions",
+            "init_helper": "host",
+            "default_code": "health_check_region_id"
+        },
+        "queue_id": {
+            "code": "queue_id",
+            "title": "Queue",
+            "title_bg": "Опашка",
+            "type": "select",
+            "init_function": "loadQueueOptions",
+            "init_helper": "common",
+            "default_code": "queue_id"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "text"
+        },
+        "cloud_provider_id": {
+            "code": "cloud_provider_id",
+            "title": "Cloud Provider",
+            "title_bg": "Доставчик на облачни услуги",
+            "type": "select",
+            "init_function": "loadCloudProviderOptions",
+            "init_helper": "host",
+            "dependent_code": "cloud_region_id",
+            "dependent_function": "loadCloudRegionOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "dc_id",
+            "dependent_function2": "loadDcOptions",
+            "dependent_helper2": "host",
+            "default_code": "cloud_provider_id",
+            "dependent_default_code": "cloud_region_id",
+            "dependent_default_code2": "dc_id"
+        },
+        "cloud_region_id": {
+            "code": "cloud_region_id",
+            "title": "Cloud Region",
+            "title_bg": "Регион на облачни услуги",
+            "type": "dependentselect",
+            "init_function": "loadCloudRegionOptions",
+            "init_helper": "host",
+            "dependent_code": "dc_id",
+            "dependent_function": "loadDcOptions",
+            "dependent_helper": "host"
+        },
+        "dc_id": {
+            "code": "dc_id",
+            "title": "Data Center",
+            "title_bg": "Дейта център",
+            "type": "dependentselect",
+            "validation": "required"
+        },
+        "product_group_id": {
+            "code": "product_group_id",
+            "title": "Product Group",
+            "title_bg": "Група артикули",
+            "type": "select",
+            "init_function": "loadProductGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "product_id",
+            "dependent_function": "loadProductOptions",
+            "dependent_helper": "sell",
+            "default_code": "product_group_id",
+            "dependent_default_code": "product_id"
+        },
+        "product_id": {
+            "code": "product_id",
+            "title": "Product",
+            "title_bg": "Артикул",
+            "type": "dependentselect",
+            "validation": "required"
+        },
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "dependent_code": "net0_id",
+            "dependent_function": "loadNetOptions",
+            "dependent_helper": "host",
+            "dependent_code_2": "net1_id",
+            "dependent_function_2": "loadNetOptions",
+            "dependent_helper_2": "host",
+            "default_code": "vpc_id",
+            "dependent_default_code": "net0_id",
+            "dependent_default_code_2": "net1_id",
+            "model": "Vpc",
+            "permission": "read"
+        },
+        "net0_id": {
+            "code": "net0_id",
+            "title": "net0 Interface",
+            "title_bg": "Интерфейс net0",
+            "type": "dependentselect",
+            "validation": "required",
+            "model": "ClientNet,Net",
+            "permission": "read"
+        },
+        "net1_id": {
+            "code": "net1_id",
+            "title": "net1 Interface",
+            "title_bg": "Интерфейс net1",
+            "type": "dependentselect",
+            "model": "ClientNet,Net",
+            "permission": "read"
+        },
+        "installed": {
+            "code": "installed",
+            "title": "Installed",
+            "title_bg": "Инсталирана",
+            "type": "checkbox"
+        },
+        "database_stack_id": {
+            "code": "database_stack_id",
+            "title": "Database Stack",
+            "title_bg": "Стек от бази данни",
+            "type": "select",
+            "init_function": "loadDatabaseStackOptions",
+            "init_helper": "host",
+            "dependent_code": "database_id",
+            "dependent_function": "loadDatabaseOptions",
+            "dependent_helper": "host",
+            "dependent_code_2": "new_master_id",
+            "dependent_function_2": "loadDatabaseOptions",
+            "dependent_helper_2": "host",
+            "default_code": "database_stack_id",
+            "dependent_default_code": "database_id",
+            "model": "DatabaseStack",
+            "permission": "read"
+        },
+        "database_id": {
+            "code": "database_id",
+            "title": "Master",
+            "title_bg": "Мастър",
+            "type": "dependentselect",
+            "model": "ClientDatabase,Database",
+            "permission": "read"
+        },
+        "database_group_id": {
+            "code": "database_group_id",
+            "title": "Група от бази данни",
+            "type": "select",
+            "init_function": "loadDatabaseGroupOptions",
+            "init_helper": "host"
+        },
+        "key_pair_id": {
+            "code": "key_pair_id",
+            "title": "Key Pair",
+            "title_bg": "Двойка ключове",
+            "type": "select",
+            "init_function": "loadSshKeyOptions",
+            "init_helper": "host",
+            "default_code": "key_pair_id",
+            "model": "SshKey",
+            "permission": "read"
+        },
+        "new_master_id": {
+            "code": "new_master_id",
+            "title": "New Master",
+            "title_bg": "Нов мастър",
+            "type": "dependentselect",
+            "model": "ClientDatabase,Database",
+            "permission": "read"
+        }
+    },
+    "view_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "vm_name": {
+            "code": "vm_name",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "text"
+        },
+        "host": {
+            "code": "host",
+            "title": "Host",
+            "title_bg": "Хост",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивна"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активна"
+                }
+            }
+        },
+        "healthy": {
+            "code": "healthy",
+            "title": "Healthy",
+            "title_bg": "Healthy",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Healthy",
+                    "title_bg": "Not Healthy"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Healthy",
+                    "title_bg": "Healthy"
+                }
+            }
+        },
+        "installed": {
+            "code": "installed",
+            "title": "Installed",
+            "title_bg": "Инсталирана",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Installed",
+                    "title_bg": "Неинсталирана"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Installed",
+                    "title_bg": "Инсталирана"
+                }
+            }
+        },
+        "database_group_name": {
+            "code": "database_group_name",
+            "title": "Database Group",
+            "title_bg": "Група от бази данни",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "database_group_id",
+            "init_function": "loadDatabaseGroupOptions",
+            "init_helper": "host"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        },
+        "new_master_name": {
+            "code": "new_master_name",
+            "title": "New Master",
+            "title_bg": "Нов мастър",
+            "type": "text"
+        }
+    },
+    "actions": {
+        "params-form": {
+            "code": "params-form",
+            "title": "Params",
+            "title_bg": "Параметри",
+            "type": "form",
+            "form_code": "host_database_params",
+            "filter_fields": [
+                {
+                    "code": "database_id",
+                    "source_code": "id",
+                    "type": "select"
+                }
+            ]
+        },
+        "vars-form": {
+            "code": "vars-form",
+            "title": "Variables",
+            "title_bg": "Променливи",
+            "type": "form",
+            "form_code": "host_database_vars",
+            "filter_fields": [
+                {
+                    "code": "database_id",
+                    "source_code": "id",
+                    "type": "select"
+                }
+            ]
+        },
+        "install_db": {
+            "code": "install_db",
+            "title": "Install DB",
+            "title_bg": "Инсталира БД",
+            "type": "api",
+            "api_function": "start_install_db"
+        },
+        "delete_db": {
+            "code": "delete_db",
+            "title": "Delete DB",
+            "title_bg": "Изтрива БД",
+            "type": "confirm_api",
+            "confirm_string": "delete",
+            "api_function": "start_delete_db"
+        },
+        "apply_new_master": {
+            "code": "apply_new_master",
+            "title": "Apply New Master",
+            "title_bg": "Приложи нов мастър",
+            "type": "confirm_api",
+            "confirm_string": "apply",
+            "api_function": "start_apply_new_master"
+        },
+        "add_to_master_group": {
+            "code": "add_to_master_group",
+            "title": "Add to Master Group",
+            "title_bg": "Добави към групата на мастъра",
+            "type": "confirm_api",
+            "confirm_string": "add",
+            "api_function": "start_add_to_master_group"
+        },
+        "remove_from_group": {
+            "code": "remove_from_group",
+            "title": "Remove from Group",
+            "title_bg": "Извади от групата",
+            "type": "confirm_api",
+            "confirm_string": "remove",
+            "api_function": "start_remove_from_group"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "host": {
+            "code": "host",
+            "default_value": "",
+            "required": false
+        },
+        "port": {
+            "code": "port",
+            "default_value": "",
+            "required": false
+        },
+        "username": {
+            "code": "username",
+            "default_value": "",
+            "required": false
+        },
+        "password": {
+            "code": "password",
+            "default_value": "",
+            "required": false
+        },
+        "database_stack_id": {
+            "code": "database_stack_id",
+            "default_code": "database_stack_id",
+            "default_title": "Database Stack",
+            "default_title_bg": "Стек от бази данни",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        },
+        "group": {
+            "code": "group",
+            "default_value": 0,
+            "required": false
+        },
+        "replica": {
+            "code": "replica",
+            "default_value": 0,
+            "required": false
+        },
+        "channel": {
+            "code": "channel",
+            "default_value": "",
+            "required": false
+        },
+        "healthy": {
+            "code": "healthy",
+            "default_value": 0,
+            "required": false
+        },
+        "auto_checking": {
+            "code": "auto_checking",
+            "default_value": 0,
+            "required": false
+        },
+        "notifications": {
+            "code": "notifications",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name",
+    "poll": 0
+}

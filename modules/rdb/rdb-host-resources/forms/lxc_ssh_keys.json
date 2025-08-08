@@ -1,0 +1,117 @@
+{
+    "form": {
+        "code": "host_lxc_ssh_keys",
+        "title": "LXC SSH Keys",
+        "title_bg": "LXC SSH ключове"
+    },
+    "item": {
+        "code": "host_lxc_ssh_key",
+        "title": "LXC SSH Key",
+        "title_bg": "LXC SSH ключ"
+    },
+    "templates": {
+        "form": "host_lxc_ssh_keys",
+        "item": "host_lxc_ssh_key",
+        "item_edit": "host_lxc_ssh_key_edit"
+    }, 
+    "urls": {
+        "base": "/host/lxc_ssh_keys"
+    },
+    "model": {
+        "model_name": "LxcSshKey",
+        "user_model": "UserLxcSshKey",
+        "foreign_key": "lxc_ssh_key_id",
+        "service": "LxcSshKeysService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "lxc_uuid",
+            "ssh_key_uuid",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "lxc_id": {
+            "code": "lxc_id",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "select",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host"
+        },
+        "ssh_key_id": {
+            "code": "ssh_key_id",
+            "title": "SSH Key",
+            "title_bg": "SSH ключ",
+            "type": "select",
+            "init_function": "loadSshKeyOptions",
+            "init_helper": "host"
+        }
+    },
+    "list_fields": {
+        "lxc_name": {
+            "code": "lxc_name",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "lxc_id",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host"
+        },
+        "ssh_key_name": {
+            "code": "ssh_key_name",
+            "title": "SSH Key",
+            "title_bg": "SSH ключ",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "ssh_key_id",
+            "init_function": "loadSshKeyOptions",
+            "init_helper": "host"
+        }
+    },
+    "edit_fields": {
+        "lxc_id": {
+            "code": "lxc_id",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "select",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host",
+            "default_code": "lxc_id",
+            "model": "ClientLxc,Lxc",
+            "permission": "update"
+        },
+        "ssh_key_id": {
+            "code": "ssh_key_id",
+            "title": "SSH Key",
+            "title_bg": "SSH ключ",
+            "type": "select",
+            "init_function": "loadSshKeyOptions",
+            "init_helper": "host",
+            "default_code": "ssh_key_id",
+            "model": "SshKey",
+            "permission": "read"
+        }
+    },
+    "quick_fields": {
+        "lxc_id": {
+            "code": "lxc_id",
+            "default_code": "lxc_id",
+            "default_title": "Linux Container",
+            "default_title_bg": "Линукс контейнер",
+            "required": true
+        },
+        "ssh_key_id": {
+            "code": "ssh_key_id",
+            "default_code": "ssh_key_id",
+            "default_title": "SSH Key",
+            "default_title_bg": "SSH ключ",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

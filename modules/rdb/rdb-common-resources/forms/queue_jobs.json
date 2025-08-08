@@ -1,0 +1,390 @@
+{
+    "form": {
+        "code": "common_queue_jobs",
+        "title": "Queue Jobs",
+        "title_bg": "Задачи на опашката"
+    },
+    "item": {
+        "code": "common_queue_job",
+        "title": "Queue Job",
+        "title_bg": "Задаза на опашката"
+    },
+    "templates": {
+        "form": "common_queue_jobs",
+        "item": "common_queue_job",
+        "item_edit": "common_queue_job_edit",
+        "item_view": "common_queue_job_view"
+    },
+    "urls": {
+        "base": "/common/queue_jobs"
+    },
+    "filter_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "service_name": {
+            "code": "service_name",
+            "title": "Service Name",
+            "title_bg": "Име на услуга",
+            "type": "text"
+        },
+        "method_name": {
+            "code": "method_name",
+            "title": "Method Name",
+            "title_bg": "Име на метод",
+            "type": "text"
+        },
+        "queue_slot_id": {
+            "code": "queue_slot_id",
+            "title": "Queue Slot",
+            "title_bg": "Слот на опашката",
+            "type": "select",
+            "init_function": "loadQueueSlotOptions",
+            "init_helper": "common"
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        },
+        "status": {
+            "code": "status",
+            "title": "Status",
+            "title_bg": "Статус",
+            "type": "text"
+        },
+        "run_time": {
+            "code": "run_time",
+            "title": "Run Time",
+            "title_bg": "Време за изпълнение",
+            "type": "text"
+        },
+        "completed": {
+            "code": "completed",
+            "title": "Completed",
+            "title_bg": "Завършена",
+            "type": "group"
+        },
+        "is_completed": {
+            "code": "is_completed",
+            "title": "Is Competed",
+            "title_bg": "Завършена",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "completed",
+            "value": 1
+        },
+        "no_completed": {
+            "code": "no_completed",
+            "title": "No Completed",
+            "title_bg": "Незавършена",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "completed",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "service_name": {
+            "code": "service_name",
+            "title": "Service Name",
+            "title_bg": "Име на услуга",
+            "type": "text"
+        },
+        "method_name": {
+            "code": "method_name",
+            "title": "Method Name",
+            "title_bg": "Име на метод",
+            "type": "text"
+        },
+        "queue_slot_name": {
+            "code": "queue_slot_name",
+            "title": "Queue Slot",
+            "title_bg": "Слот на опашката",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "queue_slot_id",
+            "init_function": "loadQueueSlotOptions",
+            "init_helper": "common"
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        },
+        "status": {
+            "code": "status",
+            "title": "Status",
+            "title_bg": "Статус",
+            "type": "text"
+        },
+        "run_time": {
+            "code": "run_time",
+            "title": "Run Time",
+            "title_bg": "Време за изпълнение",
+            "type": "text"
+        },
+        "completed": {
+            "code": "completed",
+            "title": "Completed",
+            "title_bg": "Завършена",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Completed",
+                    "title_bg": "Незавършена"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Completed",
+                    "title_bg": "Завършена"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "service_name": {
+            "code": "service_name",
+            "title": "Service Name",
+            "title_bg": "Име на услуга",
+            "type": "text"
+        },
+        "method_name": {
+            "code": "method_name",
+            "title": "Method Name",
+            "title_bg": "Име на метод",
+            "type": "text"
+        },
+        "params": {
+            "code": "params",
+            "title": "Params",
+            "title_bg": "Параметри",
+            "type": "object"
+        },
+        "queue_slot_id": {
+            "code": "queue_slot_id",
+            "title": "Queue Slot",
+            "title_bg": "Слот на опашката",
+            "type": "select",
+            "init_function": "loadQueueSlotOptions",
+            "init_helper": "common",
+            "default_code": "queue_slot_id"
+        },
+        "result": {
+            "code": "result",
+            "title": "Result",
+            "title_bg": "Резултат",
+            "type": "object"
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        },
+        "status": {
+            "code": "status",
+            "title": "Status",
+            "title_bg": "Статус",
+            "type": "text"
+        },
+        "completed": {
+            "code": "completed",
+            "title": "Completed",
+            "title_bg": "Завършен",
+            "type": "checkbox"
+        }
+    },
+    "view_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "text"
+        },
+        "service_name": {
+            "code": "service_name",
+            "title": "Service Name",
+            "title_bg": "Име на услуга",
+            "type": "text"
+        },
+        "method_name": {
+            "code": "method_name",
+            "title": "Method Name",
+            "title_bg": "Име на метод",
+            "type": "text"
+        },
+        "queue_slot_name": {
+            "code": "queue_slot_name",
+            "title": "Queue Slot",
+            "title_bg": "Слот на опашката",
+            "type": "text"
+        },
+        "params": {
+            "code": "params",
+            "title": "Params",
+            "title_bg": "Параметри",
+            "type": "object"
+        },
+        "result": {
+            "code": "result",
+            "title": "Result",
+            "title_bg": "Резултат",
+            "type": "object"
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        },
+        "status": {
+            "code": "status",
+            "title": "Status",
+            "title_bg": "Статус",
+            "type": "text"
+        },
+        "run_time": {
+            "code": "run_time",
+            "title": "Run Time",
+            "title_bg": "Време за изпълнение",
+            "type": "text"
+        },
+        "pm_node_name": {
+            "code": "pm_node_name",
+            "title": "Proxmox Node",
+            "title_bg": "Proxmox node",
+            "type": "text"
+        },
+        "pm_upid": {
+            "code": "pm_upid",
+            "title": "Proxmox UPID",
+            "title_bg": "Proxmox UPID",
+            "type": "text"
+        },
+        "completed": {
+            "code": "completed",
+            "title": "Completed",
+            "title_bg": "Завършена",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Completed",
+                    "title_bg": "Незавършена"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Completed",
+                    "title_bg": "Завършена"
+                }
+            }
+        }
+    },
+    "actions": {
+        "execute": {
+            "code": "execute",
+            "title": "Execute",
+            "title_bg": "Изпълни",
+            "type": "api",
+            "api_function": "start_execute"
+        }
+    },
+    "quick_fields": {
+        "service_name": {
+            "code": "service_name",
+            "default_value": "",
+            "required": false
+        },
+        "method_name": {
+            "code": "method_name",
+            "default_value": "",
+            "required": false
+        },
+        "queue_slot_id": {
+            "code": "queue_slot_id",
+            "default_code": "queue_slot_id",
+            "default_title": "Queue Slot",
+            "default_title_bg": "Слот на опашката",
+            "required": true
+        },
+        "params": {
+            "code": "params",
+            "default_value": "",
+            "required": false
+        },
+        "result": {
+            "code": "result",
+            "default_value": "",
+            "required": false
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "default_value": "",
+            "required": false
+        },
+        "created_at": {
+            "code": "created_at",
+            "default_value": "",
+            "required": false
+        },
+        "status": {
+            "code": "status",
+            "default_value": "",
+            "required": false
+        },
+        "run_time": {
+            "code": "run_time",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "created_at",
+    "order_direction": "desc"
+}

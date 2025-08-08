@@ -1,0 +1,159 @@
+{
+    "form": {
+        "code": "common_menu_items",
+        "title": "Menu Items",
+        "title_bg": "Точки от менюто"
+    },
+    "item": {
+        "code": "common_menu_items",
+        "title": "Menu Item",
+        "title_bg": "Точка от менюто"
+    },
+    "templates": {
+        "form": "common_menu_items",
+        "item": "common_menu_item",
+        "item_edit": "common_menu_item_edit"
+    }, 
+    "urls": {
+        "base": "/common/menu_items"
+    },
+    "filter_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "name": {
+            "code": "name",
+            "title": "Title",
+            "title_bg": "Заглавие",
+            "type": "text"
+        },
+        "url": {
+            "code": "url",
+            "title": "URL",
+            "type": "text"
+        },
+        "master_id": {
+            "code": "master_id",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "select",
+            "init_function": "loadMenuGroupOptions",
+            "init_helper": "common"
+        }    
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "name": {
+            "code": "name",
+            "title": "Title",
+            "title_bg": "Заглавие",
+            "type": "text"
+        },
+        "url": {
+            "code": "url",
+            "title": "URL",
+            "type": "text"
+        },
+        "master_name": {
+            "code": "master_name",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "master_id",
+            "init_function": "loadMenuGroupOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "name": {
+            "code": "name",
+            "title": "Title",
+            "title_bg": "Заглавие",
+            "type": "text"
+        },
+        "url": {
+            "code": "url",
+            "title": "URL",
+            "type": "text"
+        },
+        "master_id": {
+            "code": "master_id",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "select",
+            "init_function": "loadMenuGroupOptions",
+            "init_helper": "common",
+            "default_code": "master_id"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "checkbox"
+        },
+        "create": {
+            "code": "create",
+            "title": "Create",
+            "title_bg": "Създаване",
+            "type": "checkbox"
+        },
+        "read": {
+            "code": "read",
+            "title": "Read",
+            "title_bg": "Четене",
+            "type": "checkbox"
+        },
+        "update": {
+            "code": "update",
+            "title": "Update",
+            "title_bg": "Промяна",
+            "type": "checkbox"
+        },
+        "delete": {
+            "code": "delete",
+            "title": "Delete",
+            "title_bg": "Изтриване",
+            "type": "checkbox"
+        },
+        "show": {
+            "code": "show",
+            "title": "Show",
+            "title_bg": "Показване",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "url": {
+            "code": "url",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

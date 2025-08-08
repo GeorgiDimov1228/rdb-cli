@@ -1,0 +1,5 @@
+#!/bin/bash
+
+qm set {vmid} --memory {memory} --cores {cores} --sockets {sockets}
+qm resize {vmid} scsi0 {disk0_size}G
+qm reboot {vmid}

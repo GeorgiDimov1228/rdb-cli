@@ -1,0 +1,12 @@
+#!/bin/bash
+
+subnet={subnet_start}
+subnet_step={subnet_step}
+
+for i in {{vlan_start}..{vlan_end}}
+do
+  pvesh create /nodes/{pm_node}/network -iface "vlan$i" -type vlan -vlan-id "$i" -vlan-raw-device {vlan_raw_device} -autostart 1
+  #pvesh create /nodes/{pm_node}/network -iface "vmbr$i" -type bridge -bridge_ports "vlan$i" -address "10.{vlan_group}.$((subnet + subnet_step - 1)).{number}" -netmask 255.255.255.0 -autostart 1
+  pvesh create /nodes/{pm_node}/network -iface "vmbr$i" -type bridge -bridge_ports "vlan$i" -autostart 1
+  subnet=$((subnet + subnet_step))
+done

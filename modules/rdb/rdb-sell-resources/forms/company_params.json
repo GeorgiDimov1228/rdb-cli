@@ -1,0 +1,121 @@
+{
+    "form": {
+        "code": "sell_company_params",
+        "title": "Company Params",
+        "title_bg": "Параметри на фирми"
+    },
+    "item": {
+        "code": "sell_company_param",
+        "title": "Company Param",
+        "title_bg": "Параметри на фирма"
+    },
+    "templates": {
+        "form": "sell_company_params",
+        "item": "sell_company_param",
+        "item_edit": "sell_company_param_edit"
+    }, 
+    "urls": {
+        "base": "/sell/company_params"
+    },
+    "filter_fields": {
+        "company_group_id": {
+            "code": "company_group_id",
+            "title": "Company Group",
+            "title_bg": "Група фирми",
+            "type": "select",
+            "init_function": "loadCompanyGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "company_id",
+            "dependent_function": "loadCompanyOptions",
+            "dependent_helper": "sell",
+            "relation": "company",
+            "relation_code": "group_id"
+        },
+        "company_id": {
+            "code": "company_id",
+            "title": "Company",
+            "title_bg": "Фирма",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "company_group_id": {
+            "code": "company_group_id",
+            "title": "Company Group",
+            "title_bg": "Група фирми",
+            "type": "select",
+            "init_function": "loadCompanyGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "company_id",
+            "dependent_function": "loadCompanyOptions",
+            "dependent_helper": "sell",
+            "default_code": "company_group_id",
+            "dependent_default_code": "company_id"
+        },
+        "company_id": {
+            "code": "company_id",
+            "title": "Company",
+            "title_bg": "Фирма",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "company_id": {
+            "code": "company_id",
+            "default_code": "company_id",
+            "default_title": "Company",
+            "default_title_bg": "Фирма",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

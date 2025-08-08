@@ -1,0 +1,98 @@
+{
+    "form": {
+        "code": "common_user_predecessors",
+        "title": "Users Predecessors",
+        "title_bg": "Предшественици на потребители"
+    },
+    "item": {
+        "code": "common_user_predecessor",
+        "title": "User Predecessors",
+        "title_bg": "предшественици нс потребител"
+    },
+    "templates": {
+        "form": "common_user_predecessors",
+        "item": "common_user_predecessor",
+        "item_edit": "common_user_predecessor_edit"
+    }, 
+    "urls": {
+        "base": "/common/user_predecessors"
+    },
+    "filter_fields": {
+        "predecessor_id": {
+            "code": "predecessor_id",
+            "title": "Predecessor",
+            "title_bg": "Предшественик",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "predecessor_name": {
+            "code": "predecessor_name",
+            "title": "Predecessor",
+            "title_bg": "Предшественик",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "predecessor_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "predecessor_id": {
+            "code": "predecessor_id",
+            "title": "Predecessor",
+            "title_bg": "Предшественик",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "predecessor_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        }
+    },
+    "quick_fields": {
+        "predecesso_id": {
+            "code": "predecessor_id",
+            "default_code": "predecessor_id",
+            "default_title": "Predecessor",
+            "default_title_bg": "Предшественик",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

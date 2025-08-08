@@ -1,0 +1,155 @@
+{
+    "form": {
+        "code": "host_export_vpcs",
+        "title": "Export VPC",
+        "title_bg": "VPC за експорт"
+    },
+    "item": {
+        "code": "export_vpc",
+        "title": "Export VPC",
+        "title_bg": "VPC за експорт"
+    },
+    "templates": {
+        "form": "host_export_vpcs",
+        "item": "host_export_vpc",
+        "item_edit": "host_export_vpc_edit"
+    }, 
+    "urls": {
+        "base": "/host/export_vpcs"
+    },
+    "filter_fields": {
+        "export_site_id": {
+            "code": "export_site_id",
+            "title": "Site",
+            "title_bg": "Сайт",
+            "type": "select",
+            "init_function": "loadExportSiteOptions",
+            "init_helper": "cms"
+        },
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "export_site_domain": {
+            "code": "export_site_domain",
+            "title": "Domain",
+            "title_bg": "Домейн",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "export_site_id",
+            "init_function": "loadExportSiteOptions",
+            "init_helper": "cms"
+        },
+        "vpc_name": {
+            "code": "vpc_name",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vpc_id",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "export_site_id": {
+            "code": "export_site_id",
+            "title": "Site",
+            "title_bg": "Сайт",
+            "type": "select",
+            "init_function": "loadExportSiteOptions",
+            "init_helper": "cms",
+            "default_code": "export_site_id"
+        },
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "default_code": "vpc_id"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "export_site_id": {
+            "code": "export_site_id",
+            "default_code": "export_site_id",
+            "default_title": "Site",
+            "default_title_bg": "Сайт",
+            "required": false
+        },
+        "vpc_id": {
+            "code": "vpc_id",
+            "default_code": "vpc_id",
+            "default_title": "VPC",
+            "default_title_bg": "VPC",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

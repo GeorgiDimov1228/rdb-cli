@@ -1,0 +1,119 @@
+{
+    "form": {
+        "code": "sell_sales_orders",
+        "title": "Sales Orders",
+        "title_bg": "Поръчки за продажба"
+    },
+    "item": {
+        "code": "sell_sales_order",
+        "title": "Sales Order",
+        "title_bg": "Поръчка за продажба"
+    },
+    "templates": {
+        "form": "sell_sales_orders",
+        "item": "sell_sales_order",
+        "item_edit": "sell_sales_order_edit",
+        "item_view": "sell_sales_order_view"
+    }, 
+    "urls": {
+        "base": "/sell/sales_orders"
+    },
+    "filter_fields": {
+        "order_num": {
+            "code": "order_num",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "order_date": {
+            "code": "order_date",
+            "title": "Date",
+            "title_bg": "Дата",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "order_num": {
+            "code": "order_num",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "order_date": {
+            "code": "order_date",
+            "title": "Date",
+            "title_bg": "Дата",
+            "type": "text"
+        },
+        "partner_name": {
+            "code": "partner_name",
+            "title": "Partner",
+            "title_bg": "Партньор",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "partner_id",
+            "init_function": "loadPartnerOptions",
+            "init_helper": "sell",
+            "master_code": "partner_group_id"
+        }
+    },
+    "edit_fields": {
+        "order_num": {
+            "code": "order_num",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "order_date": {
+            "code": "order_date",
+            "title": "Date",
+            "title_bg": "Дата",
+            "type": "text"
+        },
+        "partner_id": {
+            "code": "partner_id",
+            "title": "Partner",
+            "title_bg": "Партньор",
+            "type": "search",
+            "relation": "partner",
+            "form_code": "sell_partners"
+        },
+        "order_items": {
+            "code": "order_items",
+            "title": "Items",
+            "title_bg": "Артикули",
+            "type": "items",
+            "form_code": "sell_sales_order_items"
+        }
+    },
+    "view_fields": {
+        "order_num": {
+            "code": "order_num",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "order_date": {
+            "code": "order_date",
+            "title": "Date",
+            "title_bg": "Дата",
+            "type": "text"
+        }
+    },
+    "actions": [
+    ],
+    "quick_fields": {
+        "order_num": {
+            "code": "order_num",
+            "default_value": "",
+            "required": false
+        },
+        "order_date": {
+            "code": "order_date",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

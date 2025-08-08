@@ -1,0 +1,260 @@
+{
+    "form": {
+        "code": "sell_subscriptions",
+        "title": "Subscriptions",
+        "title_bg": "Абонаменти"
+    },
+    "item": {
+        "code": "sell_subscription",
+        "title": "Subscription",
+        "title_bg": "Абонамент"
+    },
+    "templates": {
+        "form": "sell_subscriptions",
+        "item": "sell_subscription",
+        "item_edit": "sell_subscription_edit"
+    }, 
+    "urls": {
+        "base": "/sell/subscriptions"
+    },
+    "filter_fields": {
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "product_group_id": {
+            "code": "product_group_id",
+            "title": "Product Group",
+            "title_bg": "Група продукти",
+            "type": "select",
+            "init_function": "loadProductGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "product_id",
+            "dependent_function": "loadProductOptions",
+            "dependent_helper": "sell"
+        },
+        "product_id": {
+            "code": "product_id",
+            "title": "Product",
+            "title_bg": "Продукт",
+            "type": "dependentselect"
+        },
+        "description": {
+            "code": "description",
+            "title": "Description",
+            "title_bg": "Описание",
+            "type": "text"
+        },
+        "start_date": {
+            "code": "start_date",
+            "title": "Start Date",
+            "title_bg": "Начална дата",
+            "type": "text"
+        },
+        "end_date": {
+            "code": "end_date",
+            "title": "End Date",
+            "title_bg": "Крайна дата",
+            "type": "text"
+        },
+        "billing_period": {
+            "code": "billing_period",
+            "title": "Billing Period",
+            "title_bg": "Период за таксуване",
+            "type": "select",
+            "init_function": "loadBillingPeriodOptions",
+            "init_helper": "sell",
+            "force_null": 1
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "description": {
+            "code": "description",
+            "title": "Description",
+            "title_bg": "Описание",
+            "type": "text"
+        },
+        "start_date": {
+            "code": "start_date",
+            "title": "Start Date",
+            "title_bg": "Начална дата",
+            "type": "text"
+        },
+        "end_date": {
+            "code": "end_date",
+            "title": "end Date",
+            "title_bg": "Крайна дата",
+            "type": "text"
+        },
+        "billing_period": {
+            "code": "billing_period",
+            "title": "billing Period",
+            "title_bg": "Период за таксуване",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active", 
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "product_group_id": {
+            "code": "product_group_id",
+            "title": "Product Group",
+            "title_bg": "Група продукти",
+            "type": "select",
+            "init_function": "loadProductGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "product_id",
+            "dependent_function": "loadProductOptions",
+            "dependent_helper": "sell",
+            "default_code": "product_group_id"
+        },
+        "product_id": {
+            "code": "product_id",
+            "title": "Product",
+            "title_bg": "Продукт",
+            "type": "dependentselect",
+            "default_code": "product_id"
+        },
+        "description": {
+            "code": "description",
+            "title": "Description",
+            "title_bg": "Описание",
+            "type": "text"
+        },
+        "start_date": {
+            "code": "start_date",
+            "title": "Start Date",
+            "title_bg": "Начална дата",
+            "type": "text"
+        },
+        "end_date": {
+            "code": "end_date",
+            "title": "End Date",
+            "title_bg": "Крайна дата",
+            "type": "text"
+        },
+        "billing_period": {
+            "code": "billing_period",
+            "title": "Billing Period",
+            "title_bg": "Период за таксуване",
+            "type": "select",
+            "init_function": "loadBillingPeriodOptions",
+            "init_helper": "sell",
+            "default_code": "biling_period",
+            "force_null": 1
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "product_group_id": {
+            "code": "product_group_id",
+            "default_code": "product_group_id",
+            "default_title": "Product Group",
+            "default_title_bg": "Група продукти",
+            "required": true
+        },
+        "product_id": {
+            "code": "product_id",
+            "default_code": "product_id",
+            "default_title": "Product",
+            "default_title_bg": "Продукт",
+            "required": true
+        },
+        "description": {
+            "code": "description",
+            "default_value": "",
+            "required": false
+        },
+        "start_date": {
+            "code": "start_date",
+            "default_value": "",
+            "required": false
+        },
+        "end_date": {
+            "code": "start_date",
+            "default_value": "",
+            "required": false
+        },
+        "billing_period": {
+            "code": "billing_period",
+            "default_value": 0,
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

@@ -1,0 +1,132 @@
+{
+    "form": {
+        "code": "common_user_api_tokens",
+        "title": "API Tokens Users",
+        "title_bg": "Потребители на API токени"
+    },
+    "item": {
+        "code": "common_user_api_token",
+        "title": "API Token User",
+        "title_bg": "Потребител на API токен"
+    },
+    "templates": {
+        "form": "common_user_api_tokens",
+        "item": "common_user_api_token",
+        "item_edit": "common_user_api_token_edit"
+    }, 
+    "urls": {
+        "base": "/common/user_api_tokens"
+    },
+    "filter_fields": {
+        "api_token_id": {
+            "code": "api_token_id",
+            "title": "API Token",
+            "title_bg": "API токен",
+            "type": "select",
+            "init_function": "loadApiTokenOptions",
+            "init_helper": "common"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "api_token_name": {
+            "code": "api_token_name",
+            "title": "API Token",
+            "title_bg": "API токен",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "api_token_id",
+            "init_function": "loadApiTokenOptions",
+            "init_helper": "common"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_name": {
+            "code": "role_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "api_token_id": {
+            "code": "api_token_id",
+            "title": "API Token",
+            "title_bg": "API токен",
+            "type": "select",
+            "init_function": "loadApiTokenOptions",
+            "init_helper": "common",
+            "default_code": "api_token_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "api_token_id": {
+            "code": "api_token_id",
+            "default_code": "api_token_id",
+            "default_title": "API Token",
+            "default_title_bg": "API токен",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

@@ -1,0 +1,168 @@
+{
+    "form": {
+        "code": "host_user_dns_servers",
+        "title": "DNS Servers Users",
+        "title_bg": "Потребители на DNS сървъри"
+    },
+    "item": {
+        "code": "host_user_dns_server",
+        "title": "DNS Server Users",
+        "title_bg": "Потребители на DNS сървър"
+    },
+    "templates": {
+        "form": "host_user_dns_servers",
+        "item": "host_user_dns_server",
+        "item_edit": "host_user_dns_server_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_dns_servers"
+    },
+    "model": {
+        "model_name": "UserDnsServer",
+        "service": "UserDnsServersService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "dns_server_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "dns_cluster_id": {
+            "code": "dns_cluster_id",
+            "title": "DNS Cluster",
+            "title_bg": "DNS клъстер",
+            "type": "select",
+            "init_function": "loadDnsClusterOptions",
+            "init_helper": "host",
+            "dependent_code": "dns_server_id",
+            "dependent_function": "loadDnsServerOptions",
+            "dependent_helper": "host",
+            "relation": "dns_server",
+            "relation_code": "dns_cluster_id"
+        },
+        "dns_server_id": {
+            "code": "dns_server_id",
+            "title": "DNS Server",
+            "title_bg": "DNS сървър",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "dns_server_name": {
+            "code": "dns_server_name",
+            "title": "DNS Server",
+            "title_bg": "DNS сървър",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "dns_server_id",
+            "init_function": "loadDnsServerOptions",
+            "init_helper": "host",
+            "master_code": "dns_cluster_id"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "dns_cluster_id": {
+            "code": "dns_cluster_id",
+            "title": "DNS Cluster",
+            "title_bg": "DNS клъстер",
+            "type": "select",
+            "init_function": "loadDnsClusterOptions",
+            "init_helper": "host",
+            "dependent_code": "dns_server_id",
+            "dependent_function": "loadDnsServerOptions",
+            "dependent_helper": "host",
+            "default_code": "dns_cluster_id",
+            "dependent_default_code": "dns_server_id"
+        },
+        "dns_server_id": {
+            "code": "dns_server_id",
+            "title": "DNS Server",
+            "title_bg": "DNS сървър",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "dns_server_id": {
+            "code": "dns_server_id",
+            "default_code": "dns_server_id",
+            "default_title": "DNS Server",
+            "default_title_bg": "DNS сървър",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

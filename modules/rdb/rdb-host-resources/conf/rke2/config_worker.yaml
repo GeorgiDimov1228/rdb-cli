@@ -1,0 +1,2 @@
+server: https://{host_ip}:9345
+token: {token}

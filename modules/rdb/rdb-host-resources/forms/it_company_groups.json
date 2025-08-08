@@ -1,0 +1,53 @@
+{
+    "form": {
+        "code": "host_it_company_groups",
+        "title": "IT Company Groups",
+        "title_bg": "Групи ИТ фирми"
+    },
+    "item": {
+        "code": "host_it_company_group",
+        "title": "IT Company Group",
+        "title_bg": "Група ИТ фирми"
+    },
+    "templates": {
+        "form": "host_it_company_groups",
+        "item": "host_it_company_group",
+        "item_edit": "host_it_company_group_edit"
+    }, 
+    "urls": {
+        "base": "/host/it_company_groups"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

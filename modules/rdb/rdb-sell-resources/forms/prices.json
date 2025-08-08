@@ -1,0 +1,165 @@
+{
+    "form": {
+        "code": "sell_prices",
+        "title": "Prices",
+        "title_bg": "Цени"
+    },
+    "item": {
+        "code": "sell_prices",
+        "title": "Price",
+        "title_bg": "Цена"
+    },
+    "templates": {
+        "form": "sell_prices",
+        "item": "sell_price",
+        "item_edit": "sell_price_edit"
+    }, 
+    "urls": {
+        "base": "/sell/prices"
+    },
+    "model": {
+        "model_name": "Price",
+        "service": "PricesService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "price_list_uuid",
+            "product_uuid",
+            "price",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "price_list_id": {
+            "code": "price_list_id",
+            "title": "Price List",
+            "title_bg": "Ценоразпис",
+            "type": "select",
+            "init_function": "loadPriceListOptions",
+            "init_helper": "sell"
+        },
+        "product_group_id": {
+            "code": "product_group_id",
+            "title": "Product Group",
+            "title_bg": "Група артикули",
+            "type": "select",
+            "init_function": "loadProductGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "product_id",
+            "dependent_function": "loadProductOptions",
+            "dependent_helper": "sell",
+            "relation": "product",
+            "relation_code": "group_id"
+        },
+        "product_id": {
+            "code": "product_id",
+            "title": "Product",
+            "title_bg": "Артикул",
+            "type": "dependentselect"
+        },
+        "price": {
+            "code": "price",
+            "title": "Price",
+            "title_bg": "Цена",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "price_list_name": {
+            "code": "price_list_name",
+            "title": "Price List",
+            "title_bg": "Наименование",
+            "type": "readonly"
+        },
+        "product_name": {
+            "code": "product_name",
+            "title": "Product",
+            "title_bg": "Артикул",
+            "type": "readonly"
+        },
+        "price": {
+            "code": "price",
+            "title": "Price",
+            "title_bg": "Цена",
+            "type": "text"
+        },
+        "uuid": {
+            "code": "uuid",
+            "title": "UUID",
+            "type": "text"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "price_list_id": {
+            "code": "price_list_id",
+            "title": "Price List",
+            "title_bg": "Ценоразпис",
+            "type": "select",
+            "init_function": "loadPriceListOptions",
+            "init_helper": "sell",
+            "default_code": "price_list_id"
+        },
+        "product_group_id": {
+            "code": "product_group_id",
+            "title": "Product Group",
+            "title_bg": "Група артикули",
+            "type": "select",
+            "init_function": "loadProductGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "product_id",
+            "dependent_function": "loadProductOptions",
+            "dependent_helper": "sell",
+            "default_code": "product_group_id",
+            "dependent_default_code": "product_id"
+        },
+        "product_id": {
+            "code": "product_id",
+            "title": "Product",
+            "title_bg": "Артикул",
+            "type": "dependentselect"
+        },
+        "price": {
+            "code": "price",
+            "title": "Price",
+            "title_bg": "Цена",
+            "type": "text",
+            "default_code": "price"
+        },
+        "uuid": {
+            "code": "uuid",
+            "title": "UUID",
+            "type": "readonly"
+        }
+    },
+    "quick_fields": {
+        "price_list_id": {
+            "code": "price_list_id",
+            "default_code": "price_list_id",
+            "default_title": "Price List",
+            "defautt_title_bg": "Ценоразпис",
+            "required": true
+        },
+        "product_id": {
+            "code": "product_id",
+            "default_code": "product_id",
+            "default_title": "Product",
+            "default_title_bg": "Артикул",
+            "required": true
+        },
+        "price": {
+            "code": "price",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

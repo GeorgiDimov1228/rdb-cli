@@ -1,0 +1,151 @@
+{
+    "form": {
+        "code": "host_client_vms",
+        "title": "Virtual Machines",
+        "title_bg": "Виртуални машини",
+        "add_quick": 0,
+        "edit_quick": 0
+    },
+    "item": {
+        "code": "client_vm",
+        "title": "Virtual Machine",
+        "title_bg": "Виртуална машина"
+    },
+    "templates": {
+        "form": "host_client_vms",
+        "item": "host_client_vm",
+        "item_edit": "host_client_vm_edit",
+        "item_update": "host_client_vm_update",
+        "item_view": "host_client_vm_view"
+    }, 
+    "urls": {
+        "base": "/host/client_vms"
+    },
+    "filter_fields": {
+        "dns_name": null,
+        "name": null,
+        "code": null,
+        "beg_date": null,
+        "end_date": null,
+        "pm_cluster_id": null,
+        "pm_node_id": null,
+        "lxd_cluster_id": null,
+        "active": null,
+        "is_active": null,
+        "no_active": null,
+        "installed": null,
+        "is_installed": null,
+        "no_installed": null,
+        "vpc_id": null,
+        "net0_id": null,
+        "net1_id": null,
+        "net2_id": null,
+        "user_id": null,
+        "source_domain": null,
+        "vm_image_version_id": null,
+        "queue_slot_id": null,
+        "migrate_pm_cluster_id": null,
+        "migrate_pm_node_id": null,
+        "external": null,
+        "dedicated": null,
+        "bare_metal": null,
+        "trial": null,
+        "post_installation_id": null,
+        "v2": null,
+        "template": null
+    },
+    "list_fields": {
+        "trial": null,
+        "v2": null,
+        "pm_node_name": null
+    },
+    "edit_fields": {
+        "hostname": {
+            "create_only": 1
+        },
+        "cloud_provider_id": {
+            "create_only": 1
+        },
+        "cloud_region_id": {
+            "create_only": 1
+        },
+        "dc_id": {
+            "create_only": 1
+        },
+        "dns_name": null,
+        "name": null,
+        "code": null,
+        "beg_date": null,
+        "end_date": null,
+        "pm_cluster_id": null,
+        "pm_node_id": null,
+        "lxd_cluster_id": null,
+        "active": null,
+        "installed": null,
+        "vpc_id": {
+            "create_only": 1
+        },
+        "net0_id": {
+            "create_only": 1
+        },
+        "net1_id": {
+            "create_only": 1
+        },
+        "net2_id": {
+            "create_only": 1
+        },
+        "ssh_key_id": {
+            "create_only": 1
+        },
+        "connect_mode": null,
+        "vm_image_version_id": null,
+        "ip0": null,
+        "ip1": null,
+        "ip2": null,
+        "ram": null,
+        "cpu": null,
+        "cpu_type": null,
+        "disk": null,
+        "disk2": null,
+        "v2": null,
+        "trial": null,
+        "queue_slot_id": null,
+        "migrate_pm_cluster_id": null,
+        "migrate_pm_node_id": null,
+        "external": null,
+        "dedicated": null,
+        "bare_metal": null,
+        "firewall": null,
+        "disk_type_id": null,
+        "template": null,
+        "post_installation_id": null,
+        "post_config": null,
+        "vm_managed_type_id": null
+    },
+    "view_fields": {
+        "name": null,
+        "code": null,
+        "beg_date": null,
+        "end_date": null,
+        "pm_cluster_id": null,
+        "pm_node_id": null,
+        "queue_slot_name": null,
+        "migrate_pm_cluster_id": null,
+        "migrate_pm_node_id": null,
+        "dedicated": null,
+        "trial": null,
+        "v2": null,
+        "post_installation_name": null
+    },
+    "actions": {
+        "lxc-form": null,
+        "install_vm": null,
+        "scan_lxc": null,
+        "toggle_trial": null,
+        "migrate": null
+    },
+    "quick_fields": {
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

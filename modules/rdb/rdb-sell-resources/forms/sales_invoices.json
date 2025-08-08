@@ -1,0 +1,119 @@
+{
+    "form": {
+        "code": "sell_sales_invoices",
+        "title": "Sales Invoices",
+        "title_bg": "Фактури за продажба"
+    },
+    "item": {
+        "code": "sell_sales_invoice",
+        "title": "Sales Invoice",
+        "title_bg": "Фактура за продажба"
+    },
+    "templates": {
+        "form": "sell_sales_invoices",
+        "item": "sell_sales_invoice",
+        "item_edit": "sell_sales_invoice_edit",
+        "item_view": "sell_sales_invoice_view"
+    }, 
+    "urls": {
+        "base": "/sell/sales_invoices"
+    },
+    "filter_fields": {
+        "invoice_num": {
+            "code": "invoice_num",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "invoice_date": {
+            "code": "invoice_date",
+            "title": "Date",
+            "title_bg": "Дата",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "invoice_num": {
+            "code": "invoice_num",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "invoice_date": {
+            "code": "invoice_date",
+            "title": "Date",
+            "title_bg": "Дата",
+            "type": "text"
+        },
+        "company_name": {
+            "code": "company_name",
+            "title": "Company",
+            "title_bg": "Фирма",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "company_id",
+            "init_function": "loadInvoiceCompanyOptions",
+            "init_helper": "sell",
+            "master_code": "company_group_id"
+        }
+    },
+    "edit_fields": {
+        "invoice_num": {
+            "code": "invoice_num",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "invoice_date": {
+            "code": "invoice_date",
+            "title": "Date",
+            "title_bg": "Дата",
+            "type": "text"
+        },
+        "company_id": {
+            "code": "company_id",
+            "title": "Company",
+            "title_bg": "Фирма",
+            "type": "search",
+            "relation": "company",
+            "form_code": "sell_companies"
+        },
+        "invoice_items": {
+            "code": "invoice_items",
+            "title": "Items",
+            "title_bg": "Артикули",
+            "type": "items",
+            "form_code": "sell_sales_invoice_items"
+        }
+    },
+    "view_fields": {
+        "invoice_num": {
+            "code": "invoice_num",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "invoice_date": {
+            "code": "invoice_date",
+            "title": "Date",
+            "title_bg": "Дата",
+            "type": "text"
+        }
+    },
+    "actions": [
+    ],
+    "quick_fields": {
+        "invoice_num": {
+            "code": "invoice_num",
+            "default_value": "",
+            "required": false
+        },
+        "invoice_date": {
+            "code": "invoice_date",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

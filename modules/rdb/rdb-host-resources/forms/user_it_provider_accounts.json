@@ -1,0 +1,168 @@
+{
+    "form": {
+        "code": "host_user_it_provider_accounts",
+        "title": "It Provider Accounts Users",
+        "title_bg": "Потребители на акаунти на ИТ доставчици"
+    },
+    "item": {
+        "code": "host_user_it_provider_account",
+        "title": "IT Provider Account Users",
+        "title_bg": "Потребители на акаунт на ИТ доставчик"
+    },
+    "templates": {
+        "form": "host_user_it_provider_accounts",
+        "item": "host_user_it_provider_account",
+        "item_edit": "host_user_it_provider_account_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_it_provider_accounts"
+    },
+    "model": {
+        "model_name": "UserItProviderAccount",
+        "service": "UserItProviderAccountsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "it_provider_account_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "it_provider_id": {
+            "code": "it_provider_id",
+            "title": "IT Provider",
+            "title_bg": "ИТ доставчик",
+            "type": "select",
+            "init_function": "loadItProviderOptions",
+            "init_helper": "host",
+            "dependent_code": "it_provider_account_id",
+            "dependent_function": "loadItProviderAccountOptions",
+            "dependent_helper": "host",
+            "relation": "it_provider_account",
+            "relation_code": "it_provider_id"
+        },
+        "it_provider_account_id": {
+            "code": "it_provider_account_id",
+            "title": "IT Ptovider Account",
+            "title_bg": "Акаунт на ИТ доставчик",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "it_provider_account_name": {
+            "code": "it_provider_account_name",
+            "title": "IT Provider Account",
+            "title_bg": "Акаунт на ИТ доставчик",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "it_provider_account_id",
+            "init_function": "loadItProviderAccountOptions",
+            "init_helper": "host",
+            "master_code": "it_provider_id"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "it_provider_id": {
+            "code": "it_provider_id",
+            "title": "IT Provider",
+            "title_bg": "ИТ доставчик",
+            "type": "select",
+            "init_function": "loadItProviderOptions",
+            "init_helper": "host",
+            "dependent_code": "it_provider_account_id",
+            "dependent_function": "loadItProviderAccountOptions",
+            "dependent_helper": "host",
+            "default_code": "it_provider_id",
+            "dependent_default_code": "it_provider_account_id"
+        },
+        "it_provider_account_id": {
+            "code": "it_provider_account_id",
+            "title": "IT Ptovider Account",
+            "title_bg": "Акаунт на ИТ доставчик",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "it_provider_account_id": {
+            "code": "it_provider_account_id",
+            "default_code": "it_provider_account_id",
+            "default_title": "IT Provider Account",
+            "default_title_bg": "Акаунт на ИТ доставчик",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

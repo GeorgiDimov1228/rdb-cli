@@ -1,0 +1,132 @@
+{
+    "form": {
+        "code": "host_org_vms",
+        "title": "Virtual Machines Organizations",
+        "title_bg": "Организации на виртуални машини"
+    },
+    "item": {
+        "code": "host_org_vm",
+        "title": "Virtual Machine Organizations",
+        "title_bg": "Организации на виртуална машина"
+    },
+    "templates": {
+        "form": "host_org_vms",
+        "item": "host_org_vm",
+        "item_edit": "host_org_vm_edit"
+    }, 
+    "urls": {
+        "base": "/host/org_vms"
+    },
+    "filter_fields": {
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host"
+        },
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "vm_name": {
+            "code": "vm_name",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vm_id",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host"
+        },
+        "org_name": {
+            "code": "org_name",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "org_id",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "role_name": {
+            "code": "role_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "vm_id": {
+            "code": "vm_id",
+            "title": "Virtual Machine",
+            "title_bg": "Виртуална машина",
+            "type": "select",
+            "init_function": "loadRawVmOptions",
+            "init_helper": "host",
+            "default_code": "vm_id"
+        },
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common",
+            "default_code": "org_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "vm_id": {
+            "code": "vm_id",
+            "default_code": "vm_id",
+            "default_title": "Virtual Machine",
+            "default_title_bg": "Виртуална машина",
+            "required": true
+        },
+        "org_id": {
+            "code": "org_id",
+            "default_code": "org_id",
+            "default_title": "Organization",
+            "default_title_bg": "Организация",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

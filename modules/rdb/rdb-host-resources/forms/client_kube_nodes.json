@@ -1,0 +1,60 @@
+{
+    "form": {
+        "code": "host_client_kube_nodes",
+        "title": "Kubernetes Nodes",
+        "title_bg": "Kubernetes Nodes",
+        "add_quick": 0,
+        "edit_quick": 0
+    },
+    "item": {
+        "code": "client_kube_nodes",
+        "title": "Kubernetes Node",
+        "title_bg": "Kubernetes Node"
+    },
+    "templates": {
+        "form": "host_client_kube_nodes",
+        "item": "host_client_kube_node",
+        "item_edit": "host_client_kube_node_edit",
+        "item_update": "host_client_kube_node_update",
+        "item_view": "host_client_kube_node_view"
+    },
+    "urls": {
+        "base": "/host/client_kube_nodes"
+    },
+    "filter_fields": {
+        "user_id": null,
+        "source_domain": null
+    },
+    "list_fields": {
+    },
+    "edit_fields": {
+        "kube_cluster_id": {
+            "update_disabled": "1"
+        },
+        "kube_node_type_id": {
+            "update_disabled": "1"
+        },
+        "vm_id": {
+            "update_disabled": "1"
+        },
+        "active": {
+            "update_only": "1",
+            "update_disabled": "1"
+        },
+        "installed": {
+            "update_only": "1",
+            "update_disabled": "1"
+        }
+    },
+    "view_fields": {
+    },
+    "actions": {
+        "install_kube_node": null
+    },
+    "quick_fields": {
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name",
+    "poll": 0
+}

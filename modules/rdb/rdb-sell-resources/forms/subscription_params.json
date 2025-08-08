@@ -1,0 +1,100 @@
+{
+    "form": {
+        "code": "sell_subscription_params",
+        "title": "Subscription Params",
+        "title_bg": "Параметри на абонаменти"
+    },
+    "item": {
+        "code": "sell_subscription_param",
+        "title": "Subscription Param",
+        "title_bg": "Параметри на абонамент"
+    },
+    "templates": {
+        "form": "sell_subscription_params",
+        "item": "sell_subscription_param",
+        "item_edit": "sell_subscription_param_edit"
+    }, 
+    "urls": {
+        "base": "/sell/subscription_params"
+    },
+    "filter_fields": {
+        "subscription_id": {
+            "code": "subscription_id",
+            "title": "Subscription",
+            "title_bg": "Абонамент",
+            "type": "select",
+            "init_function": "loadSubscriptionOptions",
+            "init_helper": "sell"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "subscription_id": {
+            "code": "subscription_id",
+            "title": "Subscription",
+            "title_bg": "Абонамент",
+            "type": "select",
+            "init_function": "loadSubscriptionOptions",
+            "init_helper": "sell",
+            "default_code": "subscription_id"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "subscription_id": {
+            "code": "subscription_id",
+            "default_code": "subscription_id",
+            "default_title": "Subscription",
+            "default_title_bg": "Абонамент",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

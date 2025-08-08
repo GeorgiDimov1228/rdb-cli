@@ -1,0 +1,114 @@
+{
+    "form": {
+        "code": "common_param_template_models",
+        "title": "Param Template Models",
+        "title_bg": "Модели на шаблони на параметри"
+    },
+    "item": {
+        "code": "common_param_template_model",
+        "title": "Param Template Model",
+        "title_bg": "Модел на шаблони на параметри"
+    },
+    "templates": {
+        "form": "common_param_template_models",
+        "item": "common_param_template_model",
+        "item_edit": "common_param_template_model_edit"
+    }, 
+    "urls": {
+        "base": "/common/param_template_models"
+    },
+    "filter_fields": {
+        "model_id": {
+            "code": "model_id",
+            "title": "Model",
+            "title_bg": "Модел",
+            "type": "select",
+            "init_function": "loadModelParamsOptions",
+            "init_helper": "common"
+        },
+        "template_model_id": {
+            "code": "template_model_id",
+            "title": "Template Model",
+            "title_bg": "Модел на шаблон",
+            "type": "select",
+            "init_function": "loadModelParamTemplatesOptions",
+            "init_helper": "common"
+        },
+        "foreign_key": {
+            "code": "foreign_key",
+            "title": "Foreign key",
+            "title_bg": "Външен ключ",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "model_name": {
+            "code": "model_name",
+            "title": "Model",
+            "title_bg": "Модел",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "model_id",
+            "init_function": "loadModelParamsOptions",
+            "init_helper": "common"
+        },
+        "template_model_name": {
+            "code": "template_model_name",
+            "title": "Template Model",
+            "title_bg": "Модел на шаблон",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "model_id",
+            "init_function": "loadModelParamTemplatesOptions",
+            "init_helper": "common"
+        },
+        "foreign_key": {
+            "code": "foreign_key",
+            "title": "Foreign key",
+            "title_bg": "Външен ключ",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "model_id": {
+            "code": "model_id",
+            "title": "Model",
+            "title_bg": "Модел",
+            "type": "select",
+            "init_function": "loadModelParamsOptions",
+            "init_helper": "common",
+            "default_code": "model_id"
+        },
+        "template_model_id": {
+            "code": "template_model_id",
+            "title": "Template Model",
+            "title_bg": "Модел на шаблон",
+            "type": "select",
+            "init_function": "loadModelParamTemplatesOptions",
+            "init_helper": "common",
+            "default_code": "template_model_id"
+        },
+        "foreign_key": {
+            "code": "foreign_key",
+            "title": "Foreign key",
+            "title_bg": "Външен ключ",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "model_id": {
+            "code": "model_id",
+            "default_code": "model_id",
+            "default_title": "Model",
+            "default_title_bg": "Модел",
+            "required": true
+        },
+        "foreign_key": {
+            "code": "foreign_key",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

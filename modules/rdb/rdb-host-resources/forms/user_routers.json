@@ -1,0 +1,168 @@
+{
+    "form": {
+        "code": "host_user_routers",
+        "title": "Routers Users",
+        "title_bg": "Потребители на рутери"
+    },
+    "item": {
+        "code": "host_user_router",
+        "title": "Router Users",
+        "title_bg": "Потребители на рутер"
+    },
+    "templates": {
+        "form": "host_user_routers",
+        "item": "host_user_router",
+        "item_edit": "host_user_router_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_routers"
+    },
+    "model": {
+        "model_name": "UserRouter",
+        "service": "UserRoutersService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "router_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "routing_region_id": {
+            "code": "routing_region_id",
+            "title": "Routing Region",
+            "title_bg": "Регион на рутиране",
+            "type": "select",
+            "init_function": "loadRoutingRegionOptions",
+            "init_helper": "host",
+            "dependent_code": "router_id",
+            "dependent_function": "loadRouterOptions",
+            "dependent_helper": "host",
+            "relation": "router",
+            "relation_code": "routing_region_id"
+        },
+        "router_id": {
+            "code": "router_id",
+            "title": "Router",
+            "title_bg": "Рутер",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "router_name": {
+            "code": "router_name",
+            "title": "Router",
+            "title_bg": "Рутер",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "router_id",
+            "init_function": "loadRouterOptions",
+            "init_helper": "host",
+            "master_code": "routing_region_id"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "routing_region_id": {
+            "code": "routing_region_id",
+            "title": "Routing Region",
+            "title_bg": "Регион на рутиране",
+            "type": "select",
+            "init_function": "loadRoutingRegionOptions",
+            "init_helper": "host",
+            "dependent_code": "router_id",
+            "dependent_function": "loadRouterOptions",
+            "dependent_helper": "host",
+            "default_code": "routing_region_id",
+            "dependent_default_code": "router_id"
+        },
+        "router_id": {
+            "code": "router_id",
+            "title": "Router",
+            "title_bg": "Рутер",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "router_id": {
+            "code": "router_id",
+            "default_code": "router_id",
+            "default_title": "Router",
+            "default_title_bg": "Рутер",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

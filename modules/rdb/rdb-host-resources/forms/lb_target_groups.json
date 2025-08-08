@@ -1,0 +1,266 @@
+{
+    "form": {
+        "code": "host_lb_target_groups",
+        "title": "LB Target Groups",
+        "title_bg": "LBТаргет групи"
+    },
+    "item": {
+        "code": "lb_target_group",
+        "title": "LB Target Group",
+        "title_bg": "LB Таргет група"
+    },
+    "templates": {
+        "form": "host_lb_target_groups",
+        "item": "host_lb_target_group",
+        "item_edit": "host_lb_target_group_edit"
+    }, 
+    "urls": {
+        "base": "/host/lb_target_groups"
+    },
+    "model": {
+        "model_name": "LbTargetGroup",
+        "user_model": "UserLbTargetGroup",
+        "foreign_key": "lb_target_group_id",
+        "service": "LbTargetGroupsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "name",
+            "code",
+            "lb_pool_uuid",
+            "app_region_uuid",
+            "active",
+            "health_check_setting_uuid",
+            "env",
+            "env_priority",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "lb_pool_id": {
+            "code": "lb_pool_id",
+            "title": "LB Pool",
+            "title_bg": "LB pool",
+            "type": "select",
+            "init_function": "loadLbPoolOptions",
+            "init_helper": "host"
+        },
+        "app_region_id": {
+            "code": "app_region_id",
+            "title": "Application Region",
+            "title_bg": "Регион на Application",
+            "type": "select",
+            "init_function": "loadAppRegionOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активна",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивна",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        },
+        "health_check_setting_id": {
+            "code": "health_check_setting_id",
+            "title": "Health Check Setting",
+            "title_bg": "Health check setting",
+            "type": "select",
+            "init_function": "loadHealthCheckSettingOptions",
+            "init_helper": "host"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "relation": "users",
+            "relation_code": "users.id"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "lb_pool_name": {
+            "code": "lb_pool_name",
+            "title": "LB Pool",
+            "title_bg": "LB pool",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "lb_pool_id",
+            "init_function": "loadLbPoolOptions",
+            "init_helper": "host"
+        },
+        "app_region_name": {
+            "code": "app_region_name",
+            "title": "Application Region",
+            "title_bg": "Регион на Application",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "app_region_id",
+            "init_function": "loadAppRegionOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive", 
+                    "title_bg": "Неактивна"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активна"
+                }
+            }
+        },
+        "health_check_setting_name": {
+            "code": "health_check_setting_name",
+            "title": "Health Check Setting",
+            "title_bg": "Health check setting",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "health_check_setting_id",
+            "init_function": "loadHealthCheckSettingOptions",
+            "init_helper": "host"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "lb_pool_id": {
+            "code": "lb_pool_id",
+            "title": "LB Pool",
+            "title_bg": "LB pool",
+            "type": "select",
+            "init_function": "loadLbPoolOptions",
+            "init_helper": "host",
+            "default_code": "lb_pool_id"
+        },
+        "app_region_id": {
+            "code": "app_region_id",
+            "title": "Application Region",
+            "title_bg": "Регион на Application",
+            "type": "select",
+            "init_function": "loadAppRegionOptions",
+            "init_helper": "host",
+            "default_code": "app_region_id"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "checkbox"
+        },
+        "health_check_setting_id": {
+            "code": "health_check_setting_id",
+            "title": "Health Check Setting",
+            "title_bg": "Health check setting",
+            "type": "select",
+            "init_function": "loadHealthCheckSettingOptions",
+            "init_helper": "host",
+            "default_code": "health_check_setting_id"
+        },
+        "env": {
+            "code": "env",
+            "title": "Environment",
+            "title_bg": "Настройки",
+            "type": "textarea"
+        },
+        "env_priority": {
+            "code": "env_priority",
+            "title": "Environment Priority",
+            "title_bg": "Приоритет за настройки",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "lb_pool_id": {
+            "code": "lb_pool_id",
+            "default_code": "lb_pool_id",
+            "default_title": "LB Pool",
+            "default_title_bg": "LB pool",
+            "required": true
+        },
+        "health_check_setting_id": {
+            "code": "health_check_setting_id",
+            "default_code": "health_check_setting_id",
+            "default_title": "Health Check Setting",
+            "default_title_bg": "Health check setting",
+            "required": true
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name"
+}

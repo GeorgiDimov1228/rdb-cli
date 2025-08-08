@@ -1,0 +1,203 @@
+{
+    "form": {
+        "code": "host_domains",
+        "title": "Domains",
+        "title_bg": "Домейни"
+    },
+    "item": {
+        "code": "domain",
+        "title": "Domain",
+        "title_bg": "Домейн"
+    },
+    "templates": {
+        "form": "host_domains",
+        "item": "host_domain",
+        "item_edit": "host_domain_edit",
+        "item_view": "host_domain_view"
+    }, 
+    "urls": {
+        "base": "/host/domains"
+    },
+    "filter_fields": {
+        "domain_name": {
+            "code": "domain_name",
+            "title": "Domain Name",
+            "title_bg": "Име на домейна",
+            "type": "text"
+        },
+        "exp_date": {
+            "code": "exp_date",
+            "title": "Expiration Date",
+            "title_bg": "Дата на валидност",
+            "type": "text"
+        },
+        "del_date": {
+            "code": "del_date",
+            "title": "Deletion Date",
+            "title_bg": "Дата на изтриване",
+            "type": "text"
+        },
+        "provider_id": {
+            "code": "provider_id",
+            "title": "Domain Provider",
+            "title_bg": "Доставчик на домейни",
+            "type": "select",
+            "init_function": "loadDomainProviderOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "domain_name": {
+            "code": "domain_name",
+            "title": "Name",
+            "title_bg": "Име на домейна",
+            "type": "text"
+        },
+        "exp_date": {
+            "code": "exp_date",
+            "title": "Expiration Date",
+            "title_bg": "Дата на валидност",
+            "type": "text"
+        },
+        "del_date": {
+            "code": "del_date",
+            "title": "Deletion Date",
+            "title_bg": "Дата на изтриване",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive", 
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "domain_name": {
+            "code": "domain_name",
+            "title": "Domain Name",
+            "title_bg": "Име на домейна",
+            "type": "text"
+        },
+        "exp_date": {
+            "code": "exp_date",
+            "title": "Expiration Date",
+            "title_bg": "Дата на валидност",
+            "type": "text"
+        },
+        "del_date": {
+            "code": "del_date",
+            "title": "Deletion Date",
+            "title_bg": "Дата на изтриване",
+            "type": "text"
+        },
+        "provider_id": {
+            "code": "provider_id",
+            "title": "Domain Provider",
+            "title_bg": "Доставчик на домейни",
+            "type": "select",
+            "init_function": "loadDomainProviderOptions",
+            "init_helper": "host",
+            "default_code": "provider_id"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "view_fields": {
+        "domain_name": {
+            "code": "domain_name",
+            "title": "Domain Name",
+            "title_bg": "Име на домейна",
+            "type": "text"
+        },
+        "exp_date": {
+            "code": "exp_date",
+            "title": "Expiration Date",
+            "title_bg": "Дата на валидност",
+            "type": "text"
+        },
+        "del_date": {
+            "code": "del_date",
+            "title": "Deletion Date",
+            "title_bg": "Дата на изтриване",
+            "type": "text"
+        }
+    },
+    "actions": [
+    ],
+    "quick_fields": {
+        "domain_name": {
+            "code": "domain_name",
+            "default_value": "",
+            "required": false
+        },
+        "exp_date": {
+            "code": "exp_date",
+            "default_value": "",
+            "required": false
+        },
+        "del_date": {
+            "code": "del_date",
+            "default_value": "",
+            "required": false
+        },
+        "provider_id": {
+            "code": "provider_id",
+            "default_code": "provider_id",
+            "default_title": "Domain Provider",
+            "default_title_bg": "Доставчик на домейни",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

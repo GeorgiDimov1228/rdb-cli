@@ -1,0 +1,132 @@
+{
+    "form": {
+        "code": "common_user_user_orgs",
+        "title": "Organizations Users Users",
+        "title_bg": "Потребители на потребители на организации"
+    },
+    "item": {
+        "code": "common_user_user_org",
+        "title": "Organization User User",
+        "title_bg": "Потребител на потребител на организация"
+    },
+    "templates": {
+        "form": "common_user_user_orgs",
+        "item": "common_user_user_org",
+        "item_edit": "common_user_user_org_edit"
+    }, 
+    "urls": {
+        "base": "/common/user_user_orgs"
+    },
+    "filter_fields": {
+        "user_org_id": {
+            "code": "user_org_id",
+            "title": "Organization User",
+            "title_bg": " Потребител на организация",
+            "type": "select",
+            "init_function": "loadUserOrgOptions",
+            "init_helper": "common"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "user_org_name": {
+            "code": "user_org_name",
+            "title": "Organization User",
+            "title_bg": "Потребител на организация",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_org_id",
+            "init_function": "loadUserOrgOptions",
+            "init_helper": "common"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_name": {
+            "code": "role_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "user_org_id": {
+            "code": "user_org_id",
+            "title": "Organization User",
+            "title_bg": " Потребител на организация",
+            "type": "select",
+            "init_function": "loadUserOrgOptions",
+            "init_helper": "common",
+            "default_code": "user_org_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "user_org_id": {
+            "code": "user_org_id",
+            "default_code": "user_org_id",
+            "default_title": "Organization User",
+            "default_title_bg": "Потребител на организация",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

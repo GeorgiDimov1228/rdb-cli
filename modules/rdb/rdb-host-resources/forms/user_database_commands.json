@@ -1,0 +1,205 @@
+{
+    "form": {
+        "code": "host_user_database_commands",
+        "title": "Database Commands Users",
+        "title_bg": "Потребители на команди за бази данни"
+    },
+    "item": {
+        "code": "host_user_database_command",
+        "title": "Database Command Users",
+        "title_bg": "Потребители на команда за база данни"
+    },
+    "templates": {
+        "form": "host_user_database_commands",
+        "item": "host_user_database_command",
+        "item_edit": "host_user_database_command_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_database_commands"
+    },
+    "model": {
+        "model_name": "UserDatabaseCommand",
+        "service": "UserDatabaseCommandsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "database_command_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "database_stack_id": {
+            "code": "database_stack_id",
+            "title": "Database Stack",
+            "title_bg": "Стек от бази данни",
+            "type": "select",
+            "init_function": "loadDatabaseStackOptions",
+            "init_helper": "host",
+            "dependent_code": "database_id",
+            "dependent_function": "loadDatabaseOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "database_command_id",
+            "dependent_function2": "loadDatabaseCommandOptions",
+            "dependent_helper2": "host",
+            "relation": "database_command",
+            "relation_code": "database_stack_id"
+        },
+        "database_id": {
+            "code": "database_id",
+            "title": "Database",
+            "title_bg": "База данни",
+            "type": "dependentselect",
+            "init_function": "loadDatabaseOptions",
+            "init_helper": "host",
+            "dependent_code": "database_command_id",
+            "dependent_function": "loadDatabaseCommandOptions",
+            "dependent_helper": "host",
+            "relation": "database_command",
+            "relation_code": "database_id"
+        },
+        "database_command_id": {
+            "code": "database_command_id",
+            "title": "Database Command",
+            "title_bg": "Команда за база данни",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "database_command_name": {
+            "code": "database_command_name",
+            "title": "Database Command",
+            "title_bg": "Команда за база данни",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "database_command_id",
+            "init_function": "loadDatabaseCommandOptions",
+            "init_helper": "host",
+            "master_code": "database_id"
+        },
+        "user_email": {
+            "code": "user_email",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "database_stack_id": {
+            "code": "database_stack_id",
+            "title": "Database Stack",
+            "title_bg": "Стек от бази данни",
+            "type": "select",
+            "init_function": "loadDatabaseStackOptions",
+            "init_helper": "host",
+            "dependent_code": "database_id",
+            "dependent_function": "loadDatabaseOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "database_command_id",
+            "dependent_function2": "loadDatabaseCommandOptions",
+            "dependent_helper2": "host",
+            "default_code": "database_stack_id",
+            "dependent_default_code": "database_id",
+            "dependent_default_code2": "database_command_id"
+        },
+        "database_id": {
+            "code": "database_id",
+            "title": "Database",
+            "title_bg": "База данни",
+            "type": "dependentselect",
+            "init_function": "loadDatabaseOptions",
+            "init_helper": "host",
+            "dependent_code": "database_command_id",
+            "dependent_function": "loadDatabaseCommandOptions",
+            "dependent_helper": "host"
+        },
+        "database_command_id": {
+            "code": "database_command_id",
+            "title": "Database Command",
+            "title_bg": "Команда за база данни",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "database_command_id": {
+            "code": "database_command_id",
+            "default_code": "database_command_id",
+            "default_title": "Database Command",
+            "default_title_bg": "Команда за база данни",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

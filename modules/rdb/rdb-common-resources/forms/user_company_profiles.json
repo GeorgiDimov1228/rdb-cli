@@ -1,0 +1,146 @@
+{
+    "form": {
+        "code": "common_user_company_profiles",
+        "title": "Company Profiles Users",
+        "title_bg": "Потребители на фирмени профили"
+    },
+    "item": {
+        "code": "common_user_company_profile",
+        "title": "Company Profile Users",
+        "title_bg": "Потребители на фирмен профил"
+    },
+    "templates": {
+        "form": "common_user_company_profiles",
+        "item": "common_user_company_profile",
+        "item_edit": "common_user_company_profile_edit"
+    }, 
+    "urls": {
+        "base": "/common/user_company_profiles"
+    },
+    "model": {
+        "model_name": "UserCompanyProfile",
+        "service": "UserCompanyProfilesService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "company_profile_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "company_profile_id": {
+            "code": "company_profile_id",
+            "title": "Company Profile",
+            "title_bg": "Фирмен профил",
+            "type": "select",
+            "init_function": "loadCompanyProfileOptions",
+            "init_helper": "common"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "company_profile_name": {
+            "code": "company_profile_name",
+            "title": "Company Profile",
+            "title_bg": "Фирмен профил",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "company_profile_id",
+            "init_function": "loadCompanyProfileOptions",
+            "init_helper": "common"
+        },
+        "user_email": {
+            "code": "user_email",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "company_profile_id": {
+            "code": "company_profile_id",
+            "title": "Company Profile",
+            "title_bg": "Фирмен профил",
+            "type": "select",
+            "init_function": "loadCompanyProfileOptions",
+            "init_helper": "common",
+            "default_code": "company_profile_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "company_profile_id": {
+            "code": "company_profile_id",
+            "default_code": "company_profile_id",
+            "default_title": "Company Profile",
+            "default_title_bg": "Фирмен профил",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

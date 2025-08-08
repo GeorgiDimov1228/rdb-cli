@@ -1,0 +1,91 @@
+{
+    "form": {
+        "code": "common_roles",
+        "title": "Roles",
+        "title_bg": "Роли"
+    },
+    "item": {
+        "code": "common_role",
+        "title": "Role",
+        "title_bg": "Роля"
+    },
+    "templates": {
+        "form": "common_roles",
+        "item": "common_role",
+        "item_edit": "common_role_edit"
+    }, 
+    "urls": {
+        "base": "/common/roles"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "display_name": {
+            "code": "display_name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "display_name": {
+            "code": "display_name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "display_name": {
+            "code": "display_name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "name": {
+            "code": "name",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "description": {
+            "code": "description",
+            "title": "Description",
+            "title_bg": "Описание",
+            "type": "textarea"
+        },
+        "permissions": {
+            "code": "permissions",
+            "title": "Permissions",
+            "title_bg": "Права",
+            "type": "block",
+            "edit_function": "editRolePermissions",
+            "edit_helper": "common",
+            "result_code": "permissions_grouped",
+            "new_function": "newRolePermissions",
+            "new_helper": "common",
+            "save_function": "saveRolePermissions",
+            "save_helper": "common"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "test",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name"
+}

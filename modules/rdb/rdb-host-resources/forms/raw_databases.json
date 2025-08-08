@@ -1,0 +1,55 @@
+{
+    "form": {
+        "code": "host_raw_databases",
+        "title": "Raw Databases",
+        "title_bg": "Raw Databases"
+    },
+    "item": {
+        "code": "raw_database",
+        "title": "Raw Database",
+        "title_bg": "Raw Database"
+    },
+    "templates": {
+        "form": "host_raw_databases",
+        "item": "host_raw_database",
+        "item_edit": "host_raw_database_edit",
+        "item_view": "host_raw_database_view"
+    }, 
+    "urls": {
+        "base": "/host/raw_databases"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Име",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Име",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Име",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name"
+}

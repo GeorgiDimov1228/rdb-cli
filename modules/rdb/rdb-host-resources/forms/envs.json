@@ -1,0 +1,149 @@
+{
+    "form": {
+        "code": "host_envs",
+        "title": "Environments",
+        "title_bg": "Environments"
+    },
+    "item": {
+        "code": "envs",
+        "title": "Environment",
+        "title_bg": "Environment"
+    },
+    "templates": {
+        "form": "host_envs",
+        "item": "host_env",
+        "item_edit": "host_env_edit"
+    }, 
+    "urls": {
+        "base": "/host/envs"
+    },
+    "model": {
+        "model_name": "Env",
+        "user_model": "UserEnv",
+        "foreign_key": "env_id",
+        "service": "EnvsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "name",
+            "code",
+            "env_pool_uuid",
+            "env",
+            "used",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "env_pool_id": {
+            "code": "env_pool_id",
+            "title": "Environment Pool",
+            "title_bg": "Environment Pool",
+            "type": "select",
+            "init_function": "loadEnvPoolOptions",
+            "init_helper": "host"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "env_pool_name": {
+            "code": "env_pool_name",
+            "title": "Environment Pool",
+            "title_bg": "Environment Pool",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "env_pool_id",
+            "init_function": "loadEnvPoolOptions",
+            "init_helper": "host"
+        },
+        "used": {
+            "code": "used",
+            "title": "Used",
+            "title_bg": "Използван",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "env_pool_id": {
+            "code": "env_pool_id",
+            "title": "Environment Pool",
+            "title_bg": "Environment Pool",
+            "type": "select",
+            "init_function": "loadEnvPoolOptions",
+            "init_helper": "host",
+            "default_code": "env_pool_id"
+        },
+        "env": {
+            "code": "env",
+            "title": "Environment",
+            "title_bg": "Настройки",
+            "type": "textarea"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "env_pool_id": {
+            "code": "env_pool_id",
+            "default_code": "env_pool_id",
+            "default_title": "Environment Pool",
+            "default_title_bg": "Environment Pool",
+            "required": false
+        },
+        "used": {
+            "code": "used",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "env_pool_id",
+    "order2": "name"
+}

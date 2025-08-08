@@ -1,0 +1,160 @@
+{
+    "form": {
+        "code": "host_nameservers",
+        "title": "Nameservers",
+        "title_bg": "Nameservers"
+    },
+    "item": {
+        "code": "nameserver",
+        "title": "Nameserver",
+        "title_bg": "Nameserver"
+    },
+    "templates": {
+        "form": "host_nameservers",
+        "item": "host_nameserver",
+        "item_edit": "host_nameserver_edit"
+    }, 
+    "urls": {
+        "base": "/host/nameservers"
+    },
+    "model": {
+        "model_name": "Nameserver",
+        "user_model": "UserNameserver",
+        "foreign_key": "nameserver_id",
+        "service": "NameserversService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "nameserver_set_uuid",
+            "address",
+            "active",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "nameserver_set_id": {
+            "code": "nameserver_set_id",
+            "title": "Nameserver Set",
+            "title_bg": "Набор от Nameservers",
+            "type": "select",
+            "init_function": "loadNameserverSetOptions",
+            "init_helper": "host"
+        },
+        "address": {
+            "code": "address",
+            "title": "Address",
+            "title_bg": "Адрес",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "nameserver_set_name": {
+            "code": "nameserver_set_name",
+            "title": "Nameserver Set",
+            "title_bg": "Набор от Nameservers",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "nameserver_set_id",
+            "init_function": "loadNameserverSetOptions",
+            "init_helper": "host"
+        },
+        "address": {
+            "code": "address",
+            "title": "Address",
+            "title_bg": "Адрес",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive", 
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "nameserver_set_id": {
+            "code": "nameserver_set_id",
+            "title": "Nameserver Set",
+            "title_bg": "Набор от Nameservers",
+            "type": "select",
+            "init_function": "loadNameserverSetOptions",
+            "init_helper": "host",
+            "default_code": "nameserver_set_id"
+        },
+        "address": {
+            "code": "address",
+            "title": "Address",
+            "title_bg": "Адрес",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "nameserver_set_id": {
+            "code": "nameserver_set_id",
+            "default_code": "nameserver_set_id",
+            "default_title": "Nameserver Set",
+            "default_title_bg": "Набор от Nameservers",
+            "required": false
+        },
+        "address": {
+            "code": "address",
+            "default_value": "",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

@@ -1,0 +1,127 @@
+{
+    "form": {
+        "code": "host_lb_params",
+        "title": "LB Params",
+        "title_bg": "Параметри на LB"
+    },
+    "item": {
+        "code": "host_lb_param",
+        "title": "LB Param",
+        "title_bg": "Параметър на LB"
+    },
+    "templates": {
+        "form": "host_lb_params",
+        "item": "host_lb_param",
+        "item_edit": "host_lb_param_edit"
+    }, 
+    "urls": {
+        "base": "/host/lb_params"
+    },
+    "model": {
+        "model_name": "LbParam",
+        "user_model": "UserLbParam",
+        "foreign_key": "lb_param_id",
+        "service": "LbParamsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "code",
+            "value",
+            "lb_uuid",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "lb_id": {
+            "code": "lb_id",
+            "title": "Load Balancer",
+            "title_bg": "Load Balancer",
+            "type": "select",
+            "init_function": "loadRawLbOptions",
+            "init_helper": "host"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "lb_name": {
+            "code": "lb_name",
+            "title": "Load Balancer",
+            "title_bg": "Load Balancer",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "lb_id",
+            "init_function": "loadRawLbOptions",
+            "init_helper": "host"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "lb_id": {
+            "code": "lb_id",
+            "title": "Load Balancer",
+            "title_bg": "Load Balancer",
+            "type": "select",
+            "init_function": "loadRawLbOptions",
+            "init_helper": "host",
+            "default_code": "lb_id"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "lb_id": {
+            "code": "lb_id",
+            "default_code": "lb_id",
+            "default_title": "Load Balancer",
+            "default_title_bg": "Load Balancer",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "code"
+}

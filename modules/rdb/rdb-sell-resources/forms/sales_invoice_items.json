@@ -1,0 +1,117 @@
+{
+    "form": {
+        "code": "sell_sales_invoice_items",
+        "title": "Sales Invoice Items",
+        "title_bg": "Елементи на фактура за продажба"
+    },
+    "item": {
+        "code": "sell_sales_invoice_item",
+        "title": "Sales Invoice Item",
+        "title_bg": "Елемент на фактура за продажба"
+    },
+    "templates": {
+        "form": "sell_sales_invoice_items",
+        "item": "sell_sales_invoice_item",
+        "item_edit": "sell_sales_invoice_item_edit"
+    }, 
+    "urls": {
+        "base": "/sell/sales_invoice_items"
+    },
+    "filter_fields": {
+        "quantity": {
+            "code": "quantity",
+            "title": "Quantity",
+            "title_bg": "Количество",
+            "type": "text"
+        },
+        "net_amount": {
+            "code": "net_amount",
+            "title": "Net Amount",
+            "title_bg": "Нетна сума",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "row_num": {
+            "code": "row_num",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "product_name": {
+            "code": "product_name",
+            "title": "Product",
+            "title_bg": "Артикул",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "product_id",
+            "init_function": "loadProductOptions",
+            "init_helper": "sell",
+            "master_code": "product_group_id"
+        },
+        "quantity": {
+            "code": "quantity",
+            "title": "Quantity",
+            "title_bg": "Количество",
+            "type": "text"
+        },
+        "net_amount": {
+            "code": "net_amount",
+            "title": "Net Amount",
+            "title_bg": "Нетна сума",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "invoice_id": {
+            "code": "invoice_id",
+            "type": "hidden",
+            "master_id": true
+        },
+        "row_num": {
+            "code": "row_num",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "product_id": {
+            "code": "product_id",
+            "title": "Product",
+            "title_bg": "Артикул",
+            "type": "search",
+            "relation": "product",
+            "form_code": "sell_products"
+        },
+        "quantity": {
+            "code": "quantity",
+            "title": "Quantity",
+            "title_bg": "Количество",
+            "type": "text"
+        },
+        "net_amount": {
+            "code": "net_amount",
+            "title": "Net Amount",
+            "title_bg": "Нетна сума",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "row_num": {
+            "code": "row_num",
+            "default_value": "1",
+            "required": false
+        },
+        "quantity": {
+            "code": "quantity",
+            "default_value": "",
+            "required": false
+        },
+        "net_amount": {
+            "code": "net_amount",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

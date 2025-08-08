@@ -1,0 +1,172 @@
+{
+    "form": {
+        "code": "common_support_tickets",
+        "title": "Support Tickets",
+        "title_bg": "Тикети за поддръжка"
+    },
+    "item": {
+        "code": "common_support_ticket",
+        "title": "Support Ticket",
+        "title_bg": "Тикет за поддръжка"
+    },
+    "templates": {
+        "form": "common_support_tickets",
+        "item": "common_support_ticket",
+        "item_edit": "common_support_ticket_edit"
+    }, 
+    "urls": {
+        "base": "/common/support_tickets"
+    },
+    "filter_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "support_org_id": {
+            "code": "support_org_id",
+            "title": "Support Organization",
+            "title_bg": "Поддържаща организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "subject": {
+            "code": "subject",
+            "title": "Subject",
+            "title_bg": "Тема",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "org_name": {
+            "code": "org_name",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "org_id",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "support_org_name": {
+            "code": "support_org_name",
+            "title": "Support Organization",
+            "title_bg": "Поддържаща организация",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "org_id",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "subject": {
+            "code": "subject",
+            "title": "Subject",
+            "title_bg": "Тема",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common",
+            "default_code": "org_id"
+        },
+        "support_org_id": {
+            "code": "support_org_id",
+            "title": "Support Organization",
+            "title_bg": "Поддържаща организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common",
+            "default_code": "support_org_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "subject": {
+            "code": "subject",
+            "title": "Subject",
+            "title_bg": "Тема",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "org_id": {
+            "code": "org_id",
+            "default_code": "org_id",
+            "default_title": "Organization",
+            "default_title_bg": "Организация",
+            "required": false
+        },
+        "support_org_id": {
+            "code": "support_org_id",
+            "default_code": "support_org_id",
+            "default_title": "Support Organization",
+            "default_title_bg": "Поддържаща организация",
+            "required": false
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

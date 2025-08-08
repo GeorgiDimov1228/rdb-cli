@@ -1,0 +1,153 @@
+{
+    "form": {
+        "code": "host_lb_target_group_domains",
+        "title": "LB Target Group Domains",
+        "title_bg": "Домейни за LB таргет група"
+    },
+    "item": {
+        "code": "lb_target_group_domain",
+        "title": "LB Target Group Domain",
+        "title_bg": "Домейн за LB таргет група"
+    },
+    "templates": {
+        "form": "host_lb_target_group_domains",
+        "item": "host_lb_target_group_domain",
+        "item_edit": "host_lb_target_group_domain_edit"
+    }, 
+    "urls": {
+        "base": "/host/lb_target_group_domains"
+    },
+    "model": {
+        "model_name": "LbTargetGroupDomain",
+        "user_model": "UserLbTargetGroupDomain",
+        "foreign_key": "lb_target_group_domain_id",
+        "service": "LbTargetGroupDomainsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "lb_pool_uuid",
+            "lb_target_group_uuid",
+            "lb_domain_uuid",
+            "env",
+            "env_priority",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "lb_pool_id": {
+            "code": "lb_pool_id",
+            "title": "LB Pool",
+            "title_bg": "LB pool",
+            "type": "select",
+            "init_function": "loadLbPoolOptions",
+            "init_helper": "host",
+            "dependent_code": "lb_target_group_id",
+            "dependent_function": "loadLbTargetGroupOptions",
+            "dependent_helper": "host",
+            "dependent_code_2": "lb_domain_id",
+            "dependent_function_2": "loadLbDomainOptions",
+            "dependent_helper_2": "host"
+        },
+        "lb_target_group_id": {
+            "code": "lb_target_group_id",
+            "title": "LB Target Group",
+            "title_bg": "LB Таргет група",
+            "type": "dependentselect"
+        },
+        "lb_domain_id": {
+            "code": "lb_domain_id",
+            "title": "LB Domain",
+            "title_bg": "LB домейн",
+            "type": "dependentselect"
+        }
+    },
+    "list_fields": {
+        "lb_pool_name": {
+            "code": "lb_pool_name",
+            "title": "LB Pool",
+            "title_bg": "LB pool",
+            "type": "readonly"
+        },
+        "lb_target_group_name": {
+            "code": "lb_target_group_name",
+            "title": "LB Target Group",
+            "title_bg": "LB Таргет група",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "lb_target_group_id",
+            "init_function": "loadLbTargetGroupOptions",
+            "init_helper": "host",
+            "master_code": "lb_pool_id"
+        },
+        "lb_domain_name": {
+            "code": "lb_domain_name",
+            "title": "LB Domain",
+            "title_bg": "LB домейн",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "lb_domain_id",
+            "init_function": "loadLbDomainOptions",
+            "init_helper": "host",
+            "master_code": "lb_pool_id"
+        }
+    },
+    "edit_fields": {
+        "lb_pool_id": {
+            "code": "lb_pool_id",
+            "title": "LB Pool",
+            "title_bg": "LB pool",
+            "type": "select",
+            "init_function": "loadLbPoolOptions",
+            "init_helper": "host",
+            "dependent_code": "lb_target_group_id",
+            "dependent_function": "loadLbTargetGroupOptions",
+            "dependent_helper": "host",
+            "dependent_code_2": "lb_domain_id",
+            "dependent_function_2": "loadLbDomainOptions",
+            "dependent_helper_2": "host",
+            "default_code": "lb_pool_id",
+            "dependent_default_code": "lb_target_group_id",
+            "dependent_default_code_2": "lb_domain_id"
+        },
+        "lb_target_group_id": {
+            "code": "lb_target_group_id",
+            "title": "LB Target Group",
+            "title_bg": "LB Таргет група",
+            "type": "dependentselect"
+        },
+        "lb_domain_id": {
+            "code": "lb_domain_id",
+            "title": "LB Domain",
+            "title_bg": "LB домейн",
+            "type": "dependentselect"
+        },
+        "env": {
+            "code": "env",
+            "title": "Environment",
+            "title_bg": "Настройки",
+            "type": "textarea"
+        },
+        "env_priority": {
+            "code": "env_priority",
+            "title": "Environment Priority",
+            "title_bg": "Приоритет за настройки",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "lb_pool_id": {
+            "code": "lb_pool_id",
+            "default_code": "lb_pool_id",
+            "default_title": "LB Pool",
+            "default_title_bg": "LB pool",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "lb_pool_id",
+    "order2": "lb_target_group_id",
+    "order3": "lb_domain_id"
+}

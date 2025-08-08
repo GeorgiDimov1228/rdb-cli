@@ -1,0 +1,10 @@
+#!/bin/bash
+
+cloud-init status --wait
+touch /etc/cloud/cloud-init.disabled
+sed -i -e '$a\' ~/.ssh/authorized_keys
+cat {host_tmp_path}pub_key0 >> ~/.ssh/authorized_keys
+apt update
+apt upgrade -y
+apt install -y qemu-guest-agent
+service qemu-guest-agent start

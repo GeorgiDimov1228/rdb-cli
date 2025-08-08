@@ -1,0 +1,10 @@
+#!/bin/bash
+
+host_dns={host_dns}
+conf_file=/etc/hosts
+
+host_value=$(sed -n "s/\(^.*\)\(\s*\)\($host_dns\)\(\s*$\)/\3/p" $conf_file)
+
+if [[ -n $host_value ]]; then
+  sed -i "/\(^.*\)\(\s*\)\($host_dns\)\(\s*$\)/d" $conf_file
+fi

@@ -1,0 +1,184 @@
+{
+    "form": {
+        "code": "host_database_commands",
+        "title": "Databases Commands",
+        "title_bg": "Команди за бази данни"
+    },
+    "item": {
+        "code": "host_database_command",
+        "title": "Database Command",
+        "title_bg": "Команда за база данни"
+    },
+    "templates": {
+        "form": "host_database_commands",
+        "item": "host_database_command",
+        "item_edit": "host_database_command_edit",
+        "item_view": "host_database_command_view"
+    },
+    "urls": {
+        "base": "/host/database_commands"
+    },
+    "model": {
+        "model_name": "DatabaseCommand",
+        "user_model": "UserDatabaseCommand",
+        "foreign_key": "database_command_id",
+        "service": "DatabaseCommandsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "database_stack_uuid",
+            "database_uuid",
+            "command_code",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "database_stack_id": {
+            "code": "database_stack_id",
+            "title": "Database Stack",
+            "title_bg": "Стек от бази данни",
+            "type": "select",
+            "init_function": "loadDatabaseStackOptions",
+            "init_helper": "host",
+            "dependent_code": "database_id",
+            "dependent_function": "loadDatabaseOptions",
+            "dependent_helper": "host"
+        },
+        "database_id": {
+            "code": "database_id",
+            "title": "Database",
+            "title_bg": "База данни",
+            "type": "dependentselect"
+        },
+        "command_id": {
+            "code": "command_id",
+            "title": "Command",
+            "title_bg": "Команда",
+            "type": "select",
+            "init_function": "loadCommandOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "database_name": {
+            "code": "database_name",
+            "title": "Database",
+            "title_bg": "База данни",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "database_id",
+            "init_function": "loadDatabaseOptions",
+            "init_helper": "host",
+            "master_code": "database_stack_id"
+        },
+        "command_name": {
+            "code": "command_name",
+            "title": "Command",
+            "title_bg": "Команда",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "command_id",
+            "init_function": "loadCommandOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "database_stack_id": {
+            "code": "database_stack_id",
+            "title": "Database Stack",
+            "title_bg": "Стек от бази данни",
+            "type": "select",
+            "init_function": "loadDatabaseStackOptions",
+            "init_helper": "host",
+            "dependent_code": "database_id",
+            "dependent_function": "loadDatabaseOptions",
+            "dependent_helper": "host",
+            "default_code": "database_stack_id",
+            "dependent_default_code": "database_id"
+        },
+        "database_id": {
+            "code": "database_id",
+            "title": "Database",
+            "title_bg": "База данни",
+            "type": "dependentselect"
+        },
+        "command_id": {
+            "code": "command_id",
+            "title": "Command",
+            "title_bg": " Команда",
+            "type": "select",
+            "init_function": "loadCommandOptions",
+            "init_helper": "common",
+            "default_code": "command_id"
+        }
+    },
+    "view_fields": {
+        "database_name": {
+            "code": "database_name",
+            "title": "Database",
+            "title_bg": "База данни",
+            "type": "text"
+        },
+        "command_name": {
+            "code": "command_name",
+            "title": "Command",
+            "title_bg": "Команда",
+            "type": "text"
+        }
+    },
+    "actions": {
+        "params-form": {
+            "code": "params-form",
+            "title": "Params",
+            "title_bg": "Параметри",
+            "type": "form",
+            "form_code": "host_database_command_params",
+            "filter_fields": [
+                {
+                    "code": "database_id",
+                    "source_code": "database_id",
+                    "type": "select"
+                },
+                {
+                    "code": "database_command_id",
+                    "source_code": "id",
+                    "type": "select"
+                }
+            ]
+        },
+        "execute": {
+            "code": "execute",
+            "title": "Execute",
+            "title_bg": "Изпълни",
+            "type": "api",
+            "api_function": "start_execute"
+        }
+    },
+    "quick_fields": {
+        "database_stack_id": {
+            "code": "database_stack_id",
+            "default_code": "database_stack_id",
+            "default_title": "Database Stack",
+            "default_title_bg": "Стек от бази данни",
+            "required": true
+        },
+        "database_id": {
+            "code": "database_id",
+            "default_code": "database_id",
+            "default_title": "Database",
+            "default_title_bg": "База данни",
+            "required": true
+        },
+        "command_id": {
+            "code": "command_id",
+            "default_code": "command_id",
+            "default_title": "Command",
+            "default_title_bg": "Команда",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

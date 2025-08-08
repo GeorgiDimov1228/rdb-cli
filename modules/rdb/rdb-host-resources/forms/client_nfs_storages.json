@@ -1,0 +1,50 @@
+{
+    "form": {
+        "code": "host_client_nfs_storages",
+        "title": "NFS Storages",
+        "title_bg": "NFS сториджи",
+        "add_quick": 0,
+        "edit_quick": 0
+    },
+    "item": {
+        "code": "client_nfs_storage",
+        "title": "NFS Storage",
+        "title_bg": "NFS сторидж"
+    },
+    "templates": {
+        "form": "host_client_nfs_storages",
+        "item": "host_client_nfs_storage",
+        "item_edit": "host_client_nfs_storage_edit",
+        "item_update": "host_client_nfs_storage_update",
+        "item_view": "host_client_nfs_storage_view"
+    },
+    "urls": {
+        "base": "/host/client_nfs_storages"
+    },
+    "filter_fields": {
+        "user_id": null,
+        "source_domain": null
+    },
+    "list_fields": {
+    },
+    "edit_fields": {
+        "active": {
+            "update_only": "1",
+            "update_disabled": "1"
+        },
+        "installed": {
+            "update_only": "1",
+            "update_disabled": "1"
+        }
+    },
+    "view_fields": {
+    },
+    "actions": {
+        "install_nfs_storage": null
+    },
+    "quick_fields": {
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name"
+}

@@ -1,0 +1,126 @@
+{
+    "form": {
+        "code": "common_region_params",
+        "title": "Region Params",
+        "title_bg": "Параметри на региони"
+    },
+    "item": {
+        "code": "common_region_param",
+        "title": "Region Param",
+        "title_bg": "Параметри на регион"
+    },
+    "templates": {
+        "form": "common_region_params",
+        "item": "common_region_param",
+        "item_edit": "common_region_param_edit"
+    }, 
+    "urls": {
+        "base": "/common/region_params"
+    },
+    "filter_fields": {
+        "country_id": {
+            "code": "country_id",
+            "title": "Country",
+            "title_bg": "Държава",
+            "type": "select",
+            "init_function": "loadCountryOptions",
+            "init_helper": "common",
+            "dependent_code": "region_id",
+            "dependent_function": "loadRegionOptions",
+            "dependent_helper": "common"
+        },
+        "region_id": {
+            "code": "region_id",
+            "title": "Region",
+            "title_bg": "Регион",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "country_id": {
+            "code": "country_id",
+            "title": "Country",
+            "title_bg": "Държава",
+            "type": "select",
+            "init_function": "loadCountryOptions",
+            "init_helper": "common",
+            "dependent_code": "region_id",
+            "dependent_function": "loadRegionOptions",
+            "dependent_helper": "common",
+            "default_code": "country_id",
+            "dependent_default_code": "region_id"
+        },
+        "region_id": {
+            "code": "region_id",
+            "title": "Region",
+            "title_bg": "Регион",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "country_id": {
+            "code": "country_id",
+            "default_code": "country_id",
+            "default_title": "Country",
+            "default_title_bg": "Държава",
+            "required": true
+        },
+        "region_id": {
+            "code": "region_id",
+            "default_code": "region_id",
+            "default_title": "Region",
+            "default_title_bg": "Регион",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

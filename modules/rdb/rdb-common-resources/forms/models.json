@@ -1,0 +1,262 @@
+{
+    "form": {
+        "code": "common_models",
+        "title": "Models",
+        "title_bg": "Модели"
+    },
+    "item": {
+        "code": "model",
+        "title": "Model",
+        "title_bg": "Mодел"
+    },
+    "templates": {
+        "form": "common_models",
+        "item": "common_model",
+        "item_edit": "common_model_edit"
+    }, 
+    "urls": {
+        "base": "/common/models"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "default_exports": {
+            "code": "default_exports",
+            "title": "Default Exports",
+            "title_bg": "Експорти по подразбиране",
+            "type": "group"
+        },
+        "default_exports_on": {
+            "code": "default_exports_on",
+            "title": "Default Exports On",
+            "title_bg": "Експорти по подразбиране включени",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "default_exports",
+            "value": 1
+        },
+        "default_exports_off": {
+            "code": "default_exports_off",
+            "title": "Auto Routing Off",
+            "title_bg": "Експорти по подразбиране изключени",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "default_exports",
+            "value": 0
+        },
+        "params": {
+            "code": "params",
+            "title": "Params",
+            "title_bg": "Параметри",
+            "type": "group"
+        },
+        "params_on": {
+            "code": "params_on",
+            "title": "Params On",
+            "title_bg": "Параметри включени",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "params",
+            "value": 1
+        },
+        "params_off": {
+            "code": "params_off",
+            "title": "Params Off",
+            "title_bg": "Параметри изключени",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "params",
+            "value": 0
+        },
+        "param_templates": {
+            "code": "param_templates",
+            "title": "Param Templates",
+            "title_bg": "Шаблони на параметри",
+            "type": "group"
+        },
+        "param_templates_on": {
+            "code": "param_templates_on",
+            "title": "Param Templates On",
+            "title_bg": "Шаблони на параметри включени",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "param_templates",
+            "value": 1
+        },
+        "param_templates_off": {
+            "code": "param_templates_off",
+            "title": "Param Templates Off",
+            "title_bg": "Шаблони на параметри изключени",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "param_templates",
+            "value": 0
+        },
+        "commands": {
+            "code": "commands",
+            "title": "Commands",
+            "title_bg": "Команди",
+            "type": "group"
+        },
+        "commands_on": {
+            "code": "commands_on",
+            "title": "Commands On",
+            "title_bg": "Команди включени",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "commands",
+            "value": 1
+        },
+        "commands_off": {
+            "code": "commands_off",
+            "title": "Commands Off",
+            "title_bg": "Команди изключени",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "commands",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "default_exports": {
+            "code": "default_exports",
+            "title": "Default Exports",
+            "title_bg": "Експорти по подразбиране",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Default Export Off",
+                    "title_bg": "Експорти по подразбиране изключени"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Default Exports On",
+                    "title_bg": "Експорти по подразбиране включени"
+                }
+            }
+        },
+        "params": {
+            "code": "params",
+            "title": "Params",
+            "title_bg": "Параметри",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Params Off",
+                    "title_bg": "Параметри изключени"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Params On",
+                    "title_bg": "Параметри включени"
+                }
+            }
+        },
+        "param_templates": {
+            "code": "param_templates",
+            "title": "Param Templates",
+            "title_bg": "Шаблони на параметри",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Param Templates Off",
+                    "title_bg": "Шаблони на параметри изключени"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Param Templates On",
+                    "title_bg": "Шаблони на параметри включени"
+                }
+            }
+        },
+        "commands": {
+            "code": "commands",
+            "title": "Commands",
+            "title_bg": "Команди",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Commands Off",
+                    "title_bg": "Команди изключени"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Commands On",
+                    "title_bg": "Команди включени"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "default_exports": {
+            "code": "default_exports",
+            "title": "Default Exports",
+            "title_bg": "Експорти по подразбиране",
+            "type": "checkbox"
+        },
+        "params": {
+            "code": "params",
+            "title": "Params",
+            "title_bg": "Параметри",
+            "type": "checkbox"
+        },
+        "param_templates": {
+            "code": "param_templates",
+            "title": "Param Templates",
+            "title_bg": "Шаблони на параметри",
+            "type": "checkbox"
+        },
+        "commands": {
+            "code": "commands",
+            "title": "Commands",
+            "title_bg": "Команди",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name"
+}

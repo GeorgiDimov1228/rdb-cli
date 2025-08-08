@@ -1,0 +1,100 @@
+{
+    "form": {
+        "code": "host_lxc_params",
+        "title": "Linux Containers Params",
+        "title_bg": "Параметри на линукс контейнери"
+    },
+    "item": {
+        "code": "host_lxc_param",
+        "title": "Linux Container Params",
+        "title_bg": "Параметри на линукс контейнер"
+    },
+    "templates": {
+        "form": "host_lxc_params",
+        "item": "host_lxc_param",
+        "item_edit": "host_lxc_param_edit"
+    }, 
+    "urls": {
+        "base": "/host/lxc_params"
+    },
+    "filter_fields": {
+        "lxc_id": {
+            "code": "lxc_id",
+            "title": "Linux Containter",
+            "title_bg": "Линукс контейнер",
+            "type": "select",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "lxc_id": {
+            "code": "lxc_id",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "select",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host",
+            "default_code": "lxc_id"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "lxc_id": {
+            "code": "lxc_id",
+            "default_code": "lxc_id",
+            "default_title": "Linux Container",
+            "default_title_bg": "Линукс контейнер",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

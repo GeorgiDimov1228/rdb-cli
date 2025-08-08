@@ -1,0 +1,300 @@
+{
+    "form": {
+        "code": "host_resource_pools",
+        "title": "Resource Pools",
+        "title_bg": "Resource pools"
+    },
+    "item": {
+        "code": "host_resource_pool",
+        "title": "Resource Pool",
+        "title_bg": "Resource pool"
+    },
+    "templates": {
+        "form": "host_resource_pools",
+        "item": "host_resource_pool",
+        "item_edit": "host_resource_pool_edit"
+    }, 
+    "urls": {
+        "base": "/host/resource_pools"
+    },
+    "filter_fields": {
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "title": "Proxmox Cluster",
+            "title_bg": "Proxmox клъстер",
+            "type": "select",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host",
+            "dependent_code": "pm_node_id",
+            "dependent_function": "loadPmNodeOptions",
+            "dependent_helper": "host"
+        },
+        "pm_node_id": {
+            "code": "pm_node_id",
+            "title": "Proxmox Node",
+            "title_bg": "Proxmox node",
+            "type": "dependentselect",
+            "init_function": "loadPmNodeOptions",
+            "init_helper": "host"
+        },
+        "priority": {
+            "code": "priority",
+            "title": "Priority",
+            "title_bg": "Приоритет",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        },
+        "disk_type_id": {
+            "code": "disk_type_id",
+            "title": "Disk Type",
+            "title_bg": "Тип на диска",
+            "type": "select",
+            "init_function": "loadDiskTypeOptions",
+            "init_helper": "host",
+            "relation": "pm_node_disks",
+            "relation_code": "pm_node_disks.disk_type_id"
+        }
+    },
+    "list_fields": {
+        "pm_node_name": {
+            "code": "pm_node_name",
+            "title": "Proxmox Node",
+            "title_bg": "Proxmox node",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "pm_node_id",
+            "init_function": "loadPmNodeOptions",
+            "init_helper": "host",
+            "master_code": "pm_cluster_id"
+        },
+        "priority": {
+            "code": "priority",
+            "title": "Priority",
+            "title_bg": "Приоритет",
+            "type": "text"
+        },
+        "free_ram": {
+            "code": "free_ram",
+            "title": "Free RAM",
+            "title_bg": "Free RAM",
+            "type": "text"
+        },
+        "free_cpu": {
+            "code": "free_cpu",
+            "title": "Free CPU",
+            "title_bg": "Free CPU",
+            "type": "text"
+        },
+        "free_disk0": {
+            "code": "free_disk0",
+            "title": "Free Disk 0",
+            "title_bg": "Free Disk 0",
+            "type": "text"
+        },
+        "free_disk1": {
+            "code": "free_disk1",
+            "title": "Free Disk 1",
+            "title_bg": "Free Disk 1",
+            "type": "text"
+        },
+        "free_disk2": {
+            "code": "free_disk2",
+            "title": "Free Disk 2",
+            "title_bg": "Free Disk 2",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "title": "Proxmox Cluster",
+            "title_bg": "Proxmox клъстер",
+            "type": "select",
+            "init_function": "loadPmClusterOptions",
+            "init_helper": "host",
+            "dependent_code": "pm_node_id",
+            "dependent_function": "loadPmNodeOptions",
+            "dependent_helper": "host",
+            "default_code": "pm_cluster_id",
+            "dependent_default_code": "pm_node_id"
+        },
+        "pm_node_id": {
+            "code": "pm_node_id",
+            "title": "Proxmox Node",
+            "title_bg": "Proxmox node",
+            "type": "dependentselect",
+            "init_function": "loadPmNodeOptions",
+            "init_helper": "host"
+        },
+        "priority": {
+            "code": "priority",
+            "title": "Priority",
+            "title_bg": "Приоритет",
+            "type": "text"
+        },
+        "total_ram": {
+            "code": "total_ram",
+            "title": "Total RAM",
+            "title_bg": "Total RAM",
+            "type": "text"
+        },
+        "used_ram": {
+            "code": "used_ram",
+            "title": "Used RAM",
+            "title_bg": "Used RAM",
+            "type": "text"
+        },
+        "free_ram": {
+            "code": "free_ram",
+            "title": "Free RAM",
+            "title_bg": "Free RAM",
+            "type": "text"
+        },
+        "total_cpu": {
+            "code": "total_cpu",
+            "title": "Total CPU",
+            "title_bg": "Total CPU",
+            "type": "text"
+        },
+        "used_cpu": {
+            "code": "used_cpu",
+            "title": "Used CPU",
+            "title_bg": "Used CPU",
+            "type": "text"
+        },
+        "free_cpu": {
+            "code": "free_cpu",
+            "title": "Free CPU",
+            "title_bg": "Free CPU",
+            "type": "text"
+        },
+        "total_disk0": {
+            "code": "total_disk0",
+            "title": "Total Disk 0",
+            "title_bg": "Total Disk 0",
+            "type": "text"
+        },
+        "used_disk0": {
+            "code": "used_disk0",
+            "title": "Used Disk 0",
+            "title_bg": "Used Disk 0",
+            "type": "text"
+        },
+        "free_disk0": {
+            "code": "free_disk0",
+            "title": "Free Disk 0",
+            "title_bg": "Free Disk 0",
+            "type": "text"
+        },
+        "total_disk1": {
+            "code": "total_disk1",
+            "title": "Total Disk 1",
+            "title_bg": "Total Disk 1",
+            "type": "text"
+        },
+        "used_disk1": {
+            "code": "used_disk1",
+            "title": "Used Disk 1",
+            "title_bg": "Used Disk 1",
+            "type": "text"
+        },
+        "free_disk1": {
+            "code": "free_disk1",
+            "title": "Free Disk 1",
+            "title_bg": "Free Disk 1",
+            "type": "text"
+        },
+        "total_disk2": {
+            "code": "total_disk2",
+            "title": "Total Disk 2",
+            "title_bg": "Total Disk 2",
+            "type": "text"
+        },
+        "used_disk2": {
+            "code": "used_disk2",
+            "title": "Used Disk 2",
+            "title_bg": "Used Disk 2",
+            "type": "text"
+        },
+        "free_disk2": {
+            "code": "free_disk2",
+            "title": "Free Disk 2",
+            "title_bg": "Free Disk 2",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "pm_cluster_id": {
+            "code": "pm_cluster_id",
+            "default_code": "pm_cluster_id",
+            "default_title": "Proxmox Cluster",
+            "default_title_bg": "Proxmox клъстер",
+            "required": true
+        },
+        "pm_node_id": {
+            "code": "pm_node_id",
+            "default_code": "pm_node_id",
+            "default_title": "Proxmox Node",
+            "default_title_bg": "Proxmox node",
+            "required": true
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

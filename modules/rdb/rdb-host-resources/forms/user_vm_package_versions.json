@@ -1,0 +1,174 @@
+{
+    "form": {
+        "code": "host_user_vm_package_versions",
+        "title": "VM Package Versions Users",
+        "title_bg": "Потребители на версии на VM пакети"
+    },
+    "item": {
+        "code": "host_user_vm_package_version",
+        "title": "VM Package Version Users",
+        "title_bg": "Потребители на версия на VM пакет"
+    },
+    "templates": {
+        "form": "host_user_vm_package_versions",
+        "item": "host_user_vm_package_version",
+        "item_edit": "host_user_vm_package_version_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_vm_package_versions"
+    },
+    "model": {
+        "model_name": "UserVmPackageVersion",
+        "service": "UserVmPackageVersionsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "vm_package_version_name",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "vm_package_id": {
+            "code": "vm_package_id",
+            "title": "VM Package",
+            "title_bg": "VM пакет",
+            "type": "select",
+            "init_function": "loadVmPackageOptions",
+            "init_helper": "host",
+            "dependent_code": "vm_package_version_id",
+            "dependent_function": "loadVmPackageVersionOptions",
+            "dependent_helper": "host",
+            "relation": "vm_package_version",
+            "relation_code": "vm_package_id"
+        },
+        "vm_package_version_id": {
+            "code": "vm_package_version_id",
+            "title": "VM Package Version",
+            "title_bg": "Версия на VM пакет",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "vm_package_version_name": {
+            "code": "vm_package_version_name",
+            "title": "VM Package Version",
+            "title_bg": "Версия на VM пакет",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vm_package_version_id",
+            "init_function": "loadVmPackageVersionOptions",
+            "init_helper": "host",
+            "master_code": "vm_package_id"
+        },
+        "user_email": {
+            "code": "user_email",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "vm_package_id": {
+            "code": "vm_package_id",
+            "title": "VM Package",
+            "title_bg": "VM пакет",
+            "type": "select",
+            "init_function": "loadVmPackageOptions",
+            "init_helper": "host",
+            "dependent_code": "vm_package_version_id",
+            "dependent_function": "loadVmPackageVersionOptions",
+            "dependent_helper": "host",
+            "default_code": "vm_package_id",
+            "dependent_default_code": "vm_package_version_id"
+        },
+        "vm_package_version_id": {
+            "code": "vm_package_version_id",
+            "title": "VM Package Version",
+            "title_bg": "Версия на VM пакет",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "vm_package_version_id": {
+            "code": "vm_package_version_id",
+            "default_code": "vm_package_version_id",
+            "default_title": "VM Package Version",
+            "default_title_bg": "Версия на VM пакет\"",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

@@ -1,0 +1,51 @@
+{
+    "form": {
+        "code": "host_client_nets",
+        "title": "Networks",
+        "title_bg": "Мрежи",
+        "add_quick": 0,
+        "edit_quick": 0
+    },
+    "item": {
+        "code": "client_net",
+        "title": "Network",
+        "title_bg": "Мрежа"
+    },
+    "templates": {
+        "form": "host_client_nets",
+        "item": "host_client_net",
+        "item_edit": "host_client_net_edit"
+    }, 
+    "urls": {
+        "base": "/host/client_nets"
+    },
+    "filter_fields": {
+        "vlan_tag": null,
+        "main_vpc_id": null,
+        "main_net_id": null
+    },
+    "list_fields": {
+        "vlan_tag": null,
+        "source_domain": null,
+        "main_vpc_id": null
+    },
+    "edit_fields": {
+        "cidr": null,
+        "vlan_tag": null,
+        "active": null,
+        "dhcp": null,
+        "public": null,
+        "anycast": null,
+        "transport": null,
+        "on_link": null,
+        "gateway": null,
+        "start_address": null,
+        "end_address": null,
+        "main_vpc_id": null,
+        "main_net_id": null
+    },
+    "quick_fields": {
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

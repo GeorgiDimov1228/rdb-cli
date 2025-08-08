@@ -1,0 +1,9 @@
+{{- if .Values.cephBlockPool.enabled }}
+apiVersion: ceph.rook.io/v1
+kind: CephBlockPool
+metadata:
+  name: {{ .Values.storageClass.parameters.pool }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  {{- toYaml .Values.cephBlockPool.spec | nindent 2 }}
+{{- end }}

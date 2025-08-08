@@ -1,0 +1,152 @@
+{
+    "form": {
+        "code": "host_client_databases",
+        "title": "Databases",
+        "title_bg": "Бази данни",
+        "add_quick": 0,
+        "edit_quick": 0
+    },
+    "item": {
+        "code": "client_database",
+        "title": "Database",
+        "title_bg": "База данни"
+    },
+    "templates": {
+        "form": "host_client_databases",
+        "item": "host_client_database",
+        "item_edit": "host_client_database_edit",
+        "item_update": "host_client_database_update",
+        "item_view": "host_client_database_view"
+    },
+    "urls": {
+        "base": "/host/client_databases"
+    },
+    "filter_fields": {
+        "vm_id": null,
+        "lxc_id": null,
+        "number": null,
+        "active": null,
+        "is_active": null,
+        "no_active": null,
+        "auto_checking": null,
+        "auto_checking_on": null,
+        "auto_checking_off": null,
+        "notifications": null,
+        "notifications_on": null,
+        "notifications_off": null,
+        "health_check_region_id": null,
+        "queue_id": null,
+        "user_id": null,
+        "source_domain": null
+    },
+    "list_fields": {
+        "lxc_name": null,
+        "number": null,
+        "active": null,
+        "group": null,
+        "group_name": null,
+        "replica": null,
+        "channel": null,
+        "group_status": null,
+        "replica_status": null,
+        "server_uuid": null,
+        "server_id": null,
+        "server_version": null,
+        "db_count": null,
+        "gtid_pos": null,
+        "up_time": null,
+        "auto_checking": null,
+        "notifications": null,
+        "health_check_region_name": null,
+        "queue_name": null,
+        "source_domain": null
+    },
+    "edit_fields": {
+        "name": {
+            "update_disabled": "1"
+        },
+        "code": {
+            "update_disabled": "1"
+        },
+        "vm_id": null,
+        "lxc_id": null,
+        "number": null,
+        "host": null,
+        "port": null,
+        "username": null,
+        "password": null,
+        "active": null,
+        "group": null,
+        "group_name": null,
+        "replica": null,
+        "channel": null,
+        "healthy": null,
+        "auto_checking": null,
+        "notifications": null,
+        "health_check_region_id": null,
+        "queue_id": null,
+        "source_domain": null,
+        "installed": null,
+        "db_type_id": {
+            "update_disabled": "1"
+        },
+        "db_version_id": {
+            "update_disabled": "1"
+        },
+        "database_stack_id": {
+            "update_disabled": "1"
+        },
+        "database_id": {
+            "update_disabled": "1"
+        },
+        "cloud_provider_id": {
+            "update_disabled": "1"
+        },
+        "cloud_region_id": {
+            "update_disabled": "1"
+        },
+        "dc_id": {
+            "update_disabled": "1"
+        },
+        "product_group_id": {
+            "update_disabled": "1"
+        },
+        "product_id": {
+            "update_disabled": "1"
+        },
+        "vpc_id": {
+            "update_disabled": "1"
+        },
+        "net0_id": {
+            "update_disabled": "1"
+        },
+        "net1_id": {
+            "update_disabled": "1"
+        },
+        "key_pair_id": {
+            "update_disabled": "1"
+        },
+        "new_master_id": {
+            "update_only": "1"
+        }
+    },
+    "actions": {
+        "install_db": null
+    },
+    "quick_fields": {
+        "host": null,
+        "port": null,
+        "username": null,
+        "password": null,
+        "active": null,
+        "group": null,
+        "replica": null,
+        "channel": null,
+        "auto_checking": null,
+        "notifications": null
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name",
+    "poll": 0
+}

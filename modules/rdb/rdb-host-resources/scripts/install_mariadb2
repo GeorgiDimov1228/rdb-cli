@@ -1,0 +1,3 @@
+#!/bin/bash
+
+mysqldump -u {user} -p{password} --single-transaction --master-data=1 --gtid --routines --triggers --all-databases  > /root/{db_code}.sql

@@ -1,0 +1,711 @@
+{
+    "form": {
+        "code": "host_kube_clusters",
+        "title": "Kubernetes Clusters",
+        "title_bg": "Kubernetes клъстери"
+    },
+    "item": {
+        "code": "kube_cluster",
+        "title": "Kubernetes Cluster",
+        "title_bg": "Kubernetes клъстер"
+    },
+    "templates": {
+        "form": "host_kube_clusters",
+        "item": "host_kube_cluster",
+        "item_edit": "host_kube_cluster_edit",
+        "item_view": "host_kube_cluster_view"
+    },
+    "urls": {
+        "base": "/host/kube_clusters"
+    },
+    "model": {
+        "model_name": "KubeCluster",
+        "user_model": "UserKubeCluster",
+        "foreign_key": "kube_cluster_id",
+        "service": "KubeClustersService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "name",
+            "code",
+            "active",
+            "kube_distro_name",
+            "kube_version_name",
+            "queue_uuid",
+            "uuid",
+            "source_domain",
+            "cloud_provider_code",
+            "cloud_region_code",
+            "dc_code",
+            "master_product_group_uuid",
+            "master_product_uuid",
+            "worker_product_group_uuid",
+            "worker_product_uuid",
+            "vpc_uuid",
+            "net0_uuid",
+            "net1_uuid",
+            "installed",
+            "key_pair_uuid",
+            "master_num",
+            "worker_num",
+            "ceph_disk",
+            "kube_config",
+            "kube_storage_type_name",
+            "ceph_pool_uuid",
+            "nfs_storage_uuid"
+        ]
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "kube_distro_id": {
+            "code": "kube_distro_id",
+            "title": "Kubernetes Distribution",
+            "title_bg": "Дистрибуция на Kubernetes",
+            "type": "select",
+            "init_function": "loadKubeDistroOptions",
+            "init_helper": "host",
+            "dependent_code": "kube_version_id",
+            "dependent_function": "loadKubeVersionOptions",
+            "dependent_helper": "host"
+        },
+        "kube_version_id": {
+            "code": "kube_version_id",
+            "title": "Kubernetes Version",
+            "title_bg": "Версия на Kubernetes",
+            "type": "dependentselect"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        },
+        "queue_id": {
+            "code": "queue_id",
+            "title": "Queue",
+            "title_bg": "Опашка",
+            "type": "select",
+            "init_function": "loadQueueOptions",
+            "init_helper": "common"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "relation": "users",
+            "relation_code": "users.id"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "select",
+            "init_function": "loadSourceDomainOptions",
+            "init_helper": "cms"
+        },
+        "installed": {
+            "code": "installed",
+            "title": "Installed",
+            "title_bg": "Инсталиран",
+            "type": "group"
+        },
+        "is_installed": {
+            "code": "is_installed",
+            "title": "Is Installed",
+            "title_bg": "Инсталиран",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "installed",
+            "value": 1
+        },
+        "no_installed": {
+            "code": "no_installed",
+            "title": "Not Installed",
+            "title_bg": "Неинсталиран",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "installed",
+            "value": 0
+        },
+        "key_pair_id": {
+            "code": "key_pair_id",
+            "title": "Key Pair",
+            "title_bg": "Двойка ключове",
+            "type": "select",
+            "init_function": "loadSshKeyOptions",
+            "init_helper": "host"
+        },
+        "master_num": {
+            "code": "master_num",
+            "title": "Master Node Numbers",
+            "title_bg": "Брой Master Nodes",
+            "type": "text"
+        },
+        "worker_num": {
+            "code": "worker_num",
+            "title": "Worker Node Numbers",
+            "title_bg": "Брой Worker Nodes",
+            "type": "text"
+        },
+        "kube_storage_type_id": {
+            "code": "kube_storage_type_id",
+            "title": "Kubernetes Storage Type",
+            "title_bg": "Тип Kubernetes сторидж",
+            "type": "select",
+            "init_function": "loadKubeStorageTypeOptions",
+            "init_helper": "host"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "kube_distro_name": {
+            "code": "kube_distro_name",
+            "title": "Kubernetes Distribution",
+            "title_bg": "Дистрибуция на Kubernetes",
+            "type": "readonly"
+        },
+        "kube_version_name": {
+            "code": "kube_version_name",
+            "title": "Kubernetes Version",
+            "title_bg": "Версия на Kubernetes",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "kube_version_id",
+            "init_function": "loadKubeVersionOptions",
+            "init_helper": "host",
+            "master_code": "kube_distro_id"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        },
+        "queue_name": {
+            "code": "queue_name",
+            "title": "Queue",
+            "title_bg": "Опашка",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "queue_id",
+            "init_function": "loadQueueOptions",
+            "init_helper": "common"
+        },
+        "installed": {
+            "code": "installed",
+            "title": "Installed",
+            "title_bg": "Инсталиран",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Installed",
+                    "title_bg": "Неинсталиран"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Installed",
+                    "title_bg": "Инсталиран"
+                }
+            }
+        },
+        "master_num": {
+            "code": "master_num",
+            "title": "Master Node Numbers",
+            "title_bg": "Брой Master Nodes",
+            "type": "text"
+        },
+        "worker_num": {
+            "code": "worker_num",
+            "title": "Worker Node Numbers",
+            "title_bg": "Брой Worker Nodes",
+            "type": "text"
+        },
+        "kube_storage_type_name": {
+            "code": "kube_storage_type_name",
+            "title": "Kubernetes Storage Type",
+            "title_bg": "Тип Kubernetes сторидж",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "kube_storage_type_id",
+            "init_function": "loadKubeStorageTypeOptions",
+            "init_helper": "host"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text",
+            "validation": "required"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text",
+            "validation": "required"
+        },
+        "kube_distro_id": {
+            "code": "kube_distro_id",
+            "title": "Kubernetes Distribution",
+            "title_bg": "Дистрибуция на Kubernetes",
+            "type": "select",
+            "init_function": "loadKubeDistroOptions",
+            "init_helper": "host",
+            "dependent_code": "kube_version_id",
+            "dependent_function": "loadKubeVersionOptions",
+            "dependent_helper": "host",
+            "default_code": "kube_distro_id",
+            "dependent_default_code": "kube_version_id"
+        },
+        "kube_version_id": {
+            "code": "kube_version_id",
+            "title": "Kubernetes Version",
+            "title_bg": "Версия на Kubernetes",
+            "type": "dependentselect",
+            "validation": "required"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        },
+        "queue_id": {
+            "code": "queue_id",
+            "title": "Queue",
+            "title_bg": "Опашка",
+            "type": "select",
+            "init_function": "loadQueueOptions",
+            "init_helper": "common",
+            "default_code": "queue_id"
+        },
+        "cloud_provider_id": {
+            "code": "cloud_provider_id",
+            "title": "Cloud Provider",
+            "title_bg": "Доставчик на облачни услуги",
+            "type": "select",
+            "init_function": "loadCloudProviderOptions",
+            "init_helper": "host",
+            "dependent_code": "cloud_region_id",
+            "dependent_function": "loadCloudRegionOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "dc_id",
+            "dependent_function2": "loadDcOptions",
+            "dependent_helper2": "host",
+            "default_code": "cloud_provider_id",
+            "dependent_default_code": "cloud_region_id",
+            "dependent_default_code2": "dc_id"
+        },
+        "cloud_region_id": {
+            "code": "cloud_region_id",
+            "title": "Cloud Region",
+            "title_bg": "Регион на облачни услуги",
+            "type": "dependentselect",
+            "init_function": "loadCloudRegionOptions",
+            "init_helper": "host",
+            "dependent_code": "dc_id",
+            "dependent_function": "loadDcOptions",
+            "dependent_helper": "host"
+        },
+        "dc_id": {
+            "code": "dc_id",
+            "title": "Data Center",
+            "title_bg": "Дейта център",
+            "type": "dependentselect",
+            "validation": "required"
+        },
+        "master_product_group_id": {
+            "code": "master_product_group_id",
+            "title": "Master Product Group",
+            "title_bg": "Група артикули за Master",
+            "type": "select",
+            "init_function": "loadProductGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "master_product_id",
+            "dependent_function": "loadProductOptions",
+            "dependent_helper": "sell",
+            "default_code": "master_product_group_id",
+            "dependent_default_code": "master_product_id"
+        },
+        "master_product_id": {
+            "code": "master_product_id",
+            "title": "Master Product",
+            "title_bg": "Артикул за Master",
+            "type": "dependentselect",
+            "validation": "required"
+        },
+        "worker_product_group_id": {
+            "code": "worker_product_group_id",
+            "title": "Worker Product Group",
+            "title_bg": "Група артикули за Worker",
+            "type": "select",
+            "init_function": "loadProductGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "worker_product_id",
+            "dependent_function": "loadProductOptions",
+            "dependent_helper": "sell",
+            "default_code": "worker_product_group_id",
+            "dependent_default_code": "worker_product_id"
+        },
+        "worker_product_id": {
+            "code": "worker_product_id",
+            "title": "Worker Product",
+            "title_bg": "Артикул за Worker",
+            "type": "dependentselect",
+            "validation": "required"
+        },
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "dependent_code": "net0_id",
+            "dependent_function": "loadNetOptions",
+            "dependent_helper": "host",
+            "dependent_code_2": "net1_id",
+            "dependent_function_2": "loadNetOptions",
+            "dependent_helper_2": "host",
+            "default_code": "vpc_id",
+            "dependent_default_code": "net0_id",
+            "dependent_default_code_2": "net1_id",
+            "model": "Vpc",
+            "permission": "read"
+        },
+        "net0_id": {
+            "code": "net0_id",
+            "title": "net0 Interface",
+            "title_bg": "Интерфейс net0",
+            "type": "dependentselect",
+            "validation": "required",
+            "model": "ClientNet,Net",
+            "permission": "read"
+        },
+        "net1_id": {
+            "code": "net1_id",
+            "title": "net1 Interface",
+            "title_bg": "Интерфейс net1",
+            "type": "dependentselect",
+            "model": "ClientNet,Net",
+            "permission": "read"
+        },
+        "installed": {
+            "code": "installed",
+            "title": "Installed",
+            "title_bg": "Инсталиран",
+            "type": "checkbox"
+        },
+        "key_pair_id": {
+            "code": "key_pair_id",
+            "title": "Key Pair",
+            "title_bg": "Двойка ключове",
+            "type": "select",
+            "init_function": "loadSshKeyOptions",
+            "init_helper": "host",
+            "default_code": "key_pair_id",
+            "model": "SshKey",
+            "permission": "read"
+        },
+        "master_num": {
+            "code": "master_num",
+            "title": "Master Node Numbers",
+            "title_bg": "Брой Master Nodes",
+            "type": "text"
+        },
+        "worker_num": {
+            "code": "worker_num",
+            "title": "Worker Node Numbers",
+            "title_bg": "Брой Worker Nodes",
+            "type": "text"
+        },
+        "kube_storage_type_id": {
+            "code": "kube_storage_type_id",
+            "title": "Kubernetes Storage Type",
+            "title_bg": "Тип Kubernetes сторидж",
+            "type": "select",
+            "init_function": "loadKubeStorageTypeOptions",
+            "init_helper": "host",
+            "default_code": "kube_storage_type_id"
+        },
+        "ceph_pool_id": {
+            "code": "ceph_pool_id",
+            "title": "CEPH Pool",
+            "title_bg": "CEPH Pool",
+            "type": "select",
+            "init_function": "loadCephPoolOptions",
+            "init_helper": "host",
+            "default_code": "ceph_pool_id"
+        },
+        "nfs_storage_id": {
+            "code": "nfs_storage_id",
+            "title": "NFS Storage",
+            "title_bg": "NFS сторидж",
+            "type": "select",
+            "init_function": "loadNfsStorageOptions",
+            "init_helper": "host",
+            "default_code": "nfs_storage_id"
+        },
+        "ceph_disk": {
+            "code": "ceph_disk",
+            "title": "CEPH Disk",
+            "title_bg": "CEPH диск",
+            "type": "text"
+        },
+        "kube_config": {
+            "code": "kube_config",
+            "title": "Kubernetes Configuration",
+            "title_bg": "Kubernetes Конфигурация",
+            "type": "textarea"
+        }
+    },
+    "view_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "kube_distro_name": {
+            "code": "kube_distro_name",
+            "title": "Kubernetes Distribution",
+            "title_bg": "Дистрибуция на Kubernetes",
+            "type": "text"
+        },
+        "kube_version_name": {
+            "code": "kube_version_name",
+            "title": "Kubernetes Version",
+            "title_bg": "Версия на Kubernetes",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивна"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активна"
+                }
+            }
+        },
+        "installed": {
+            "code": "installed",
+            "title": "Installed",
+            "title_bg": "Инсталиран",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Installed",
+                    "title_bg": "Неинсталиран"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Installed",
+                    "title_bg": "Инсталиран"
+                }
+            }
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        },
+        "master_num": {
+            "code": "master_num",
+            "title": "Master Node Numbers",
+            "title_bg": "Брой Master Nodes",
+            "type": "text"
+        },
+        "worker_num": {
+            "code": "worker_num",
+            "title": "Worker Node Numbers",
+            "title_bg": "Брой Worker Nodes",
+            "type": "text"
+        },
+        "kube_storage_type_name": {
+            "code": "kube_storage_type_name",
+            "title": "Kubernetes Storage Type",
+            "title_bg": "Тип Kubernetes сторидж",
+            "type": "text"
+        },
+        "ceph_pool_name": {
+            "code": "ceph_pool_name",
+            "title": "CEPH Pool",
+            "title_bg": "CEPH Pool",
+            "type": "text"
+        },
+        "nfs_storage_name": {
+            "code": "nfs_storage_name",
+            "title": "NFS Storage",
+            "title_bg": "NFS сторидж",
+            "type": "text"
+        },
+        "ceph_disk": {
+            "code": "ceph_disk",
+            "title": "CEPH Disk",
+            "title_bg": "CEPH диск",
+            "type": "text"
+        },
+        "kube_config": {
+            "code": "kube_config",
+            "title": "Kubernetes Configuration",
+            "title_bg": "Kubernetes Конфигурация",
+            "type": "textarea"
+        }
+    },
+    "actions": {
+        "params-form": {
+            "code": "params-form",
+            "title": "Params",
+            "title_bg": "Параметри",
+            "type": "form",
+            "form_code": "host_kube_cluster_params",
+            "filter_fields": [
+                {
+                    "code": "kube_cluster_id",
+                    "source_code": "id",
+                    "type": "select"
+                }
+            ]
+        },
+        "install_kube_cluster": {
+            "code": "install_kube_cluster",
+            "title": "Install Cluster",
+            "title_bg": "Инсталира клъстер",
+            "type": "api",
+            "api_function": "start_install_kube_cluster"
+        },
+        "delete_kube_cluster": {
+            "code": "delete_kube_cluster",
+            "title": "Delete Cluster",
+            "title_bg": "Изтрива клъстер",
+            "type": "confirm_api",
+            "confirm_string": "delete",
+            "api_function": "start_delete_kube_cluster"
+        },
+        "add_kube_master": {
+            "code": "add_kube_master",
+            "title": "Add Master",
+            "title_bg": "Добави Master",
+            "type": "api",
+            "confirm_string": "add_kube_master",
+            "api_function": "start_add_kube_master"
+        },
+        "add_kube_worker": {
+            "code": "add_kube_worker",
+            "title": "Add Worker",
+            "title_bg": "Добави Worker",
+            "type": "api",
+            "confirm_string": "add_kube_worker",
+            "api_function": "start_add_kube_worker"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name",
+    "poll": 0
+}

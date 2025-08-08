@@ -1,0 +1,54 @@
+{
+    "form": {
+        "code": "host_post_installations",
+        "title": "Post Installations",
+        "title_bg": "Пост инсталации"
+    },
+    "item": {
+        "code": "post_installation",
+        "title": "Post Installation",
+        "title_bg": "Пост инсталация"
+    },
+    "templates": {
+        "form": "host_post_installations",
+        "item": "host_post_installation",
+        "item_edit": "host_post_installation_edit"
+    }, 
+    "urls": {
+        "base": "/host/post_installations"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name"
+}

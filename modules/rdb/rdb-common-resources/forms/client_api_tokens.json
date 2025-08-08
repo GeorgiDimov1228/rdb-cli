@@ -1,0 +1,51 @@
+{
+    "form": {
+        "code": "common_client_api_tokens",
+        "title": "API Tokens",
+        "title_bg": "API Токени",
+        "add_quick": 0,
+        "edit_quick": 0
+    },
+    "item": {
+        "code": "client_api_token",
+        "title": "API Token",
+        "title_bg": "API Токен"
+    },
+    "templates": {
+        "form": "common_client_api_tokens",
+        "item": "common_client_api_token",
+        "item_edit": "common_client_api_token_edit",
+        "item_update": "common_client_api_token_update",
+        "item_view": "common_client_api_token_view"
+    },
+    "urls": {
+        "base": "/common/client_api_tokens"
+    },
+    "filter_fields": {
+        "user_id": null
+    },
+    "list_fields": {
+    },
+    "edit_fields": {
+        "user_id": null,
+        "org_id": null,
+        "expires_at": {
+            "update_disabled" : 1
+        },
+        "token": {
+            "update_disabled" : 1
+        },
+        "token_id": {
+            "update_disabled" : 1
+        }
+    },
+    "view_fields": {
+    },
+    "actions": {
+        "generate": null
+    },
+    "quick_fields": {
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

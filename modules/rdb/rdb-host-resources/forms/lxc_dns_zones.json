@@ -1,0 +1,273 @@
+{
+    "form": {
+        "code": "host_lxc_dns_zones",
+        "title": "LXC DNS Zones",
+        "title_bg": "LXC DNS зони",
+        "add_quick": 0,
+        "edit_quick": 0
+    },
+    "item": {
+        "code": "host_lxc_dns_zone",
+        "title": "LXC DNS Zone",
+        "title_bg": "LXC DNS зона"
+    },
+    "templates": {
+        "form": "host_lxc_dns_zones",
+        "item": "host_lxc_dns_zone",
+        "item_edit": "host_lxc_dns_zone_edit",
+        "item_update": "host_lxc_dns_zone_update",
+        "item_view": "host_lxc_dns_zone_view"
+    },
+    "urls": {
+        "base": "/host/lxc_dns_zones"
+    },
+    "model": {
+        "model_name": "LxcDnsZone",
+        "user_model": "UserLxcDnsZone",
+        "foreign_key": "lxc_dns_zone_id",
+        "service": "LxcDnsZonesService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "lxc_uuid",
+            "dns_zone_uuid",
+            "dns_region_uuid",
+            "active",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "lxc_id": {
+            "code": "lxc_id",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "select",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host"
+        },
+        "dns_zone_id": {
+            "code": "dns_zone_id",
+            "title": "DNS Zone",
+            "title_bg": "DNS зона",
+            "type": "select",
+            "init_function": "loadDnsZoneOptions",
+            "init_helper": "host"
+        },
+        "dns_region_id": {
+            "code": "dns_region_id",
+            "title": "DNS Region",
+            "title_bg": "DNS регион",
+            "type": "select",
+            "init_function": "loadDnsRegionOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активна",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивна",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "lxc_name": {
+            "code": "lxc_name",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "lxc_id",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host"
+        },
+        "dns_zone_name": {
+            "code": "dns_zone_name",
+            "title": "DNS Zone",
+            "title_bg": "DNS зона",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "dns_zone_id",
+            "init_function": "loadDnsZoneOptions",
+            "init_helper": "host"
+        },
+        "dns_region_name": {
+            "code": "dns_region_name",
+            "title": "DNS Region",
+            "title_bg": "DNS регион",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "dns_region_id",
+            "init_function": "loadDnsRegionOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивна"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активна"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "lxc_id": {
+            "code": "lxc_id",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "select",
+            "init_function": "loadRawLxcOptions",
+            "init_helper": "host",
+            "default_code": "lxc_id",
+            "validation": "required",
+            "update_disabled": 1
+        },
+        "dns_zone_id": {
+            "code": "dns_zone_id",
+            "title": "DNS Zone",
+            "title_bg": "DNS зона",
+            "type": "select",
+            "init_function": "loadDnsZoneOptions",
+            "init_helper": "host",
+            "default_code": "dns_zone_id",
+            "validation": "required",
+            "update_disabled": 1
+        },
+        "dns_region_id": {
+            "code": "dns_region_id",
+            "title": "DNS Region",
+            "title_bg": "DNS регион",
+            "type": "select",
+            "init_function": "loadDnsRegionOptions",
+            "init_helper": "host",
+            "default_code": "dns_region_id",
+            "validation": "required",
+            "update_disabled": 1
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "checkbox",
+            "update_only": 1
+        }
+    },
+    "view_fields": {
+        "lxc_name": {
+            "code": "lxc_name",
+            "title": "Linux Container",
+            "title_bg": "Линукс контейнер",
+            "type": "text"
+        },
+        "dns_zone_name": {
+            "code": "dns_zone_name",
+            "title": "DNS Zone",
+            "title_bg": "DNS зона",
+            "type": "text"
+        },
+        "dns_region_name": {
+            "code": "dns_region_name",
+            "title": "DNS Region",
+            "title_bg": "DNS регион",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активна",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивна"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активна"
+                }
+            }
+        }
+    },
+    "actions": {
+        "activate": {
+            "code": "activate",
+            "title": "Activate",
+            "title_bg": "Активирай",
+            "type": "api",
+            "api_function": "start_activate"
+        },
+        "deactivate": {
+            "code": "deactivate",
+            "title": "Deactivate",
+            "title_bg": "Деактивирай",
+            "type": "api",
+            "api_function": "start_deactivate"
+        }
+    },
+    "quick_fields": {
+        "lxc_id": {
+            "code": "lxc_id",
+            "default_code": "lxc_id",
+            "default_title": "Linux Container",
+            "default_title_bg": "Линукс контейнер",
+            "required": true
+        },
+        "dns_zone_id": {
+            "code": "dns_zone_id",
+            "default_code": "dns_zone_id",
+            "default_title": "DNS Zone",
+            "default_title_bg": "DNS зона",
+            "required": true
+        },
+        "dns_region_id": {
+            "code": "dns_region_id",
+            "default_code": "dns_region_id",
+            "default_title": "DNS Region",
+            "default_title_bg": "DNS регион",
+            "required": true
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

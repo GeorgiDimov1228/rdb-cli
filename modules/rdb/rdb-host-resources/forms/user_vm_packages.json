@@ -1,0 +1,132 @@
+{
+    "form": {
+        "code": "host_user_vm_packages",
+        "title": "VM Packages Users",
+        "title_bg": "Потребители на VM пакети"
+    },
+    "item": {
+        "code": "host_user_vm_package",
+        "title": "VM Package Users",
+        "title_bg": "Потребители на VM пакет"
+    },
+    "templates": {
+        "form": "host_user_vm_packages",
+        "item": "host_user_vm_package",
+        "item_edit": "host_user_vm_package_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_vm_packages"
+    },
+    "filter_fields": {
+        "vm_package_id": {
+            "code": "vm_package_id",
+            "title": "VM Package",
+            "title_bg": "VM пакет",
+            "type": "select",
+            "init_function": "loadVmPackageOptions",
+            "init_helper": "host"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "vm_package_name": {
+            "code": "vm_package_name",
+            "title": "VM Package",
+            "title_bg": "VM пакет",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "vm_package_id",
+            "init_function": "loadVmPackageOptions",
+            "init_helper": "host"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_name": {
+            "code": "role_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "vm_package_id": {
+            "code": "vm_package_id",
+            "title": "VM Package",
+            "title_bg": "VM пакет",
+            "type": "select",
+            "init_function": "loadVmPackageOptions",
+            "init_helper": "host",
+            "default_code": "vm_package_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "vm_package_id": {
+            "code": "vm_package_id",
+            "default_code": "vm_package_id",
+            "default_title": "VM Package",
+            "default_title_bg": "VM пакет",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

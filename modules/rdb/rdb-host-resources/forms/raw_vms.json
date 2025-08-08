@@ -1,0 +1,55 @@
+{
+    "form": {
+        "code": "host_raw_vms",
+        "title": "Raw VMs",
+        "title_bg": "Raw VMs"
+    },
+    "item": {
+        "code": "raw_vm",
+        "title": "Raw VM",
+        "title_bg": "Raw VM"
+    },
+    "templates": {
+        "form": "host_raw_vms",
+        "item": "host_raw_vm",
+        "item_edit": "host_raw_vm_edit",
+        "item_view": "host_raw_vm_view"
+    }, 
+    "urls": {
+        "base": "/host/raw_vms"
+    },
+    "filter_fields": {
+        "hostname": {
+            "code": "hostname",
+            "title": "Host Name",
+            "title_bg": "Име на хоста",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "hostname": {
+            "code": "hostname",
+            "title": "Host Name",
+            "title_bg": "Име на хоста",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "hostname": {
+            "code": "hostname",
+            "title": "Host Name",
+            "title_bg": "Име на хоста",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "hostname": {
+            "code": "hostname",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "hostname"
+}

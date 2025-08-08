@@ -1,0 +1,152 @@
+{
+    "form": {
+        "code": "host_user_kv_db_types",
+        "title": "KV DB Types Users",
+        "title_bg": "Потребители на типове на KV бази данни"
+    },
+    "item": {
+        "code": "host_user_kv_db_type",
+        "title": "KV DB Type Users",
+        "title_bg": "Потребители на тип на KV база данни"
+    },
+    "templates": {
+        "form": "host_user_kv_db_types",
+        "item": "host_user_kv_db_type",
+        "item_edit": "host_user_kv_db_type_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_kv_db_types"
+    },
+    "model": {
+        "model_name": "UserKvDbType",
+        "service": "UserKvDbTypesService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "kv_db_type_name",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "kv_db_type_id": {
+            "code": "kv_db_type_id",
+            "title": "KV DB Type",
+            "title_bg": "Тип на KV база данни",
+            "type": "select",
+            "init_function": "loadKvDbTypeOptions",
+            "init_helper": "host"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "kv_db_type_name": {
+            "code": "kv_db_type_name",
+            "title": "KV DB Type",
+            "title_bg": "Тип на KV база данни",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "kv_db_type_id",
+            "init_function": "loadKvDbTypeOptions",
+            "init_helper": "host"
+        },
+        "user_email": {
+            "code": "user_email",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "kv_db_type_id": {
+            "code": "kv_db_type_id",
+            "title": "KV DB Type",
+            "title_bg": "Тип на KV база данни",
+            "type": "select",
+            "init_function": "loadKvDbTypeOptions",
+            "init_helper": "host",
+            "default_code": "kv_db_type_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "kv_db_type_id": {
+            "code": "kv_db_type_id",
+            "default_code": "kv_db_type_id",
+            "default_title": "KV DB Type",
+            "default_title_bg": "Тип на KV база данни",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

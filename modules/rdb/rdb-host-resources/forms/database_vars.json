@@ -1,0 +1,127 @@
+{
+    "form": {
+        "code": "host_database_vars",
+        "title": "Database Variables",
+        "title_bg": "Променливи на бази данни"
+    },
+    "item": {
+        "code": "host_database_var",
+        "title": "Database Variable",
+        "title_bg": "Променлива на база данни"
+    },
+    "templates": {
+        "form": "host_database_vars",
+        "item": "host_database_var",
+        "item_edit": "host_database_var_edit"
+    }, 
+    "urls": {
+        "base": "/host/database_vars"
+    },
+    "model": {
+        "model_name": "DatabaseVar",
+        "user_model": "UserDatabaseVar",
+        "foreign_key": "database_var_id",
+        "service": "DatabaseVarsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "code",
+            "value",
+            "database_uuid",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "database_id": {
+            "code": "database_id",
+            "title": "Database",
+            "title_bg": "База данни",
+            "type": "select",
+            "init_function": "loadRawDatabaseOptions",
+            "init_helper": "host"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "database_name": {
+            "code": "database_name",
+            "title": "Database",
+            "title_bg": "База данни",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "database_id",
+            "init_function": "loadRawDatabaseOptions",
+            "init_helper": "host"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "database_id": {
+            "code": "database_id",
+            "title": "Database",
+            "title_bg": "База данни",
+            "type": "select",
+            "init_function": "loadRawDatabaseOptions",
+            "init_helper": "host",
+            "default_code": "database_id"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "database_id": {
+            "code": "database_id",
+            "default_code": "database_id",
+            "default_title": "Database",
+            "default_title_bg": "База данни",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "code"
+}

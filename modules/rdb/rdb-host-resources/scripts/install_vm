@@ -1,0 +1,84 @@
+#!/bin/bash
+
+disk_type={disk_type}
+disk1_size={disk1_size}
+net0={net0}
+net1={net1}
+net2={net2}
+
+qm create {vmid} --name {hostname} --memory {memory} --cpu {cpu_type} --cores {cores} --sockets {sockets} --numa {numa} --agent 1 --onboot 1
+if [[ $disk_type == "LVM-Thin" ]]; then
+  qm importdisk {vmid} {images_path}{image_file} {disk0}
+fi
+if [[ $disk_type == "Ceph-Pool" ]]; then
+  qm importdisk {vmid} {images_path}{image_file} {disk0}
+fi
+if [[ $disk_type == "ZFS" ]]; then
+  qm importdisk {vmid} {images_path}{image_file} {disk0}
+fi
+if [[ $disk_type == "Directory" ]]; then
+  qm importdisk {vmid} {images_path}{image_file} {disk0} --format qcow2
+fi
+qm set {vmid} --net0 virtio,bridge={bridge0},firewall=1,mtu={mtu0}
+if [[ -n $net1 ]]; then
+  qm set {vmid} --net1 virtio,bridge={bridge1},firewall=1,mtu={mtu1}
+fi
+if [[ -n $net2 ]]; then
+  qm set {vmid} --net2 virtio,bridge={bridge2},firewall=1,mtu={mtu2}
+fi
+if [[ $disk_type == "LVM-Thin" ]]; then
+  qm set {vmid} --scsihw virtio-scsi-pci --scsi0 {disk0}:vm-{vmid}-disk-0
+fi
+if [[ $disk_type == "Ceph-Pool" ]]; then
+  qm set {vmid} --scsihw virtio-scsi-pci --scsi0 {disk0}:vm-{vmid}-disk-0
+fi
+if [[ $disk_type == "ZFS" ]]; then
+  qm set {vmid} --scsihw virtio-scsi-pci --scsi0 {disk0}:vm-{vmid}-disk-0
+fi
+if [[ $disk_type == "Directory" ]]; then
+  qm set {vmid} --scsihw virtio-scsi-pci --scsi0 {disk0}:{vmid}/vm-{vmid}-disk-0.qcow2,discard=on
+fi
+qm set {vmid} --ide2 {disk0}:cloudinit
+qm set {vmid} --boot c --bootdisk scsi0
+qm set {vmid} --serial0 socket
+qm set {vmid} --ipconfig0 {ipconfig0}
+if [[ -n $net1 ]]; then
+  qm set {vmid} --ipconfig1 {ipconfig1}
+fi
+if [[ -n $net2 ]]; then
+  qm set {vmid} --ipconfig2 {ipconfig2}
+fi
+qm set {vmid} --nameserver "{nameserver}"
+qm set {vmid} --ciuser {ciuser}
+#qm set {vmid} --cipassword {cipassword}
+qm set {vmid} --sshkey {host_tmp_path}pub_key
+sleep 30
+qm resize {vmid} scsi0 {disk0_size}G
+if [[ -n $disk1_size ]]; then
+  if [[ $disk_type == "LVM-Thin" ]]; then
+    qm set {vmid} --scsihw virtio-scsi-pci --scsi1 {disk0}:$disk1_size
+  fi
+  if [[ $disk_type == "Ceph-Pool" ]]; then
+    qm set {vmid} --scsihw virtio-scsi-pci --scsi1 {disk0}:$disk1_size
+  fi
+  if [[ $disk_type == "ZFS" ]]; then
+    qm set {vmid} --scsihw virtio-scsi-pci --scsi1 {disk0}:$disk1_size
+  fi
+  if [[ $disk_type == "Directory" ]]; then
+    qm set {vmid} --scsihw virtio-scsi-pci --scsi1 {disk0}:$disk1_size,discard=on
+  fi
+fi
+#pvesh create /nodes/{pm_node}/qemu/{vmid}/firewall/rules -type out -action DROP -enable 1 -dest 192.168.0.0/16 -pos 1
+#pvesh create /nodes/{pm_node}/qemu/{vmid}/firewall/rules -type out -action DROP -enable 1 -dest 172.16.0.0/12 -pos 2
+#pvesh create /nodes/{pm_node}/qemu/{vmid}/firewall/rules -type out -action DROP -enable 1 -dest 10.0.0.0/8 -pos 3
+#if [[ -n $net0 ]]; then
+  #pvesh create /nodes/{pm_node}/qemu/{vmid}/firewall/rules -type out -action ACCEPT -enable 1 -dest {net0} -pos 0
+#fi
+#if [[ -n $net1 ]]; then
+  #pvesh create /nodes/{pm_node}/qemu/{vmid}/firewall/rules -type out -action ACCEPT -enable 1 -dest {net1} -pos 0
+#fi
+#if [[ -n $net2 ]]; then
+  #pvesh create /nodes/{pm_node}/qemu/{vmid}/firewall/rules -type out -action ACCEPT -enable 1 -dest {net2} -pos 0
+#fi
+pvesh set /nodes/{pm_node}/qemu/{vmid}/firewall/options -enable 1 -policy_in ACCEPT -macfilter 0
+qm start {vmid}

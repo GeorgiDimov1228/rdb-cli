@@ -1,0 +1,5 @@
+#!/bin/bash
+
+ssh -o "StrictHostKeyChecking no" -i host_id_rsa -T {host_user}@{host} <<ENDSSH
+/ip firewall address-list add address={address} list={list}
+ENDSSH

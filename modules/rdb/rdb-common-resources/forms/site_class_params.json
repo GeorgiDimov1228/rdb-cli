@@ -1,0 +1,100 @@
+{
+    "form": {
+        "code": "common_site_class_params",
+        "title": "Site Class Params",
+        "title_bg": "Параметри на класа на сайта"
+    },
+    "item": {
+        "code": "common_site_class_param",
+        "title": "Site Class Param",
+        "title_bg": "Параметри на класа на сайта"
+    },
+    "templates": {
+        "form": "common_site_class_params",
+        "item": "common_site_class_param",
+        "item_edit": "common_site_class_param_edit"
+    }, 
+    "urls": {
+        "base": "/common/site_class_params"
+    },
+    "filter_fields": {
+        "site_class_id": {
+            "code": "site_class_id",
+            "title": "Site Class",
+            "title_bg": "Клас на сайта",
+            "type": "select",
+            "init_function": "loadSiteClassOptions",
+            "init_helper": "common"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "site_class_id": {
+            "code": "site_class_id",
+            "title": "Site Class",
+            "title_bg": "Клас на сайта",
+            "type": "select",
+            "init_function": "loadSiteClassOptions",
+            "init_helper": "common",
+            "default_code": "site_class_id"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "site_class_id": {
+            "code": "site_class_id",
+            "default_code": "site_class_id",
+            "default_title": "Site Class",
+            "default_title_bg": "Клас на сайта",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

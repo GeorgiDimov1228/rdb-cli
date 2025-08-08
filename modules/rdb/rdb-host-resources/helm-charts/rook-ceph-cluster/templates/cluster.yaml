@@ -1,0 +1,26 @@
+{{- if .Values.cephCluster.enabled }}
+apiVersion: ceph.rook.io/v1
+kind: CephCluster
+metadata:
+  name: ceph-storage
+  namespace: {{ .Release.Namespace }}
+spec:
+  cephVersion:
+    image: {{ .Values.cephCluster.spec.cephVersion.image }}
+  dataDirHostPath: {{ .Values.cephCluster.spec.dataDirHostPath }}
+  mon:
+  {{- toYaml .Values.cephCluster.spec.mon | nindent 4 }}
+  dashboard:
+  {{- toYaml .Values.cephCluster.spec.dashboard | nindent 4 }}
+  storage:
+    useAllNodes: {{ .Values.cephCluster.spec.storage.useAllNodes }}
+    useAllDevices: {{ .Values.cephCluster.spec.storage.useAllDevices }}
+    nodes:
+      {{- range .Values.cephCluster.spec.storage.nodeConfig }}
+      - name: {{ .name | quote }}
+        devices:
+          {{- range .devices }}
+          - name: {{ . | quote }}
+          {{- end }}
+      {{- end }}
+{{- end }}

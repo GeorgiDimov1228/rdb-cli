@@ -1,0 +1,329 @@
+{
+    "form": {
+        "code": "host_fw_rules",
+        "title": "Firewall Rules",
+        "title_bg": "Firewall правила",
+        "add_quick": 0,
+        "edit_quick": 0
+    },
+    "item": {
+        "code": "fw_rule",
+        "title": "Firewall Rule",
+        "title_bg": "Firewall правило"
+    },
+    "templates": {
+        "form": "host_fw_rules",
+        "item": "host_fw_rule",
+        "item_edit": "host_fw_rule_edit",
+        "item_update": "host_fw_rule_update",
+        "item_view": "host_fw_rule_view"
+    },
+    "urls": {
+        "base": "/host/fw_rules"
+    },
+    "model": {
+        "model_name": "FwRule",
+        "user_model": "UserFwRule",
+        "foreign_key": "fw_rule_id",
+        "service": "FwRulesService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "name",
+            "code",
+            "fw_group_uuid",
+            "active",
+            "net_protocol_name",
+            "src_address",
+            "dst_port",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "fw_group_id": {
+            "code": "fw_group_id",
+            "title": "Firewall Group",
+            "title_bg": "Firewall група",
+            "type": "select",
+            "init_function": "loadFwGroupOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активно",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активно",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивно",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        },
+        "net_protocol_id": {
+            "code": "net_protocol_id",
+            "title": "Network Protocol",
+            "title_bg": "Мрежов протокол",
+            "type": "select",
+            "init_function": "loadNetProtocolFirewallOptions",
+            "init_helper": "host"
+        },
+        "src_address": {
+            "code": "src_address",
+            "title": "Source Address",
+            "title_bg": "Адрес на източника",
+            "type": "text"
+        },
+        "dst_port": {
+            "code": "dst_port",
+            "title": "Destination Port",
+            "title_bg": "Порт на дестинацията",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "fw_group_name": {
+            "code": "fw_group_name",
+            "title": "Firewall Group",
+            "title_bg": "Firewall група",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "fw_group_id",
+            "init_function": "loadFwGroupOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активно",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive", 
+                    "title_bg": "Неактивно"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активно"
+                }
+            }
+        },
+        "net_protocol_name": {
+            "code": "net_protocol_name",
+            "title": "Network Protocol",
+            "title_bg": "Mрежов протокол",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "net_protocol_id",
+            "init_function": "loadNetProtocolFirewallOptions",
+            "init_helper": "host"
+        },
+        "src_address": {
+            "code": "src_address",
+            "title": "Source Address",
+            "title_bg": "Адрес на източника",
+            "type": "text"
+        },
+        "dst_port": {
+            "code": "dst_port",
+            "title": "Destination Port",
+            "title_bg": "Порт на дестинацията",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "fw_group_id": {
+            "code": "fw_group_id",
+            "title": "Firewall Group",
+            "title_bg": "Firewall група",
+            "type": "select",
+            "init_function": "loadFwGroupOptions",
+            "init_helper": "host",
+            "default_code": "fw_group_id",
+            "update_disabled": 1
+        },
+        "net_protocol_id": {
+            "code": "net_protocol_id",
+            "title": "Network Protocol",
+            "title_bg": "Мрежов протокол",
+            "type": "select",
+            "init_function": "loadNetProtocolFirewallOptions",
+            "init_helper": "host",
+            "default_code": "net_protocol_id",
+            "update_disabled": 1
+        },
+        "src_address": {
+            "code": "src_address",
+            "title": "Source Address",
+            "title_bg": "Адрес на източника",
+            "type": "text",
+            "update_disabled": 1
+        },
+        "dst_port": {
+            "code": "dst_port",
+            "title": "Destination Port",
+            "title_bg": "Порт на дестинацията",
+            "type": "text",
+            "update_disabled": 1
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "update_only": 1,
+            "update_disabled": 1
+        }
+    },
+    "view_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "fw_group_name": {
+            "code": "fw_group_name",
+            "title": "Firewall Group",
+            "title_bg": "Firewall група",
+            "type": "text"
+        },
+        "net_protocol_name": {
+            "code": "net_protocol_name",
+            "title": "Network Protocol",
+            "title_bg": "Мрежов протокол",
+            "type": "text"
+        },
+        "src_address": {
+            "code": "src_address",
+            "title": "Source Address",
+            "title_bg": "Адрес на източника",
+            "type": "text"
+        },
+        "dst_port": {
+            "code": "dst_port",
+            "title": "Destination Port",
+            "title_bg": "Порт на дестинацията",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активно",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивно"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активно"
+                }
+            }
+        }
+    },
+    "actions": {
+        "activate": {
+            "code": "activate",
+            "title": "Activate",
+            "title_bg": "Активирай",
+            "type": "api",
+            "api_function": "start_activate"
+        },
+        "deactivate": {
+            "code": "deactivate",
+            "title": "Deactivate",
+            "title_bg": "Деактивирай",
+            "type": "api",
+            "api_function": "start_deactivate"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "fw_group_id": {
+            "code": "fw_group_id",
+            "default_code": "fw_group_id",
+            "default_title": "Firewall Group",
+            "default_title_bg": "Firewall група",
+            "required": true
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name"
+}

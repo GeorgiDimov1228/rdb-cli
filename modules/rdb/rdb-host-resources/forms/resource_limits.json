@@ -1,0 +1,480 @@
+{
+    "form": {
+        "code": "host_resource_limits",
+        "title": "Resource Limits",
+        "title_bg": "Ресурсни лимити"
+    },
+    "item": {
+        "code": "host_resource_limit",
+        "title": "Resource Limit",
+        "title_bg": "Ресурсен лимит"
+    },
+    "templates": {
+        "form": "host_resource_limits",
+        "item": "host_resource_limit",
+        "item_edit": "host_resource_limit_edit",
+        "item_view": "host_resource_limit_view"
+    },
+    "urls": {
+        "base": "/host/resource_limits"
+    },
+    "model": {
+        "model_name": "ResourceLimit",
+        "user_model": "UserResourceLimit",
+        "foreign_key": "resource_limit_id",
+        "service": "ResourceLimitsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "name",
+            "priority",
+            "trial",
+            "active",
+            "cloud_provider_code",
+            "cloud_region_code",
+            "dc_code",
+            "granted",
+            "used",
+            "available",
+            "credits",
+            "cloud_resource_code",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "cloud_provider_id": {
+            "code": "cloud_provider_id",
+            "title": "Cloud Provider",
+            "title_bg": "Доставчик на облачни услуги",
+            "type": "select",
+            "init_function": "loadCloudProviderOptions",
+            "init_helper": "host",
+            "dependent_code": "cloud_region_id",
+            "dependent_function": "loadCloudRegionOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "dc_id",
+            "dependent_function2": "loadDcOptions",
+            "dependent_helper2": "host"
+        },
+        "cloud_region_id": {
+            "code": "cloud_region_id",
+            "title": "Cloud Region",
+            "title_bg": "Регион на облачни услуги",
+            "type": "dependentselect",
+            "init_function": "loadCloudRegionOptions",
+            "init_helper": "host",
+            "dependent_code": "dc_id",
+            "dependent_function": "loadDcOptions",
+            "dependent_helper": "host"
+        },
+        "dc_id": {
+            "code": "dc_id",
+            "title": "Data Center",
+            "title_bg": "Дейта център",
+            "type": "dependentselect"
+        },
+        "cloud_resource_id": {
+            "code": "cloud_resource_id",
+            "title": "Cloud Resource",
+            "title_bg": "Ресурс на облака",
+            "type": "select",
+            "init_function": "loadCloudResourceOptions",
+            "init_helper": "host"
+        },
+        "priority": {
+            "code": "priority",
+            "title": "Priority",
+            "title_bg": "Приоритет",
+            "type": "text"
+        },
+        "trial": {
+            "code": "trial",
+            "title": "Trial",
+            "title_bg": "Пробен`",
+            "type": "group"
+        },
+        "is_trial": {
+            "code": "is_trial",
+            "title": "Is Trial",
+            "title_bg": "Пробен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "trial",
+            "value": 1
+        },
+        "no_trial": {
+            "code": "no_trial",
+            "title": "Not Trial",
+            "title_bg": "Не е пробен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "trial",
+            "value": 0
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "relation": "users",
+            "relation_code": "users.id"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "cloud_provider_name": {
+            "code": "cloud_provider_name",
+            "title": "Cloud Provider",
+            "title_bg": "Доставчик на облачни услуги",
+            "type": "readonly"
+        },
+        "cloud_region_name": {
+            "code": "cloud_region_name",
+            "title": "Cloud Region",
+            "title_bg": "Регион на облачни услуги",
+            "type": "readonly"
+        },
+        "dc_name": {
+            "code": "dc_name",
+            "title": "Data Center",
+            "title_bg": "Дейта център",
+            "type": "readonly"
+        },
+        "cloud_resource_name": {
+            "code": "cloud_resource_name",
+            "title": "Cloud Resource",
+            "title_bg": "Ресурс на облака",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "cloud_resource_id",
+            "init_function": "loadCloudResourceOptions",
+            "init_helper": "host"
+        },
+        "granted": {
+            "code": "granted",
+            "title": "Granted",
+            "title_bg": "Предоставени",
+            "type": "text"
+        },
+        "used": {
+            "code": "used",
+            "title": "Used",
+            "title_bg": "Използвани",
+            "type": "text"
+        },
+        "available": {
+            "code": "available",
+            "title": "Available",
+            "title_bg": "Налични",
+            "type": "text"
+        },
+        "credits": {
+            "code": "credits",
+            "title": "Credits",
+            "title_bg": "Кредити",
+            "type": "text"
+        },
+        "priority": {
+            "code": "priority",
+            "title": "Priority",
+            "title_bg": "Приоритет",
+            "type": "text"
+        },
+        "trial": {
+            "code": "trial",
+            "title": "Trial",
+            "title_bg": "Пробен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Not Trial",
+                    "title_bg": "Не е пробен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Trial",
+                    "title_bg": "Пробен"
+                }
+            }
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "cloud_provider_id": {
+            "code": "cloud_provider_id",
+            "title": "Cloud Provider",
+            "title_bg": "Доставчик на облачни услуги",
+            "type": "select",
+            "init_function": "loadCloudProviderOptions",
+            "init_helper": "host",
+            "dependent_code": "cloud_region_id",
+            "dependent_function": "loadCloudRegionOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "dc_id",
+            "dependent_function2": "loadDcOptions",
+            "dependent_helper2": "host",
+            "default_code": "cloud_provider_id",
+            "dependent_default_code": "cloud_region_id",
+            "dependent_default_code2": "dc_id"
+        },
+        "cloud_region_id": {
+            "code": "cloud_region_id",
+            "title": "Cloud Region",
+            "title_bg": "Регион на облачни услуги",
+            "type": "dependentselect",
+            "init_function": "loadCloudRegionOptions",
+            "init_helper": "host",
+            "dependent_code": "dc_id",
+            "dependent_function": "loadDcOptions",
+            "dependent_helper": "host"
+        },
+        "dc_id": {
+            "code": "dc_id",
+            "title": "Data Center",
+            "title_bg": "Дейта център",
+            "type": "dependentselect"
+        },
+        "cloud_resource_id": {
+            "code": "cloud_resource_id",
+            "title": "Cloud Resource",
+            "title_bg": "Ресурс на облака",
+            "type": "select",
+            "init_function": "loadCloudResourceOptions",
+            "init_helper": "host",
+            "default_code": "cloud_resource_id"
+        },
+        "granted": {
+            "code": "granted",
+            "title": "Granted",
+            "title_bg": "Предоставени",
+            "type": "text"
+        },
+        "used": {
+            "code": "used",
+            "title": "Used",
+            "title_bg": "Използвани",
+            "type": "text"
+        },
+        "available": {
+            "code": "available",
+            "title": "Available",
+            "title_bg": "Налични",
+            "type": "text"
+        },
+        "priority": {
+            "code": "priority",
+            "title": "Priority",
+            "title_bg": "Приоритет",
+            "type": "text"
+        },
+        "trial": {
+            "code": "trial",
+            "title": "Trial",
+            "title_bg": "Пробна",
+            "type": "checkbox"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "view_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "cloud_provider_name": {
+            "code": "cloud_provider_name",
+            "title": "Cloud Provider",
+            "title_bg": "Доставчик на облачни услуги",
+            "type": "text"
+        },
+        "cloud_region_name": {
+            "code": "cloud_region_name",
+            "title": "Cloud Region",
+            "title_bg": "Регион на облачни услуги",
+            "type": "text"
+        },
+        "dc_name": {
+            "code": "dc_name",
+            "title": "Data Center",
+            "title_bg": "Дейта център",
+            "type": "text"
+        },
+        "cloud_resource_name": {
+            "code": "cloud_resource_name",
+            "title": "Cloud Resource",
+            "title_bg": "Ресурс на облака",
+            "type": "text"
+        },
+        "granted": {
+            "code": "granted",
+            "title": "Granted",
+            "title_bg": "Предоставени",
+            "type": "text"
+        },
+        "used": {
+            "code": "used",
+            "title": "Used",
+            "title_bg": "Използвани",
+            "type": "text"
+        },
+        "available": {
+            "code": "available",
+            "title": "Available",
+            "title_bg": "Налични",
+            "type": "text"
+        },
+        "credits": {
+            "code": "credits",
+            "title": "Credits",
+            "title_bg": "Кредити",
+            "type": "text"
+        },
+        "priority": {
+            "code": "priority",
+            "title": "Priority",
+            "title_bg": "Приоритет",
+            "type": "text"
+        }
+    },
+    "actions": {
+        "calculate": {
+            "code": "calculate",
+            "title": "Calculate",
+            "title_bg": "Калкулира",
+            "type": "api",
+            "api_function": "start_calculate"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "cloud_provider_id": {
+            "code": "cloud_provider_id",
+            "default_code": "cloud_provider_id",
+            "default_title": "Cloud Provider",
+            "default_title_bg": "Доставчик на облачни услуги",
+            "required": false
+        },
+        "cloud_resource_id": {
+            "code": "cloud_resource_id",
+            "default_code": "cloud_resource_id",
+            "default_title": "Cloud Resource",
+            "default_title_bg": "Ресурс на облака",
+            "required": true
+        },
+        "granted": {
+            "code": "granted",
+            "default_value": 0,
+            "required": false
+        },
+        "used": {
+            "code": "used",
+            "default_value": 0,
+            "required": false
+        },
+        "available": {
+            "code": "available",
+            "default_value": 0,
+            "required": false
+        },
+        "priority": {
+            "code": "priority",
+            "default_value": 0,
+            "required": false
+        },
+        "trial": {
+            "code": "trial",
+            "default_value": 0,
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "trial",
+    "order2": "name"
+}

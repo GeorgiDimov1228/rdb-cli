@@ -1,0 +1,174 @@
+{
+    "form": {
+        "code": "host_user_nfs_storage_params",
+        "title": "NFS Storage Params Users",
+        "title_bg": "Потребители на параметри на NFS сторидж"
+    },
+    "item": {
+        "code": "host_user_nfs_storage_param",
+        "title": "NFS Storage Param Users",
+        "title_bg": "Потребители на параметър на NFS сторидж"
+    },
+    "templates": {
+        "form": "host_user_nfs_storage_params",
+        "item": "host_user_nfs_storage_param",
+        "item_edit": "host_user_nfs_storage_param_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_nfs_storage_params"
+    },
+    "model": {
+        "model_name": "UserNfsStorageParam",
+        "service": "UserNfsStorageParamsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "nfs_storage_param_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "nfs_storage_id": {
+            "code": "nfs_storage_id",
+            "title": "NFS Storage",
+            "title_bg": "NFS сторидж",
+            "type": "select",
+            "init_function": "loadNfsStorageOptions",
+            "init_helper": "host",
+            "dependent_code": "nfs_storage_param_id",
+            "dependent_function": "loadNfsStorageParamOptions",
+            "dependent_helper": "host",
+            "relation": "nfs_storage_param",
+            "relation_code": "nfs_storage_id"
+        },
+        "nfs_storage_param_id": {
+            "code": "nfs_storage_param_id",
+            "title": "NFS Storage Param",
+            "title_bg": "Параметър на NFS сторидж",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "nfs_storage_param_code": {
+            "code": "nfs_storage_param_code",
+            "title": "NFS Storage Param",
+            "title_bg": "Параметър на NFS Storage",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "nfs_storage_param_id",
+            "init_function": "loadNfsStorageOptions",
+            "init_helper": "host",
+            "master_code": "nfs_storage_id"
+        },
+        "user_email": {
+            "code": "user_email",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        },
+        "source_domain": {
+            "code": "source_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "readonly"
+        }
+    },
+    "edit_fields": {
+        "nfs_storage_id": {
+            "code": "nfs_storage_id",
+            "title": "NFS Storage",
+            "title_bg": "NFS сторидж",
+            "type": "select",
+            "init_function": "loadNfsStorageOptions",
+            "init_helper": "host",
+            "dependent_code": "nfs_storage_param_id",
+            "dependent_function": "loadNfsStorageParamOptions",
+            "dependent_helper": "host",
+            "default_code": "nfs_storage_id",
+            "dependent_default_code": "nfs_storage_param_id"
+        },
+        "nfs_storage_param_id": {
+            "code": "nfs_storage_param_id",
+            "title": "NFS Storage Param",
+            "title_bg": "Параметър на NFS сторидж",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "nfs_storage_param_id": {
+            "code": "nfs_storage_param_id",
+            "default_code": "nfs_storage_param_id",
+            "default_title": "NFS Storage Param",
+            "default_title_bg": "Параметър на NFS сторидж",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

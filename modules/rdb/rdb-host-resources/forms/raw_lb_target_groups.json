@@ -1,0 +1,55 @@
+{
+    "form": {
+        "code": "host_raw_lb_target_groups",
+        "title": "Raw LB Target Groups",
+        "title_bg": "Raw LB таргет групии"
+    },
+    "item": {
+        "code": "raw_lb_target_group",
+        "title": "Raw LB Target Group",
+        "title_bg": "Raw LB таргет група"
+    },
+    "templates": {
+        "form": "host_raw_lb_target_groups",
+        "item": "host_raw_lb_target_group",
+        "item_edit": "host_raw_lb_target_group_edit",
+        "item_view": "host_raw_lb_target_group_view"
+    }, 
+    "urls": {
+        "base": "/host/raw_lb_target_groups"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Име",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Име",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Име",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "name"
+}

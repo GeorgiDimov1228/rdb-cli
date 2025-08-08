@@ -1,0 +1,155 @@
+{
+    "form": {
+        "code": "common_param_template_items",
+        "title": "Param Template Items",
+        "title_bg": "Елементи на шаблони на параметри"
+    },
+    "item": {
+        "code": "common_param_template_item",
+        "title": "Param Template Item",
+        "title_bg": "Елемент на шаблони на параметри"
+    },
+    "templates": {
+        "form": "common_param_template_items",
+        "item": "common_param_template_item",
+        "item_edit": "common_param_template_item_edit"
+    }, 
+    "urls": {
+        "base": "/common/param_template_items"
+    },
+    "filter_fields": {
+        "param_template_id": {
+            "code": "param_template_id",
+            "title": "Param Template",
+            "title_bg": "Шаблон на параметри",
+            "type": "select",
+            "init_function": "loadParamTemplateOptions",
+            "init_helper": "common"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "title": {
+            "code": "title",
+            "title": "Title",
+            "title_bg": "Заглавие",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        },
+        "description": {
+            "code": "description",
+            "title": "Description",
+            "title_bg": "Описание",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "title": {
+            "code": "title",
+            "title": "Title",
+            "title_bg": "Заглавие",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        },
+        "description": {
+            "code": "description",
+            "title": "Description",
+            "title_bg": "Описание",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "param_template_id": {
+            "code": "param_template_id",
+            "title": "Param Template",
+            "title_bg": "Шаблон на параметри",
+            "type": "select",
+            "init_function": "loadParamTemplateOptions",
+            "init_helper": "common",
+            "default_code": "param_template_id"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "title": {
+            "code": "title",
+            "title": "Title",
+            "title_bg": "Заглавие",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        },
+        "description": {
+            "code": "description",
+            "title": "Description",
+            "title_bg": "Описание",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "param_template_id": {
+            "code": "param_template_id",
+            "default_code": "param_template_id",
+            "default_title": "Param Template",
+            "default_title_bg": "Шаблон на параметри",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "number"
+}

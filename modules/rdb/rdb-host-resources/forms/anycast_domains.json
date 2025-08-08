@@ -1,0 +1,162 @@
+{
+    "form": {
+        "code": "host_anycast_domains",
+        "title": "Anycast Domains",
+        "title_bg": "Anycast домейни"
+    },
+    "item": {
+        "code": "anycast_domain",
+        "title": "Anycast Domain",
+        "title_bg": "Anycast домейн"
+    },
+    "templates": {
+        "form": "host_anycast_domains",
+        "item": "host_anycast_domain",
+        "item_edit": "host_anycast_domain_edit"
+    }, 
+    "urls": {
+        "base": "/host/anycast_domains"
+    },
+    "model": {
+        "model_name": "AnycastDomain",
+        "user_model": "UserAnycastDomain",
+        "foreign_key": "anycast_domain_id",
+        "service": "AnycastDomainsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "domain",
+            "anycast_pool_uuid",
+            "active",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "domain": {
+            "code": "domain",
+            "title": "Domain",
+            "title_bg": "Домейн",
+            "type": "text"
+        },
+        "anycast_pool_id": {
+            "code": "anycast_pool_id",
+            "title": "Anycast Pool",
+            "title_bg": "Anycast pool",
+            "type": "select",
+            "init_function": "loadAnycastPoolOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        }
+    },
+    "list_fields": {
+        "domain": {
+            "code": "domain",
+            "title": "Domain",
+            "title_bg": "Домейн",
+            "type": "text"
+        },
+        "anycast_pool_name": {
+            "code": "anycast_pool_name",
+            "title": "Anycast Pool",
+            "title_bg": "Anycast pool",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "anycast_pool_id",
+            "init_function": "loadAnycastPoolOptions",
+            "init_helper": "host"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive", 
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active",
+                    "title_bg": "Активен"
+                }
+            }
+        }
+    },
+    "edit_fields": {
+        "domain": {
+            "code": "domain",
+            "title": "Domain",
+            "title_bg": "Домейн",
+            "type": "text"
+        },
+        "anycast_pool_id": {
+            "code": "anycast_pool_id",
+            "title": "Anycast Pool",
+            "title_bg": "Anycast pool",
+            "type": "select",
+            "init_function": "loadAnycastPoolOptions",
+            "init_helper": "host",
+            "default_code": "anycast_pool_id"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        }
+    },
+    "quick_fields": {
+        "domain": {
+            "code": "domain",
+            "default_value": "",
+            "required": false
+        },
+        "anycast_pool_id": {
+            "code": "anycast_pool_id",
+            "default_code": "anycast_pool_id",
+            "default_title": "Anycast Pool",
+            "default_title_bg": "Anycast pool",
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "anycast_pool_id",
+    "order2": "domain"
+}

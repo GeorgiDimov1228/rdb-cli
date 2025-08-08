@@ -1,0 +1,168 @@
+{
+    "form": {
+        "code": "host_user_anycast_ips",
+        "title": "Anycast IP Adresses Users",
+        "title_bg": "Потребители на anycast IP адреси"
+    },
+    "item": {
+        "code": "host_user_anycast_ip",
+        "title": "Anycast IP Address Users",
+        "title_bg": "Потребители на anycast IP адрес"
+    },
+    "templates": {
+        "form": "host_user_anycast_ips",
+        "item": "host_user_anycast_ip",
+        "item_edit": "host_user_anycast_ip_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_anycast_ips"
+    },
+    "model": {
+        "model_name": "UserAnycastIp",
+        "service": "UserAnycastIpsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "anycast_ip_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "anycast_pool_id": {
+            "code": "anycast_pool_id",
+            "title": "Anycast Pool",
+            "title_bg": "Anycast pool",
+            "type": "select",
+            "init_function": "loadAnycastPoolOptions",
+            "init_helper": "host",
+            "dependent_code": "anycast_ip_id",
+            "dependent_function": "loadAnycastIpOptions",
+            "dependent_helper": "host",
+            "relation": "anycast_ip",
+            "relation_code": "anycast_pool_id"
+        },
+        "anycast_ip_id": {
+            "code": "anycast_ip_id",
+            "title": "Anycast IP Address",
+            "title_bg": "Anycast IP адрес",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "anycast_ip_name": {
+            "code": "anycast_ip_name",
+            "title": "Anycast IP Address",
+            "title_bg": "Anycast IP адрес",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "anycast_ip_id",
+            "init_function": "loadAnycastIpOptions",
+            "init_helper": "host",
+            "master_code": "anycast_pool_id"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "anycast_pool_id": {
+            "code": "anycast_pool_id",
+            "title": "Anycast Pool",
+            "title_bg": "Anycast pool",
+            "type": "select",
+            "init_function": "loadAnycastPoolOptions",
+            "init_helper": "host",
+            "dependent_code": "anycast_ip_id",
+            "dependent_function": "loadAnycastIpOptions",
+            "dependent_helper": "host",
+            "default_code": "anycast_pool_id",
+            "dependent_default_code": "anycast_ip_id"
+        },
+        "anycast_ip_id": {
+            "code": "anycast_ip_id",
+            "title": "Anycast IP Address",
+            "title_bg": "Anycast IP адрес",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "anycast_ip_id": {
+            "code": "anycast_ip_id",
+            "default_code": "anycast_ip_id",
+            "default_title": "Anycast IP Address",
+            "default_title_bg": "Anycast IP адрес",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

@@ -1,0 +1,121 @@
+{
+    "form": {
+        "code": "sell_store_params",
+        "title": "Store Params",
+        "title_bg": "Параметри на магазини"
+    },
+    "item": {
+        "code": "sell_store_param",
+        "title": "Store Param",
+        "title_bg": "Параметри на магазин"
+    },
+    "templates": {
+        "form": "sell_store_params",
+        "item": "sell_store_param",
+        "item_edit": "sell_store_param_edit"
+    }, 
+    "urls": {
+        "base": "/sell/store_params"
+    },
+    "filter_fields": {
+        "store_group_id": {
+            "code": "store_group_id",
+            "title": "Store Group",
+            "title_bg": "Група магазини",
+            "type": "select",
+            "init_function": "loadStoreGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "store_id",
+            "dependent_function": "loadStoreOptions",
+            "dependent_helper": "sell",
+            "relation": "store",
+            "relation_code": "group_id"
+        },
+        "store_id": {
+            "code": "store_id",
+            "title": "Store",
+            "title_bg": "Магазин",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "store_group_id": {
+            "code": "store_group_id",
+            "title": "Store Group",
+            "title_bg": "Група магазини",
+            "type": "select",
+            "init_function": "loadStoreGroupOptions",
+            "init_helper": "sell",
+            "dependent_code": "store_id",
+            "dependent_function": "loadStoreOptions",
+            "dependent_helper": "sell",
+            "default_code": "store_group_id",
+            "dependent_default_code": "store_id"
+        },
+        "store_id": {
+            "code": "store_id",
+            "title": "Store",
+            "title_bg": "Магазин",
+            "type": "dependentselect"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "store_id": {
+            "code": "store_id",
+            "default_code": "store_id",
+            "default_title": "Store",
+            "default_title_bg": "Магазин",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

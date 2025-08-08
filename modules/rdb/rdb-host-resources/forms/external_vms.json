@@ -1,0 +1,85 @@
+{
+    "form": {
+        "code": "host_external_vms",
+        "title": "External Virtual Machines",
+        "title_bg": "Външни виртуални машини",
+        "add_quick": 0
+    },
+    "item": {
+        "code": "external_vm",
+        "title": "External Virtual Machine",
+        "title_bg": "Външна виртуална машина"
+    },
+    "templates": {
+        "form": "host_external_vms",
+        "item": "host_external_vm",
+        "item_edit": "host_external_vm_edit",
+        "item_view": null
+    }, 
+    "urls": {
+        "base": "/host/external_vms"
+    },
+    "filter_fields": {
+        "dns_name": null,
+        "name": null,
+        "code": null,
+        "beg_date": null,
+        "end_date": null,
+        "cloud_provider_id": null,
+        "cloud_region_id": null,
+        "dc_id": null,
+        "pm_cluster_id": null,
+        "pm_node_id": null,
+        "lxd_cluster_id": null,
+        "product_group_id": null,
+        "product_id": null,
+        "active": null,
+        "is_active": null,
+        "no_active": null,
+        "installed": null,
+        "is_installed": null,
+        "no_installed": null,
+        "vpc_id": null,
+        "net0_id": null,
+        "net1_id": null,
+        "net2_id": null,
+        "ssh_key_id": null,
+        "external": null,
+        "dedicated": null,
+        "bare_metal": null
+    },
+    "list_fields": {
+        "installed": null
+    },
+    "edit_fields": {
+        "dns_name": null,
+        "name": null,
+        "code": null,
+        "beg_date": null,
+        "end_date": null,
+        "cloud_provider_id": null,
+        "cloud_region_id": null,
+        "dc_id": null,
+        "pm_cluster_id": null,
+        "pm_node_id": null,
+        "lxd_cluster_id": null,
+        "product_group_id": null,
+        "product_id": null,
+        "active": null,
+        "installed": null,
+        "vpc_id": null,
+        "net0_id": null,
+        "net1_id": null,
+        "net2_id": null,
+        "ssh_key_id": null,
+        "external": null,
+        "dedicated": null,
+        "bare_metal": null
+    },
+    "view_fields": null,
+    "actions": null,
+    "quick_fields": {
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

@@ -1,0 +1,127 @@
+{
+    "form": {
+        "code": "host_lb_target_params",
+        "title": "LB Target Params",
+        "title_bg": "Параметри на LB таргети"
+    },
+    "item": {
+        "code": "host_lb_target_param",
+        "title": "LB Target Param",
+        "title_bg": "Параметър на LB таргет"
+    },
+    "templates": {
+        "form": "host_lb_target_params",
+        "item": "host_lb_target_param",
+        "item_edit": "host_lb_target_param_edit"
+    }, 
+    "urls": {
+        "base": "/host/lb_target_params"
+    },
+    "model": {
+        "model_name": "LbTargetParam",
+        "user_model": "UserLbTargetParam",
+        "foreign_key": "lb_target_param_id",
+        "service": "LbTargetParamsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "code",
+            "value",
+            "lb_target_uuid",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "lb_target_id": {
+            "code": "lb_target_id",
+            "title": "LB Target",
+            "title_bg": "LB таргет",
+            "type": "select",
+            "init_function": "loadRawLbTargetOptions",
+            "init_helper": "host"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "lb_target_name": {
+            "code": "lb_target_name",
+            "title": "LB Target",
+            "title_bg": "LB тергет",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "lb_target_id",
+            "init_function": "loadRawLbTargetOptions",
+            "init_helper": "host"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "lb_target_id": {
+            "code": "lb_target_id",
+            "title": "LB Target",
+            "title_bg": "LB таргет",
+            "type": "select",
+            "init_function": "loadRawLbTargetOptions",
+            "init_helper": "host",
+            "default_code": "lb_target_id"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "value": {
+            "code": "value",
+            "title": "Value",
+            "title_bg": "Стойност",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "lb_target_id": {
+            "code": "lb_target_id",
+            "default_code": "lb_target_id",
+            "default_title": "LB Target",
+            "default_title_bg": "LB таргет",
+            "required": true
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "value": {
+            "code": "value",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "code"
+}

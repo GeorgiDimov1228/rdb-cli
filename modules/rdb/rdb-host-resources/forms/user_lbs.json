@@ -1,0 +1,195 @@
+{
+    "form": {
+        "code": "host_user_lbs",
+        "title": "LB Users",
+        "title_bg": "LB Потребители"
+    },
+    "item": {
+        "code": "host_user_lb",
+        "title": "LB Users",
+        "title_bg": "Потребители на LB"
+    },
+    "templates": {
+        "form": "host_user_lbs",
+        "item": "host_user_lb",
+        "item_edit": "host_user_lb_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_lbs"
+    },
+    "model": {
+        "model_name": "UserLb",
+        "service": "UserLbsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "lb_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "lb_pool_id": {
+            "code": "lb_pool_id",
+            "title": "LB Pool",
+            "title_bg": "LB pool",
+            "type": "select",
+            "init_function": "loadLbPoolOptions",
+            "init_helper": "host",
+            "dependent_code": "lb_target_group_id",
+            "dependent_function": "loadLbTargetGroupOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "lb_id",
+            "dependent_function2": "loadLbOptions",
+            "dependent_helper2": "host",
+            "relation": "lb",
+            "relation_code": "lb_pool_id"
+        },
+        "lb_target_group_id": {
+            "code": "lb_target_group_id",
+            "title": "LB Target Group",
+            "title_bg": "LB Таргет група",
+            "type": "dependentselect",
+            "dependent_code": "lb_id",
+            "dependent_function": "loadLbOptions",
+            "dependent_helper": "host",
+            "relation": "lb",
+            "relation_code": "lb_target_group_id"
+        },
+        "lb_id": {
+            "code": "lb_id",
+            "title": "Load Balancer",
+            "title_bg": "Load Balancer",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "lb_name": {
+            "code": "lb_name",
+            "title": "Load Balancer",
+            "title_bg": "Load Balancer",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "lb_id",
+            "init_function": "loadLbOptions",
+            "init_helper": "host",
+            "master_code": "lb_target_group_id"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "lb_pool_id": {
+            "code": "lb_pool_id",
+            "title": "LB Pool",
+            "title_bg": "LB pool",
+            "type": "select",
+            "init_function": "loadLbPoolOptions",
+            "init_helper": "host",
+            "dependent_code": "lb_target_group_id",
+            "dependent_function": "loadLbTargetGroupOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "lb_id",
+            "dependent_function2": "loadLbOptions",
+            "dependent_helper2": "host",
+            "default_code": "lb_pool_id",
+            "dependent_default_code": "lb_target_group_id",
+            "dependent_default_code2": "lb_id"
+        },
+        "lb_target_group_id": {
+            "code": "lb_target_group_id",
+            "title": "LB Target Group",
+            "title_bg": "LB Таргет група",
+            "type": "dependentselect",
+            "dependent_code": "lb_id",
+            "dependent_function": "loadLbOptions",
+            "dependent_helper": "host"
+        },
+        "lb_id": {
+            "code": "lb_id",
+            "title": "Load Balancer",
+            "title_bg": "Load Balancer",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "lb_id": {
+            "code": "lb_id",
+            "default_code": "lb_id",
+            "default_title": "Load Balancer",
+            "default_title_bg": "Load Balancer",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

@@ -1,0 +1,375 @@
+{
+    "form": {
+        "code": "common_queue_log",
+        "title": "Queue Log",
+        "title_bg": "Журнал на опашката"
+    },
+    "item": {
+        "code": "common_queue_log_item",
+        "title": "Queue Log Record",
+        "title_bg": "Запис от журнал на опашката"
+    },
+    "templates": {
+        "form": "common_queue_log",
+        "item": "common_queue_log_item",
+        "item_edit": "common_queue_log_item_edit",
+        "item_view": "common_queue_log_item_view"
+    },
+    "urls": {
+        "base": "/common/queue_log"
+    },
+    "filter_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "service_name": {
+            "code": "service_name",
+            "title": "Service Name",
+            "title_bg": "Име на услуга",
+            "type": "text"
+        },
+        "method_name": {
+            "code": "method_name",
+            "title": "Method Name",
+            "title_bg": "Име на метод",
+            "type": "text"
+        },
+        "src_domain": {
+            "code": "src_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "text"
+        },
+        "dst_domain": {
+            "code": "dst_domain",
+            "title": "Destination Domain",
+            "title_bg": "Домейн на дестинацията",
+            "type": "text"
+        },
+        "src_id": {
+            "code": "src_id",
+            "title": "Source ID",
+            "title_bg": "ID на източника",
+            "type": "text"
+        },
+        "dst_id": {
+            "code": "dst_id",
+            "title": "Destination ID",
+            "title_bg": "ID на дестинацията",
+            "type": "text"
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        },
+        "status": {
+            "code": "status",
+            "title": "Status",
+            "title_bg": "Статус",
+            "type": "text"
+        },
+        "run_time": {
+            "code": "run_time",
+            "title": "Run Time",
+            "title_bg": "Време за изпълнение",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "service_name": {
+            "code": "service_name",
+            "title": "Service Name",
+            "title_bg": "Име на услуга",
+            "type": "text"
+        },
+        "method_name": {
+            "code": "method_name",
+            "title": "Method Name",
+            "title_bg": "Име на метод",
+            "type": "text"
+        },
+        "src_domain": {
+            "code": "src_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "text"
+        },
+        "dst_domain": {
+            "code": "dst_domain",
+            "title": "Destination Domain",
+            "title_bg": "Домейн на дестинацията",
+            "type": "text"
+        },
+        "src_id": {
+            "code": "src_id",
+            "title": "Source ID",
+            "title_bg": "ID на източника",
+            "type": "text"
+        },
+        "dst_id": {
+            "code": "dst_id",
+            "title": "Destination ID",
+            "title_bg": "ID на дестинацията",
+            "type": "text"
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        },
+        "status": {
+            "code": "status",
+            "title": "Status",
+            "title_bg": "Статус",
+            "type": "text"
+        },
+        "run_time": {
+            "code": "run_time",
+            "title": "Run Time",
+            "title_bg": "Време за изпълнение",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "readonly"
+        },
+        "service_name": {
+            "code": "service_name",
+            "title": "Service Name",
+            "title_bg": "Име на услуга",
+            "type": "text"
+        },
+        "method_name": {
+            "code": "method_name",
+            "title": "Method Name",
+            "title_bg": "Име на метод",
+            "type": "text"
+        },
+        "params": {
+            "code": "params",
+            "title": "Params",
+            "title_bg": "Параметри",
+            "type": "object"
+        },
+        "result": {
+            "code": "result",
+            "title": "Result",
+            "title_bg": "Резултат",
+            "type": "object"
+        },
+        "src_domain": {
+            "code": "src_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "text"
+        },
+        "dst_domain": {
+            "code": "dst_domain",
+            "title": "Destination Domain",
+            "title_bg": "Домейн на дестинацията",
+            "type": "text"
+        },
+        "src_id": {
+            "code": "src_id",
+            "title": "Source ID",
+            "title_bg": "ID на източника",
+            "type": "text"
+        },
+        "dst_id": {
+            "code": "dst_id",
+            "title": "Destination ID",
+            "title_bg": "ID на дестинацията",
+            "type": "text"
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        },
+        "status": {
+            "code": "status",
+            "title": "Status",
+            "title_bg": "Статус",
+            "type": "text"
+        }
+    },
+    "view_fields": {
+        "id": {
+            "code": "id",
+            "title": "ID",
+            "type": "text"
+        },
+        "service_name": {
+            "code": "service_name",
+            "title": "Service Name",
+            "title_bg": "Име на услуга",
+            "type": "text"
+        },
+        "method_name": {
+            "code": "method_name",
+            "title": "Method Name",
+            "title_bg": "Име на метод",
+            "type": "text"
+        },
+        "params": {
+            "code": "params",
+            "title": "Params",
+            "title_bg": "Параметри",
+            "type": "object"
+        },
+        "result": {
+            "code": "result",
+            "title": "Result",
+            "title_bg": "Резултат",
+            "type": "object"
+        },
+        "src_domain": {
+            "code": "src_domain",
+            "title": "Source Domain",
+            "title_bg": "Домейн на източника",
+            "type": "text"
+        },
+        "dst_domain": {
+            "code": "dst_domain",
+            "title": "Destination Domain",
+            "title_bg": "Домейн на дестинацията",
+            "type": "text"
+        },
+        "src_id": {
+            "code": "src_id",
+            "title": "Source ID",
+            "title_bg": "ID на източника",
+            "type": "text"
+        },
+        "dst_id": {
+            "code": "dst_id",
+            "title": "Destination ID",
+            "title_bg": "ID на дестинацията",
+            "type": "text"
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        },
+        "status": {
+            "code": "status",
+            "title": "Status",
+            "title_bg": "Статус",
+            "type": "text"
+        },
+        "run_time": {
+            "code": "run_time",
+            "title": "Run Time",
+            "title_bg": "Време за изпълнение",
+            "type": "text"
+        }
+    },
+    "actions": [
+    ],
+    "quick_fields": {
+        "service_name": {
+            "code": "service_name",
+            "default_value": "",
+            "required": false
+        },
+        "method_name": {
+            "code": "method_name",
+            "default_value": "",
+            "required": false
+        },
+        "params": {
+            "code": "params",
+            "default_value": "",
+            "required": false
+        },
+        "result": {
+            "code": "result",
+            "default_value": "",
+            "required": false
+        },
+        "src_domain": {
+            "code": "src_domain",
+            "default_value": "",
+            "required": false
+        },
+        "dst_domain": {
+            "code": "dst_domain",
+            "default_value": "",
+            "required": false
+        },
+        "src_id": {
+            "code": "src_id",
+            "default_value": null,
+            "required": false
+        },
+        "dst_id": {
+            "code": "dst_id",
+            "default_value": null,
+            "required": false
+        },
+        "log_msg": {
+            "code": "log_msg",
+            "default_value": "",
+            "required": false
+        },
+        "created_at": {
+            "code": "created_at",
+            "default_value": "",
+            "required": false
+        },
+        "status": {
+            "code": "status",
+            "default_value": "",
+            "required": false
+        },
+        "run_time": {
+            "code": "run_time",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "created_at",
+    "order_direction": "desc"
+}

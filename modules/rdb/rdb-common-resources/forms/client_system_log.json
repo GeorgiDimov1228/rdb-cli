@@ -1,0 +1,32 @@
+{
+    "form": {
+        "code": "common_client_system_log",
+        "title": "System Log",
+        "title_bg": "Системен журнал"
+    },
+    "item": {
+        "code": "common_client_system_log_item",
+        "title": "System Record",
+        "title_bg": "Запис от журнала"
+    },
+    "templates": {
+        "form": "common_client_system_log",
+        "item": "common_client_system_log_item",
+        "item_edit": "common_client_system_log_item_edit",
+        "item_view": null
+    },
+    "urls": {
+        "base": "/common/client_system_log"
+    },
+    "filter_fields": {
+        "queue_log_id": null
+    },
+    "list_fields": {
+        "queue_log_id": null
+    },
+    "edit_fields": {
+        "queue_log_id": null
+    },
+    "view_fields": null,
+    "actions": null
+}

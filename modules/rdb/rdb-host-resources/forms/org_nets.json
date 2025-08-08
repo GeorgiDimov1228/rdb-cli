@@ -1,0 +1,154 @@
+{
+    "form": {
+        "code": "host_org_nets",
+        "title": "Network Organizations",
+        "title_bg": "Организации на мрежи"
+    },
+    "item": {
+        "code": "host_org_net",
+        "title": "Network Organizations",
+        "title_bg": "Организации на мрежа"
+    },
+    "templates": {
+        "form": "host_org_nets",
+        "item": "host_org_net",
+        "item_edit": "host_org_net_edit"
+    }, 
+    "urls": {
+        "base": "/host/org_nets"
+    },
+    "filter_fields": {
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "dependent_code": "net_id",
+            "dependent_function": "loadNetOptions",
+            "dependent_helper": "host",
+            "relation": "net",
+            "relation_code": "vpc_id"
+        },
+        "net_id": {
+            "code": "net_id",
+            "title": "Network",
+            "title_bg": "Мрежа",
+            "type": "dependentselect"
+        },
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "net_name": {
+            "code": "net_name",
+            "title": "Network",
+            "title_bg": "Мрежа",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "net_id",
+            "init_function": "loadNetOptions",
+            "init_helper": "host",
+            "master_code": "vpc_id"
+        },
+        "org_name": {
+            "code": "org_name",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "org_id",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common"
+        },
+        "role_name": {
+            "code": "role_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "vpc_id": {
+            "code": "vpc_id",
+            "title": "VPC",
+            "title_bg": "VPC",
+            "type": "select",
+            "init_function": "loadVpcOptions",
+            "init_helper": "host",
+            "dependent_code": "net_id",
+            "dependent_function": "loadNetOptions",
+            "dependent_helper": "host",
+            "default_code": "vpc_id",
+            "dependent_default_code": "net_id"
+        },
+        "net_id": {
+            "code": "net_id",
+            "title": "Network",
+            "title_bg": "Мрежа",
+            "type": "dependentselect"
+        },
+        "org_id": {
+            "code": "org_id",
+            "title": "Organization",
+            "title_bg": "Организация",
+            "type": "select",
+            "init_function": "loadOrgOptions",
+            "init_helper": "common",
+            "default_code": "org_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "net_id": {
+            "code": "net_id",
+            "default_code": "net_id",
+            "default_title": "Network",
+            "default_title_bg": "Мрежа",
+            "required": true
+        },
+        "org_id": {
+            "code": "org_id",
+            "default_code": "org_id",
+            "default_title": "Organization",
+            "default_title_bg": "Организация",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

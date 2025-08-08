@@ -1,0 +1,132 @@
+{
+    "form": {
+        "code": "common_user_system_logs",
+        "title": "System Log Users",
+        "title_bg": "Потребители на системен журнал"
+    },
+    "item": {
+        "code": "common_user_system_log",
+        "title": "System Log User",
+        "title_bg": "Потребител на системен журнал"
+    },
+    "templates": {
+        "form": "common_user_system_logs",
+        "item": "common_user_system_log",
+        "item_edit": "common_user_system_log_edit"
+    }, 
+    "urls": {
+        "base": "/common/user_system_logs"
+    },
+    "filter_fields": {
+        "system_log_id": {
+            "code": "system_log_id",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "select",
+            "init_function": "loadSystemLogOptions",
+            "init_helper": "common"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "log_msg": {
+            "code": "log_msg",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "system_log_id",
+            "init_function": "loadSystemLogOptions",
+            "init_helper": "common"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_name": {
+            "code": "role_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "system_log_id": {
+            "code": "system_log_id",
+            "title": "Message",
+            "title_bg": "Съобщение",
+            "type": "select",
+            "init_function": "loadSystemLogOptions",
+            "init_helper": "common",
+            "default_code": "system_log_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "system_log_id": {
+            "code": "system_log_id",
+            "default_code": "system_log_id",
+            "default_title": "Message",
+            "default_title_bg": "Съобщение",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

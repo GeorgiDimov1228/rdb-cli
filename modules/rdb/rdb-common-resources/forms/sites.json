@@ -1,0 +1,270 @@
+{
+    "form": {
+        "code": "common_sites",
+        "title": "Sites",
+        "title_bg": "Сайтове"
+    },
+    "item": {
+        "code": "site",
+        "title": "Site",
+        "title_bg": "Сайт"
+    },
+    "templates": {
+        "form": "common_sites",
+        "item": "common_site",
+        "item_edit": "common_site_edit"
+    }, 
+    "urls": {
+        "base": "/common/sites"
+    },
+    "filter_fields": {
+        "group_id": {
+            "code": "group_id",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "select",
+            "init_function": "loadSiteGroupOptions",
+            "init_helper": "common"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "language": {
+            "code": "language",
+            "title": "Language",
+            "title_bg": "Език",
+            "type": "text"
+        },
+        "language_code": {
+            "code": "language_code",
+            "title": "Language Code",
+            "title_bg": "Код на език",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "group"
+        },
+        "is_active": {
+            "code": "is_active",
+            "title": "Is Active",
+            "title_bg": "Активен",
+            "type": "checkbox",
+            "glyphicon": "ok",
+            "class": "glyphicon-green",
+            "group": "active",
+            "value": 1
+        },
+        "no_active": {
+            "code": "no_active",
+            "title": "No Active",
+            "title_bg": "Неактивен",
+            "type": "checkbox",
+            "glyphicon": "remove",
+            "class": "glyphicon-red",
+            "group": "active",
+            "value": 0
+        },
+        "url": {
+            "code": "url",
+            "title": "URL",
+            "type": "text"
+        },
+        "site_domain_id": {
+            "code": "site_domain_id",
+            "title": "Site Domain",
+            "title_bg": "Домейн за сайт",
+            "type": "select",
+            "init_function": "loadSiteDomainOptions",
+            "init_helper": "cms"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "glyphicon",
+            "map": {
+                "0": {
+                    "glyphicon": "remove",
+                    "class": "glyphicon-red",
+                    "title": "Inactive",
+                    "title_bg": "Неактивен"
+                },
+                "1": {
+                    "glyphicon": "ok",
+                    "class": "glyphicon-green",
+                    "title": "Active", 
+                    "title_bg": "Активен"
+                }
+            }
+        },
+        "site_domain_name": {
+            "code": "site_domain_name",
+            "title": "Site Domain",
+            "title_bg": "Домейн за сайт",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "site_domain_id",
+            "init_function": "loadSiteDomainOptions",
+            "init_helper": "cms"
+        }
+    },
+    "edit_fields": {
+        "group_id": {
+            "code": "group_id",
+            "title": "Group",
+            "title_bg": "Група",
+            "type": "select",
+            "init_function": "loadSiteGroupOptions",
+            "init_helper": "common",
+            "default_code": "group_id"
+        },
+        "name": {
+            "code": "name",
+            "title": "Name",
+            "title_bg": "Наименование",
+            "type": "text"
+        },
+        "code": {
+            "code": "code",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "language": {
+            "code": "language",
+            "title": "Language",
+            "title_bg": "Език",
+            "type": "text"
+        },
+        "language_code": {
+            "code": "language_code",
+            "title": "Language Code",
+            "title_bg": "Код на език",
+            "type": "text"
+        },
+        "number": {
+            "code": "number",
+            "title": "Number",
+            "title_bg": "Номер",
+            "type": "text"
+        },
+        "active": {
+            "code": "active",
+            "title": "Active",
+            "title_bg": "Активен",
+            "type": "checkbox"
+        },
+        "url": {
+            "code": "url",
+            "title": "URL",
+            "type": "text"
+        },
+        "client_id": {
+            "code": "client_id",
+            "title": "Client ID",
+            "type": "text"
+        },
+        "client_secret": {
+            "code": "client_secret",
+            "title": "Client Secret",
+            "type": "text"
+        },
+        "site_domain_id": {
+            "code": "site_domain_id",
+            "title": "Site Domain",
+            "title_bg": "Домейн за сайт",
+            "type": "select",
+            "init_function": "loadSiteDomainOptions",
+            "init_helper": "cms",
+            "default_code": "site_domain_id"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "code": {
+            "code": "code",
+            "default_value": "",
+            "required": false
+        },
+        "language": {
+            "code": "language",
+            "default_value": "",
+            "required": false
+        },
+        "language_code": {
+            "code": "language_code",
+            "default_value": "",
+            "required": false
+        },
+        "number": {
+            "code": "number",
+            "default_value": 0,
+            "required": false
+        },
+        "active": {
+            "code": "active",
+            "default_value": 0,
+            "required": false
+        },
+        "url": {
+            "code": "url",
+            "default_value": "",
+            "required": false
+        },
+        "client_id": {
+            "code": "client_id",
+            "default_value": "",
+            "required": false
+        },
+        "client_secret": {
+            "code": "client_secret",
+            "default_value": "",
+            "required": false
+        },
+        "site_domain_id": {
+            "code": "site_domain_id",
+            "default_code": "site_domain_id",
+            "default_title": "Site Domain",
+            "default_title_bg": "Домейн за сайт",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

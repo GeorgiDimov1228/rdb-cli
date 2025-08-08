@@ -1,0 +1,132 @@
+{
+    "form": {
+        "code": "sell_user_product_groups",
+        "title": "Product Groups Users",
+        "title_bg": "Потребители на групи продукти"
+    },
+    "item": {
+        "code": "sell_user_product_group",
+        "title": "Product Groups Users",
+        "title_bg": "Потребители на група продукти"
+    },
+    "templates": {
+        "form": "sell_user_product_groups",
+        "item": "sell_user_product_group",
+        "item_edit": "sell_user_product_group_edit"
+    }, 
+    "urls": {
+        "base": "/sell/user_product_groups"
+    },
+    "filter_fields": {
+        "product_group_id": {
+            "code": "product_group_id",
+            "title": "Product Group",
+            "title_bg": "Група продукти",
+            "type": "select",
+            "init_function": "loadProductGroupOptions",
+            "init_helper": "sell"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "product_group_name": {
+            "code": "product_group_name",
+            "title": "Product Group",
+            "title_bg": "Група продукти",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "product_group_id",
+            "init_function": "loadProductGroupOptions",
+            "init_helper": "sell"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_name": {
+            "code": "role_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "product_group_id": {
+            "code": "product_group_id",
+            "title": "Product Group",
+            "title_bg": "Група продукти",
+            "type": "select",
+            "init_function": "loadProductGroupOptions",
+            "init_helper": "sell",
+            "default_code": "product_group_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "product_group_id": {
+            "code": "product_group_id",
+            "default_code": "product_group_id",
+            "default_title": "Product Group",
+            "default_title_bg": "Група продукти",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

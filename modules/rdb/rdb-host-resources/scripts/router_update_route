@@ -1,0 +1,5 @@
+#!/bin/bash
+
+ssh -o "StrictHostKeyChecking no" -i host_id_rsa -T {host_user}@{host} <<ENDSSH
+/ip route set [find dst-address={old_dst_address} gateway={old_gateway}] dst-address={dst_address} gateway={gateway}
+ENDSSH

@@ -1,0 +1,4 @@
+server: https://{host_ip}:9345
+token: {token}
+tls-san:
+  - {host_ip}

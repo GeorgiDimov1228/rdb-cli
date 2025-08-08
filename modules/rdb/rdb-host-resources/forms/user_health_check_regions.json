@@ -1,0 +1,146 @@
+{
+    "form": {
+        "code": "host_user_health_check_regions",
+        "title": "Health Check Regions Users",
+        "title_bg": "Потребители на Health Check региони"
+    },
+    "item": {
+        "code": "host_user_health_check_region",
+        "title": "Health Check Region Users",
+        "title_bg": "Потребители на Health Check регион"
+    },
+    "templates": {
+        "form": "host_user_health_check_regions",
+        "item": "host_user_health_check_region",
+        "item_edit": "host_user_health_check_region_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_health_check_regions"
+    },
+    "model": {
+        "model_name": "UserHealthCheckRegion",
+        "service": "UserHealthCheckRegionsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "health_check_region_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "health_check_region_id": {
+            "code": "health_check_region_id",
+            "title": "Health Check Region",
+            "title_bg": "Health Check Регион",
+            "type": "select",
+            "init_function": "loadHealthCheckRegionOptions",
+            "init_helper": "host"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "health_check_region_name": {
+            "code": "health_check_region_name",
+            "title": "Health Check Region",
+            "title_bg": "Helth Check Регион",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "health_check_region_id",
+            "init_function": "loadHealthCheckRegionOptions",
+            "init_helper": "host"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "health_check_region_id": {
+            "code": "health_check_region_id",
+            "title": "Health Check Region",
+            "title_bg": "Health Check Регион",
+            "type": "select",
+            "init_function": "loadHealthCheckRegionOptions",
+            "init_helper": "host",
+            "default_code": "health_check_region_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "health_check_region_id": {
+            "code": "health_check_region_id",
+            "default_code": "health_check_region_id",
+            "default_title": "Health Check Region",
+            "default_title_bg": "Health Check Регион",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

@@ -1,0 +1,113 @@
+{
+    "form": {
+        "code": "common_login_log",
+        "title": "Login Log",
+        "title_bg": "Login журнал"
+    },
+    "item": {
+        "code": "common_login_log_item",
+        "title": "Login Log Record",
+        "title_bg": "Запис от login журнал"
+    },
+    "templates": {
+        "form": "common_login_log",
+        "item": "common_login_log_item",
+        "item_edit": "common_login_log_item_edit",
+        "item_view": "common_login_log_item_view"
+    },
+    "urls": {
+        "base": "/common/login_log"
+    },
+    "filter_fields": {
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "from_address": {
+            "code": "from_address",
+            "title": "From Address",
+            "title_bg": "От адрес",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "from_address": {
+            "code": "from_address",
+            "title": "From Address",
+            "title_bg": "От адрес",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "from_address": {
+            "code": "from_address",
+            "title": "From Address",
+            "title_bg": "От адрес",
+            "type": "text"
+        },
+        "created_at": {
+            "code": "created_at",
+            "title": "Create Time",
+            "title_bg": "Време на създаване",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "from_address": {
+            "code": "from_address",
+            "default_value": "",
+            "required": false
+        },
+        "created_at": {
+            "code": "created_at",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10,
+    "order": "created_at",
+    "order_direction": "desc"
+}

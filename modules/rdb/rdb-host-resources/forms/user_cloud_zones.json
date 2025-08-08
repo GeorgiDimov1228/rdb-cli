@@ -1,0 +1,154 @@
+{
+    "form": {
+        "code": "host_user_cloud_zones",
+        "title": "Cloud Zones Users",
+        "title_bg": "Потребители на зони на облачни услуги"
+    },
+    "item": {
+        "code": "host_user_cloud_zone",
+        "title": "Cloud Zone Users",
+        "title_bg": "Потребители на зона на облачни услуги"
+    },
+    "templates": {
+        "form": "host_user_cloud_zones",
+        "item": "host_user_cloud_zone",
+        "item_edit": "host_user_cloud_zone_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_cloud_zones"
+    },
+    "filter_fields": {
+        "cloud_provider_id": {
+            "code": "cloud_provider_id",
+            "title": "Cloud Provider",
+            "title_bg": "Доставчик на облачни услуги",
+            "type": "select",
+            "init_function": "loadCloudProviderOptions",
+            "init_helper": "host",
+            "dependent_code": "cloud_zone_id",
+            "dependent_function": "loadCloudZoneOptions",
+            "dependent_helper": "host",
+            "relation": "cloud_zone",
+            "relation_code": "cloud_provider_id"
+        },
+        "cloud_zone_id": {
+            "code": "cloud_zone_id",
+            "title": "Cloud Zone",
+            "title_bg": "Зона на облачни услуги",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "cloud_zone_name": {
+            "code": "cloud_zone_name",
+            "title": "Cloud Zone",
+            "title_bg": "Зона на облачни услуги",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "cloud_zone_id",
+            "init_function": "loadCloudZoneOptions",
+            "init_helper": "host",
+            "master_code": "cloud_provider_id"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_name": {
+            "code": "role_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "cloud_provider_id": {
+            "code": "cloud_provider_id",
+            "title": "Cloud Provider",
+            "title_bg": "Доставчик на облачни услуги",
+            "type": "select",
+            "init_function": "loadCloudProviderOptions",
+            "init_helper": "host",
+            "dependent_code": "cloud_zone_id",
+            "dependent_function": "loadCloudZoneOptions",
+            "dependent_helper": "host",
+            "default_code": "cloud_provider_id",
+            "dependent_default_code": "cloud_zone_id"
+        },
+        "cloud_zone_id": {
+            "code": "cloud_zone_id",
+            "title": "Cloud Zone",
+            "title_bg": "Зона на облачни услуги",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "cloud_zone_id": {
+            "code": "cloud_zone_id",
+            "default_code": "cloud_zone_id",
+            "default_title": "Cloud Zone",
+            "default_title_bg": "Зона на облачни услусги",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

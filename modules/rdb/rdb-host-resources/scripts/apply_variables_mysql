@@ -1,0 +1,42 @@
+#!/bin/bash
+
+db_version={db_version}
+conf_file={conf_file}
+daemon={daemon}
+
+if [[ -z $conf_file ]]; then
+  conf_file="/etc/mysql/mysql.cnf"
+fi
+
+if [[ -z $daemon ]]; then
+  daemon="mysqld"
+fi
+
+db_vars=$(cat {host_tmp_path}/config.json | jq -r '.db_vars | keys | .[]')
+for key in $db_vars; do
+  value=$(cat {host_tmp_path}/config.json | jq -r ".db_vars.$key")
+  key1=${key//_/-}
+  env_key=$(sed -n "s/\(^$key\)\(\s*=.*\|\s*$\)/\1/p" $conf_file)
+  env_key1=$(sed -n "s/\(^$key1\)\(\s*=.*\|\s*$\)/\1/p" $conf_file)
+  if [[ -n $env_key1 ]]; then
+    if [[ -n $value ]]; then
+      sed -i "s/\(^$key1\)\(\s*=.*\|\s*$\)/$key1=$value/" $conf_file
+    else
+      sed -i "s/\(^$key1\)\(\s*=.*\|\s*$\)/$key1/" $conf_file
+    fi
+  elif [[ -n $env_key ]]; then
+    if [[ -n $value ]]; then
+      sed -i "s/\(^$key\)\(\s*=.*\|\s*$\)/$key=$value/" $conf_file
+    else
+      sed -i "s/\(^$key\)\(\s*=.*\|\s*$\)/$key/" $conf_file
+    fi
+  else
+    if [[ -n $value ]]; then
+      sed -i "0,/\[$daemon\]\s*/s,\(\[$daemon\]\s*\),\1\n$key=$value," $conf_file
+    else
+      sed -i "0,/\[$daemon\]\s*/s,\(\[$daemon\]\s*\),\1\n$key," $conf_file
+    fi
+  fi
+done
+
+#service mysql restart

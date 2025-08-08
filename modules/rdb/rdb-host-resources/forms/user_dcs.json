@@ -1,0 +1,185 @@
+{
+    "form": {
+        "code": "host_user_dcs",
+        "title": "Data Centers Users",
+        "title_bg": "Потребители на дейта центрове"
+    },
+    "item": {
+        "code": "host_user_dc",
+        "title": "Data Center Users",
+        "title_bg": "Потребители на дейта център"
+    },
+    "templates": {
+        "form": "host_user_dcs",
+        "item": "host_user_dc",
+        "item_edit": "host_user_dc_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_dcs"
+    },
+    "filter_fields": {
+        "cloud_provider_id": {
+            "code": "cloud_provider_id",
+            "title": "Cloud Provider",
+            "title_bg": "Доставчик на облачни услуги",
+            "type": "select",
+            "init_function": "loadCloudProviderOptions",
+            "init_helper": "host",
+            "dependent_code": "cloud_region_id",
+            "dependent_function": "loadCloudRegionOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "dc_id",
+            "dependent_function2": "loadDcOptions",
+            "dependent_helper2": "host",
+            "relation": "dc.cloud_region",
+            "relation_code": "cloud_provider_id"
+        },
+        "cloud_region_id": {
+            "code": "cloud_region_id",
+            "title": "Cloud Region",
+            "title_bg": "Регион на облачни услуги",
+            "type": "dependentselect",
+            "init_function": "loadCloudRegionOptions",
+            "init_helper": "host",
+            "dependent_code": "dc_id",
+            "dependent_function": "loadDcOptions",
+            "dependent_helper": "host",
+            "relation": "dc",
+            "relation_code": "cloud_region_id"
+        },
+        "dc_id": {
+            "code": "dc_id",
+            "title": "Data Center",
+            "title_bg": "Дейта център",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "dc_name": {
+            "code": "dc_name",
+            "title": "Data Center",
+            "title_bg": "Дейта център",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "dc_id",
+            "init_function": "loadDcOptions",
+            "init_helper": "host",
+            "master_code": "cloud_region_id"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_name": {
+            "code": "role_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "cloud_provider_id": {
+            "code": "cloud_provider_id",
+            "title": "Cloud Provider",
+            "title_bg": "Доставчик на облачни услуги",
+            "type": "select",
+            "init_function": "loadCloudProviderOptions",
+            "init_helper": "host",
+            "dependent_code": "cloud_region_id",
+            "dependent_function": "loadCloudRegionOptions",
+            "dependent_helper": "host",
+            "dependent_code2": "dc_id",
+            "dependent_function2": "loadDcOptions",
+            "dependent_helper2": "host",
+            "default_code": "cloud_provider_id",
+            "dependent_default_code": "cloud_region_id",
+            "dependent_default_code2": "dc_id"
+        },
+        "cloud_region_id": {
+            "code": "cloud_region_id",
+            "title": "Cloud Region",
+            "title_bg": "Регион на облачни услуги",
+            "type": "dependentselect",
+            "init_function": "loadCloudRegionOptions",
+            "init_helper": "host",
+            "dependent_code": "dc_id",
+            "dependent_function": "loadDcOptions",
+            "dependent_helper": "host"
+        },
+        "dc_id": {
+            "code": "dc_id",
+            "title": "Data Center",
+            "title_bg": "Дейта център",
+            "type": "dependentselect"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "dc_id": {
+            "code": "dc_id",
+            "default_code": "dc_id",
+            "default_title": "Data Center",
+            "default_title_bg": "Дейта център",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

@@ -1,0 +1,146 @@
+{
+    "form": {
+        "code": "host_user_dns_regions",
+        "title": "DNS Regions Users",
+        "title_bg": "Потребители на DNS региони"
+    },
+    "item": {
+        "code": "host_user_dns_region",
+        "title": "DNS Region Users",
+        "title_bg": "Потребители на DNS регион"
+    },
+    "templates": {
+        "form": "host_user_dns_regions",
+        "item": "host_user_dns_region",
+        "item_edit": "host_user_dns_region_edit"
+    }, 
+    "urls": {
+        "base": "/host/user_dns_regions"
+    },
+    "model": {
+        "model_name": "UserDnsRegion",
+        "service": "UserDnsRegionsService",
+        "uuid": 1,
+        "source_domain": 1,
+        "export_id": "uuid",
+        "export_fields": [
+            "user_email",
+            "dns_region_uuid",
+            "role_name",
+            "uuid",
+            "source_domain"
+        ]
+    },
+    "filter_fields": {
+        "dns_region_id": {
+            "code": "dns_region_id",
+            "title": "DNS Region",
+            "title_bg": "DNS регион",
+            "type": "select",
+            "init_function": "loadDnsRegionOptions",
+            "init_helper": "host"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common"
+        }
+    },
+    "list_fields": {
+        "dns_region_name": {
+            "code": "dns_region_name",
+            "title": "DNS Region",
+            "title_bg": "DNS регион",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "dns_region_id",
+            "init_function": "loadDnsRegionOptions",
+            "init_helper": "host"
+        },
+        "user_name": {
+            "code": "user_name",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "user_id",
+            "init_function": "loadUserOptions",
+            "init_helper": "common"
+        },
+        "role_display_name": {
+            "code": "role_display_name",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "text",
+            "edit_type": "select",
+            "edit_code": "role_id",
+            "init_function": "loadRolesOptions",
+            "init_helper": "common"
+        }
+    },
+    "edit_fields": {
+        "dns_region_id": {
+            "code": "dns_region_id",
+            "title": "DNS Region",
+            "title_bg": "DNS регион",
+            "type": "select",
+            "init_function": "loadDnsRegionOptions",
+            "init_helper": "host",
+            "default_code": "dns_region_id"
+        },
+        "user_id": {
+            "code": "user_id",
+            "title": "User",
+            "title_bg": "Потребител",
+            "type": "select",
+            "init_function": "loadUserOptions",
+            "init_helper": "common",
+            "default_code": "user_id"
+        },
+        "role_id": {
+            "code": "role_id",
+            "title": "Role",
+            "title_bg": "Роля",
+            "type": "select",
+            "init_function": "loadRoleOptions",
+            "init_helper": "common",
+            "default_code": "role_id"
+        }
+    },
+    "quick_fields": {
+        "dns_region_id": {
+            "code": "dns_region_id",
+            "default_code": "dns_region_id",
+            "default_title": "DNS Region",
+            "default_title_bg": "DNS регион",
+            "required": true
+        },
+        "user_id": {
+            "code": "user_id",
+            "default_code": "user_id",
+            "default_title": "User",
+            "default_title_bg": "Потребител",
+            "required": true
+        },
+        "role_id": {
+            "code": "role_id",
+            "default_code": "role_id",
+            "default_title": "Role",
+            "default_title_bg": "Роля",
+            "required": true
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}

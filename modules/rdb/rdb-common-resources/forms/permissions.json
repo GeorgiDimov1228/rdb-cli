@@ -1,0 +1,99 @@
+{
+    "form": {
+        "code": "common_permissions",
+        "title": "Permissions",
+        "title_bg": "Права"
+    },
+    "item": {
+        "code": "common_permission",
+        "title": "Permission",
+        "title_bg": "Право"
+    },
+    "templates": {
+        "form": "common_permissions",
+        "item": "common_permission",
+        "item_edit": "common_permission_edit"
+    }, 
+    "urls": {
+        "base": "/common/permissions"
+    },
+    "filter_fields": {
+        "name": {
+            "code": "name",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "display_name": {
+            "code": "display_name",
+            "title": "Title",
+            "title_bg": "Заглавие",
+            "type": "text"
+        },
+        "description": {
+            "code": "description",
+            "title": "Description",
+            "title_bg": "Описание",
+            "type": "text"
+        }
+    },
+    "list_fields": {
+        "name": {
+            "code": "name",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "display_name": {
+            "code": "display_name",
+            "title": "Title",
+            "title_bg": "Заглавие",
+            "type": "text"
+        },
+        "description": {
+            "code": "description",
+            "title": "Description",
+            "title_bg": "Описание",
+            "type": "text"
+        }
+    },
+    "edit_fields": {
+        "name": {
+            "code": "name",
+            "title": "Code",
+            "title_bg": "Код",
+            "type": "text"
+        },
+        "display_name": {
+            "code": "display_name",
+            "title": "Title",
+            "title_bg": "Заглавие",
+            "type": "text"
+        },
+        "description": {
+            "code": "description",
+            "title": "Description",
+            "title_bg": "Описание",
+            "type": "text"
+        }
+    },
+    "quick_fields": {
+        "name": {
+            "code": "name",
+            "default_value": "",
+            "required": false
+        },
+        "display_name": {
+            "code": "display_name",
+            "default_value": "",
+            "required": false
+        },
+        "description": {
+            "code": "description",
+            "default_value": "",
+            "required": false
+        }
+    },
+    "form_page": 1,
+    "form_limit": 10
+}
