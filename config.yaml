@@ -1,0 +1,29 @@
+# RDB CLI Configuration Example
+# Copy this file to ~/.rdb-cli/config.yaml and customize as needed
+
+api:
+  # Base URL for the RDB API
+  base_url: "https://box.radibase.com/api"
+  
+  # Bearer token for authentication
+  # IMPORTANT: Set this via RDB_API_BEARER_TOKEN environment variable for security
+  bearer_token: "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIzMiIsImp0aSI6Ijk1YTcwYTc0YzdjOTUyNDM2MzBjZjBjYjU0ZTZkZWYwODQwNmI1MTNkMzQ4MjFhMmNiMzVlMTNiYTViNjM4YTdhMmMzYjk0MWE3NzU4MTdmIiwiaWF0IjoxNzUyNjcyOTkxLjY2MTMxMSwibmJmIjoxNzUyNjcyOTkxLjY2MTMxNCwiZXhwIjoxNzg0MjA4OTkxLjY0NDgwMiwic3ViIjoiMTkxMyIsInNjb3BlcyI6W119.p5D9VDHlrRD3A1gAMGCPNH7GhhB55To_Mfe5kaGLpbUTof9z0jtI_J2EnGNH4wjy2CxhRV1bQ5LYIOOJcVWH2iCfq_r1sNlh0jwkA-IDnSlNF5cpX4t_XSSjjFIrhz5Axi3yaIRu-T2cT7BHFYK2yh8iqpxui71K1Fmtz9BTZnsZm1jbN3qFjoxDsWc1UwPkDcO4yNE5Xu4pFvH4j0mZvT33DSeZZSW0U-8DE4Oi-_5vqOzLATX_yUJlnrsneDjza3Badq3YFXHbL19eGJ1cXaPWX7CVoxc0rbBY7ZFW1c1vGaOi7nl73dQgJ6w_U_LYWDv6j1f2yxAxxkMi8lZTKb38pNiWBw791AJxiEC8VCh5Sv20i8TxEjn_fiwHBcOU_sVlwju5gKe3kCwhlsNMgJEh-KJwJjXyqcnZEu1_QNUnkgKo0s1OivUzYRi1clZ0S6qrRd-AzdpXyxu4JwYaVnKYw8ER_FJG7xMn9JEpJXhbXGhu8A2TUNZ-TZh0QpXhR-5UYZrf8_aeH_i2Y8oYRQBmp0Dk1lApPh0600cBiZQTFp6NrOP4-6umBodFM9y9YJ8GnRThhBtHU35vLg_FLWIqlVeX1nLjoc3Au38HOhR2ISRYzn4zVYp90YvG_rlvjpQooujgGOnnOO00C-gHxm27fQBbioN0ll5msETz_uA"
+  
+output:
+  # Default output format: table or json
+  format: "table"
+
+# SSH key configuration for VM provisioning
+ssh:
+  # Path to SSH public key (leave empty for auto-detection: ed25519 > ecdsa > rsa > dsa)
+  # Auto-detection works on Linux, macOS, Windows (WSL/Git Bash)
+  public_key_path: ""
+  
+  # Path to SSH private key (leave empty for auto-detection)
+  private_key_path: ""
+
+# Debug configuration
+debug:
+  # Enable debug output (can also be set via --debug flag or RDB_DEBUG environment variable)
+  enabled: false
+
