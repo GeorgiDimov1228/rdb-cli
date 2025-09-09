@@ -3,6 +3,7 @@ package config
 import (
 	"fmt"
 	"os"
+	"sync"
 
 	"gopkg.in/yaml.v3"
 )
@@ -43,8 +44,35 @@ type MenuFilterConfig struct {
 	Enabled bool `json:"enabled"`
 }
 
-// LoadConfig loads configuration from YAML file, with environment variable overrides
+var (
+	instance *Config
+	once     sync.Once
+)
+
+// LoadConfig returns the singleton config instance, loading it only once
 func LoadConfig() *Config {
+	once.Do(func() {
+		instance = loadConfigInternal()
+	})
+	return instance
+}
+
+// RefreshConfig forces a reload of the configuration (useful for tests or config changes)
+func RefreshConfig() *Config {
+	once = sync.Once{} // Reset the once
+	return LoadConfig()
+}
+
+// GetConfig returns the current config instance without forcing a reload
+func GetConfig() *Config {
+	if instance == nil {
+		return LoadConfig()
+	}
+	return instance
+}
+
+// loadConfigInternal performs the actual config loading logic
+func loadConfigInternal() *Config {
 	config := &Config{}
 
 	// Try to load config from multiple locations (in order of priority)
@@ -69,14 +97,6 @@ func LoadConfig() *Config {
 	if config.Output.Format == "" {
 		config.Output.Format = "table"
 	}
-	// TODO: Test removal - SSH auto-detection appears to be unused dead code
-	// This causes 4 file system calls per command execution for no benefit
-	// if config.SSH.PublicKeyPath == "" {
-	//	config.SSH.PublicKeyPath = detectSSHPublicKey()
-	// }
-	// if config.SSH.PrivateKeyPath == "" {
-	//	config.SSH.PrivateKeyPath = detectSSHPrivateKey()
-	// }
 
 	// Set menu filter default to true (secure by default)
 	config.MenuFilter.Enabled = true
@@ -109,9 +129,10 @@ func LoadConfig() *Config {
 
 	// Check menu filter environment variable
 	if menuFilterEnabled := os.Getenv("RDB_MENU_FILTER_ENABLED"); menuFilterEnabled != "" {
-		if menuFilterEnabled == "false" || menuFilterEnabled == "0" {
+		switch menuFilterEnabled {
+		case "false", "0":
 			config.MenuFilter.Enabled = false
-		} else if menuFilterEnabled == "true" || menuFilterEnabled == "1" {
+		case "true", "1":
 			config.MenuFilter.Enabled = true
 		}
 	}

@@ -18,7 +18,7 @@ func TestLoadConfig_Defaults(t *testing.T) {
 	os.Chdir(tempDir)
 	defer os.Chdir(originalDir)
 
-	config := LoadConfig()
+	config := RefreshConfig() // Use RefreshConfig to ensure fresh config for each test
 
 	// Test defaults
 	if config.API.BaseURL != "https://box.radibase.com/api" {
@@ -73,7 +73,7 @@ debug:
 		t.Fatalf("Failed to create test config.yaml: %v", err)
 	}
 
-	config := LoadConfig()
+	config := RefreshConfig() // Use RefreshConfig to ensure fresh config for each test
 
 	// Test YAML values are loaded
 	if config.API.BaseURL != "https://test.example.com" {
@@ -116,7 +116,7 @@ func TestLoadConfig_EnvironmentVariableOverrides(t *testing.T) {
 	os.Setenv("RDB_SSH_PRIVATE_KEY_PATH", "/env/path/id_rsa")
 	os.Setenv("RDB_DEBUG", "true")
 
-	config := LoadConfig()
+	config := RefreshConfig() // Use RefreshConfig to ensure fresh config for each test
 
 	// Test environment variable overrides
 	if config.API.BaseURL != "https://env.example.com" {
@@ -163,7 +163,7 @@ func TestLoadConfig_DebugEnvironmentVariables(t *testing.T) {
 
 	for _, test := range tests {
 		os.Setenv("RDB_DEBUG", test.envValue)
-		config := LoadConfig()
+		config := RefreshConfig() // Use RefreshConfig to ensure fresh config for each test
 
 		if config.Debug.Enabled != test.expected {
 			t.Errorf("With RDB_DEBUG='%s', expected debug enabled=%v, got %v", test.envValue, test.expected, config.Debug.Enabled)
