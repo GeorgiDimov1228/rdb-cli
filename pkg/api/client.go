@@ -14,7 +14,7 @@ import (
 
 // NewClient creates a new API client
 func NewClient(baseURL, bearerToken string) *Client {
-	return NewClientWithConfig(baseURL, bearerToken, config.LoadConfig())
+	return NewClientWithConfig(baseURL, bearerToken, config.GetConfig())
 }
 
 // NewClientWithConfig creates a new API client with provided config
@@ -40,10 +40,10 @@ func NewClientWithConfig(baseURL, bearerToken string, cfg *config.Config) *Clien
 
 // logDebug logs debug information if debug mode is enabled
 func (c *Client) logDebug(format string, args ...interface{}) {
-	// Use the stored config if available, otherwise load fresh config
+	// Use the stored config if available, otherwise get cached config
 	if c.Config != nil && c.Config.Debug.Enabled {
 		c.Config.DebugPrintf(format, args...)
-	} else if cfg := config.LoadConfig(); cfg.Debug.Enabled {
+	} else if cfg := config.GetConfig(); cfg.Debug.Enabled {
 		cfg.DebugPrintf(format, args...)
 	}
 }

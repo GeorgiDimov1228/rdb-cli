@@ -13,7 +13,7 @@ var testCmd = &cobra.Command{
 	Use:   "test",
 	Short: "Test command to check form loading",
 	RunE: func(cmd *cobra.Command, args []string) error {
-		cfg := config.LoadConfig()
+		cfg := config.GetConfig()
 		apiClient := api.NewClient(cfg.API.BaseURL, cfg.API.BearerToken)
 		rdbModule := rdb.NewModule(apiClient)
 		
