@@ -53,6 +53,13 @@ func (yp *YAMLParser) ParseYAML(yamlData []byte) (*InfrastructureConfig, error) 
 		return nil, fmt.Errorf("failed to parse YAML: %w", err)
 	}
 
+	// Set the Name field in each ResourceSpec from the map key
+	for name := range config.Resources {
+		spec := config.Resources[name]
+		spec.Name = name
+		config.Resources[name] = spec
+	}
+
 	return &config, nil
 }
 
@@ -421,17 +428,35 @@ func (yp *YAMLParser) parseOptionFromMap(itemMap map[string]interface{}) interac
 	return option
 }
 
-// GenerateCLICommand generates a complete CLI command from a resource spec
-func (yp *YAMLParser) GenerateCLICommand(spec ResourceSpec) (string, error) {
-	args, err := yp.ResolveResource(spec)
+// ResolveFieldsToData converts ResourceSpec fields to API-ready data with name resolution
+func (yp *YAMLParser) ResolveFieldsToData(spec ResourceSpec) (map[string]interface{}, error) {
+	// Get form definition for this resource type
+	formDef, err := yp.module.GetFormDefinition(spec.Type)
 	if err != nil {
-		return "", err
+		return nil, fmt.Errorf("unknown resource type %s: %w", spec.Type, err)
 	}
 
-	cmd := fmt.Sprintf("rdb %s create", spec.Type)
-	for _, arg := range args {
-		cmd += " " + arg
+	resolvedData := make(map[string]interface{})
+
+	// Process fields in dependency order
+	fieldOrder := yp.getFieldProcessingOrder(formDef, spec.Fields)
+
+	for _, fieldName := range fieldOrder {
+		fieldValue := spec.Fields[fieldName]
+
+		// Find the field definition
+		field, exists := formDef.EditFields[fieldName]
+		if !exists {
+			return nil, fmt.Errorf("unknown field %s for resource type %s", fieldName, spec.Type)
+		}
+
+		resolvedValue, err := yp.resolveFieldValue(field, fieldValue, formDef, resolvedData)
+		if err != nil {
+			return nil, fmt.Errorf("failed to resolve field %s: %w", fieldName, err)
+		}
+
+		resolvedData[fieldName] = resolvedValue
 	}
 
-	return cmd, nil
+	return resolvedData, nil
 }
