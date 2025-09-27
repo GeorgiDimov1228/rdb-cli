@@ -32,6 +32,7 @@ go.work
 .Trashes
 ehthumbs.db
 CLAUDE.md
+docs/opus.md
 Thumbs.db
 
 # Project-specific binaries
