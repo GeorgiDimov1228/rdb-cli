@@ -1,0 +1,28 @@
+# Simple Infrastructure Example
+# This creates a basic VPC with a subnet and VM
+
+resources:
+  # Create a VPC
+  production-vpc:
+    type: vpc
+    fields:
+      name: "Production VPC"
+      code: "prod-vpc"
+      active: true
+
+  # Create a subnet in the VPC
+  web-subnet:
+    type: subnet
+    fields:
+      name: "Web Subnet"
+      vpc_id: production-vpc  # References the VPC above
+      cidr: "10.0.1.0/24"
+
+  # Create a VM in the subnet
+  web-server:
+    type: client_vm
+    fields:
+      hostname: "web-01"
+      subnet_id: web-subnet  # References the subnet above
+      memory: 4096
+      cpus: 2

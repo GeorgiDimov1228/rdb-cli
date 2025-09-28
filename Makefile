@@ -68,6 +68,36 @@ test-coverage-report:
 	go test -count=1 -coverprofile=coverage.out ./pkg/...
 	go tool cover -func=coverage.out
 
+# Integration tests
+integration-test:
+	@echo "Running integration tests..."
+	@chmod +x tests/integration/*.sh
+	@cd tests/integration && ./integration_test.sh
+
+# IaC-specific integration tests
+test-iac:
+	@echo "Running IaC integration tests..."
+	@chmod +x tests/integration/*.sh
+	@cd tests/integration && ./integration_test.sh --iac-only
+
+# CLI integration tests
+test-cli:
+	@echo "Running CLI integration tests..."
+	@chmod +x tests/integration/*.sh
+	@cd tests/integration && ./integration_test.sh --cli-only
+
+# Integration tests with mock server
+test-with-mock:
+	@echo "Running integration tests with mock server..."
+	@chmod +x tests/integration/*.sh
+	@cd tests/integration && ./integration_test.sh --with-mock
+
+# Full test suite (unit + integration)
+test-all: test integration-test
+
+# Test with coverage and integration
+test-full-coverage: test-coverage-report integration-test
+
 # Generate HTML coverage report 
 test-coverage-html:
 	go test -count=1 -coverprofile=coverage.out ./pkg/...

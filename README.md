@@ -13,6 +13,11 @@ Schema-driven CLI for managing VMs, databases, load balancers, and 400+ cloud re
 - **⚡ Fast & Lightweight**: Single 15MB binary, no dependencies
 - **🔧 400+ Resources**: VMs, databases, networks, DNS, and more
 - **🛡️ Permission-Based Filtering**: Shows only resources you have access to
+- **📦 Infrastructure as Code**: Full lifecycle management (plan, apply, import, destroy)
+- **🎯 Smart Name Resolution**: Use "ubuntu-22.04" instead of image ID 1
+- **♻️ Import & Generate**: Import existing resources and generate YAML configs
+- **🔄 Safe Operations**: Automatic rollback, state locking, dependency ordering
+- **🔍 State Management**: Track resources with automatic backups
 
 ## 🚀 Quick Start
 
@@ -40,6 +45,53 @@ rdb database list
 # Create resources
 rdb vm create --interactive
 ```
+
+### Infrastructure as Code (IaC)
+```bash
+# Plan - Preview changes without applying
+rdb iac plan infrastructure.yaml
+
+# Apply - Create infrastructure from YAML
+rdb iac apply infrastructure.yaml
+rdb iac apply --dry-run infrastructure.yaml  # Preview mode
+rdb iac apply --no-rollback infrastructure.yaml  # Disable auto-rollback (debugging)
+
+# Import - Bring existing resources under IaC management
+rdb iac import my-vm client_vm 12345
+rdb iac import my-vm client_vm 12345 --generate-config > vm.yaml  # Also generate YAML
+
+# Destroy - Remove infrastructure resources
+rdb iac destroy infrastructure.yaml
+rdb iac destroy infrastructure.yaml --force  # Skip confirmation
+
+# Validate - Check configuration syntax
+rdb iac validate infrastructure.yaml
+```
+
+Example YAML configuration with name resolution:
+```yaml
+resources:
+  # Create a VM using human-readable names (not IDs)
+  web-server:
+    type: client_vm
+    fields:
+      hostname: web-01
+      cloud_provider_id: radibase  # Resolves to ID 121
+      cloud_region_id: sof         # Resolves to ID 631
+      vpc_id: rdb                  # Resolves to ID 2
+      ssh_key_id: my-key          # Resolves to your SSH key ID
+      vm_image_id: ubuntu-22.04    # Resolves to image ID
+      product_id: Z1-VM1-SOF1      # Resolves to product ID
+
+  # Resources can reference each other
+  app-network:
+    type: client_net
+    fields:
+      name: app-network
+      vpc_id: rdb  # External reference to existing VPC
+```
+
+See [examples/](tests/integration/fixtures/) for more complex scenarios.
 
 ## 📚 Documentation
 

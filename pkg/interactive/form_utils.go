@@ -30,10 +30,6 @@ func (p *Prompter) askYesNo(question string) bool {
 	}
 }
 
-// GetRequiredFields returns sorted list of required fields with dependency-aware ordering (exported for testing)
-func (p *Prompter) GetRequiredFields(formDef *parser.FormDefinition) []parser.Field {
-	return p.getRequiredFields(formDef)
-}
 
 // getRequiredFields returns sorted list of required fields with dependency-aware ordering
 func (p *Prompter) getRequiredFields(formDef *parser.FormDefinition) []parser.Field {

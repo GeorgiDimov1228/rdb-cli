@@ -1,0 +1,24 @@
+---
+# Complete infrastructure stack using existing resources
+resources:
+  # Create network using existing RDB VPC
+  app-network:
+    type: client_net
+    fields:
+      name: application-network-iac
+      code: app-net-iac-001
+      vpc_id: rdb
+      
+  # Create application server in existing VPC
+  app-server-01:
+    type: client_vm
+    fields:
+      hostname: app-server-mixed-iac
+      cloud_provider_id: radibase
+      cloud_region_id: sof
+      dc_id: SOF1
+      product_group_id: VPS-SOF1
+      product_id: Z1-VM4-SOF1
+      vpc_id: rdb
+      vm_image_id: ubuntu-22.04
+      ssh_key_id: georgi-runner

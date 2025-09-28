@@ -1,0 +1,45 @@
+# Import Example
+# This shows how to import existing resources and manage them with IaC
+
+# Step 1: Import existing resources into state
+# rdb iac import production-vpc vpc vpc-12345
+# rdb iac import web-subnet subnet subnet-67890
+# rdb iac import web-server-1 client_vm vm-11111
+
+# Step 2: Generate configuration for imported resources
+# rdb iac import production-vpc vpc vpc-12345 --generate-config > imported.yaml
+# rdb iac import web-subnet subnet subnet-67890 --generate-config >> imported.yaml
+# rdb iac import web-server-1 client_vm vm-11111 --generate-config >> imported.yaml
+
+# Step 3: Now you can manage these resources with this configuration
+resources:
+  production-vpc:
+    type: vpc
+    fields:
+      name: "Production VPC"
+      code: "prod"
+      active: true
+
+  web-subnet:
+    type: subnet
+    fields:
+      name: "Web Subnet"
+      vpc_id: production-vpc
+      cidr: "10.0.1.0/24"
+
+  web-server-1:
+    type: client_vm
+    fields:
+      hostname: "web-01"
+      subnet_id: web-subnet
+      memory: 4096
+      cpus: 2
+
+  # Step 4: Add new resources to existing infrastructure
+  web-server-2:
+    type: client_vm
+    fields:
+      hostname: "web-02"
+      subnet_id: web-subnet  # Uses existing subnet
+      memory: 4096
+      cpus: 2

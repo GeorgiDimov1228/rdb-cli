@@ -4,8 +4,6 @@ import (
 	"bytes"
 	"fmt"
 	"text/template"
-	"io/fs"
-	"path/filepath"
 	"strings"
 
 	"rdb-cli/pkg/fields"
@@ -65,7 +63,19 @@ func (e *Engine) registerFunctions() {
 	
 	e.funcs["lower"] = strings.ToLower
 	e.funcs["upper"] = strings.ToUpper
-	e.funcs["title"] = strings.Title
+	e.funcs["title"] = func(s string) string {
+		if len(s) == 0 {
+			return s
+		}
+		// Simple title case implementation for basic cases
+		words := strings.Fields(s)
+		for i, word := range words {
+			if len(word) > 0 {
+				words[i] = strings.ToUpper(word[:1]) + word[1:]
+			}
+		}
+		return strings.Join(words, " ")
+	}
 }
 
 // LoadTemplate loads a template from embedded files or file system
@@ -79,27 +89,6 @@ func (e *Engine) LoadTemplate(name string, content string) error {
 	return nil
 }
 
-// LoadTemplatesFromFS loads templates from a file system
-func (e *Engine) LoadTemplatesFromFS(fsys fs.FS, pattern string) error {
-	matches, err := fs.Glob(fsys, pattern)
-	if err != nil {
-		return fmt.Errorf("failed to glob templates: %w", err)
-	}
-	
-	for _, match := range matches {
-		content, err := fs.ReadFile(fsys, match)
-		if err != nil {
-			return fmt.Errorf("failed to read template %s: %w", match, err)
-		}
-		
-		name := strings.TrimSuffix(filepath.Base(match), filepath.Ext(match))
-		if err := e.LoadTemplate(name, string(content)); err != nil {
-			return err
-		}
-	}
-	
-	return nil
-}
 
 // Render renders a template with the given data
 func (e *Engine) Render(templateName string, data interface{}) (string, error) {
@@ -122,11 +111,3 @@ func (e *Engine) HasTemplate(name string) bool {
 	return exists
 }
 
-// ListTemplates returns all loaded template names
-func (e *Engine) ListTemplates() []string {
-	names := make([]string, 0, len(e.templates))
-	for name := range e.templates {
-		names = append(names, name)
-	}
-	return names
-}

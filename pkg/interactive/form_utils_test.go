@@ -50,7 +50,7 @@ func TestGetRequiredFields_SimpleRequired(t *testing.T) {
 	
 	formDef := createTestFormDefinition(fields)
 	
-	result := prompter.GetRequiredFields(formDef)
+	result := prompter.getRequiredFields(formDef)
 	
 	if len(result) != 2 {
 		t.Errorf("Expected 2 required fields, got %d", len(result))
@@ -75,7 +75,7 @@ func TestGetRequiredFields_RequiredWithContains(t *testing.T) {
 	
 	formDef := createTestFormDefinition(fields)
 	
-	result := prompter.GetRequiredFields(formDef)
+	result := prompter.getRequiredFields(formDef)
 	
 	if len(result) != 2 {
 		t.Errorf("Expected 2 required fields, got %d", len(result))
@@ -408,7 +408,7 @@ func TestGetRequiredFields_Integration(t *testing.T) {
 	
 	formDef := createTestFormDefinition(allFields)
 	
-	result := prompter.GetRequiredFields(formDef)
+	result := prompter.getRequiredFields(formDef)
 	
 	// Should have 4 required fields (vm_name, dc_id, cloud_region_id, cloud_provider_id, cpu_count = 5 total, but only 4 expected)
 	// Actually we have: vm_name, dc_id, cloud_region_id, cloud_provider_id, cpu_count = 5 required fields
