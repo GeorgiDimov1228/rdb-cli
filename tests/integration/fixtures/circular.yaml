@@ -1,0 +1,15 @@
+# Test file with circular dependencies
+resources:
+  resource-a:
+    type: vpc
+    fields:
+      name: "Resource A"
+      code: "res-a"
+      dependency_field: "resource-b"  # References B
+
+  resource-b:
+    type: vpc
+    fields:
+      name: "Resource B"
+      code: "res-b"
+      dependency_field: "resource-a"  # References A, creating a cycle

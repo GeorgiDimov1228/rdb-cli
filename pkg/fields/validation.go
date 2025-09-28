@@ -102,11 +102,6 @@ func GetHumanReadableValidation(validation string) string {
 	return ParseValidation(validation).HumanReadable
 }
 
-// IsValidationRequired checks if a validation string indicates a required field
-func IsValidationRequired(validation string) bool {
-	return ParseValidation(validation).IsRequired
-}
-
 // GetValidationSeverity returns the severity level of validation
 func GetValidationSeverity(validation string) string {
 	info := ParseValidation(validation)
@@ -124,18 +119,6 @@ func GetValidationSeverity(validation string) string {
 	}
 	
 	return "optional"
-}
-
-// FormatValidationForDisplay formats validation for display in tables
-func FormatValidationForDisplay(validation string, maxLength int) string {
-	human := GetHumanReadableValidation(validation)
-	
-	if len(human) <= maxLength {
-		return human
-	}
-	
-	// Truncate and add ellipsis
-	return human[:maxLength-3] + "..."
 }
 
 // GetValidationIcon returns an icon/symbol for validation type

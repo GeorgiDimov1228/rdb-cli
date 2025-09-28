@@ -1,0 +1,16 @@
+---
+# Test complex dependency chain: cloud_provider → cloud_region → dc
+resources:
+  dependency-test:
+    type: client_vm
+    fields:
+      hostname: dependency-test-02
+      cloud_provider_id: radibase     # Level 1: Independent
+      cloud_region_id: sof           # Level 2: Depends on cloud_provider_id  
+      dc_id: SOF1                    # Level 3: Depends on cloud_region_id
+      product_group_id: VPS-SOF1     # Level 1: Independent
+      product_id: Z1-VM2-SOF1        # Level 2: Depends on product_group_id
+      vpc_id: rdb                    # Level 1: Independent
+      net0_id: Telehouse 2           # Level 2: Depends on vpc_id (match by name)
+      ssh_key_id: ssh-EP-test-01     # Independent
+      vm_image_id: debian-10                 # Direct ID - no resolution needed

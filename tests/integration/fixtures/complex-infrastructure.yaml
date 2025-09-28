@@ -1,0 +1,96 @@
+# Complex Infrastructure Example
+# This demonstrates a multi-tier application setup with dependencies
+
+resources:
+  # Networking Layer
+  main-vpc:
+    type: vpc
+    fields:
+      name: "Main VPC"
+      code: "main"
+      active: true
+
+  dmz-subnet:
+    type: subnet
+    fields:
+      name: "DMZ Subnet"
+      vpc_id: main-vpc
+      cidr: "10.0.1.0/24"
+
+  app-subnet:
+    type: subnet
+    fields:
+      name: "Application Subnet"
+      vpc_id: main-vpc
+      cidr: "10.0.2.0/24"
+
+  data-subnet:
+    type: subnet
+    fields:
+      name: "Database Subnet"
+      vpc_id: main-vpc
+      cidr: "10.0.3.0/24"
+
+  # Load Balancer
+  web-lb:
+    type: load_balancer
+    fields:
+      name: "Web Load Balancer"
+      subnet_id: dmz-subnet
+      type: "application"
+      scheme: "internet-facing"
+
+  # Application Servers
+  app-server-1:
+    type: client_vm
+    fields:
+      hostname: "app-01"
+      subnet_id: app-subnet
+      memory: 8192
+      cpus: 4
+      image: "ubuntu-22.04"
+
+  app-server-2:
+    type: client_vm
+    fields:
+      hostname: "app-02"
+      subnet_id: app-subnet
+      memory: 8192
+      cpus: 4
+      image: "ubuntu-22.04"
+
+  # Database Servers
+  db-primary:
+    type: client_database
+    fields:
+      name: "primary-db"
+      subnet_id: data-subnet
+      engine: "postgresql"
+      version: "14"
+      size: "db.m5.large"
+      storage: 100
+      multi_az: true
+
+  db-replica:
+    type: client_database
+    fields:
+      name: "replica-db"
+      subnet_id: data-subnet
+      engine: "postgresql"
+      version: "14"
+      size: "db.m5.large"
+      storage: 100
+      source_db: db-primary  # Replica of primary
+
+  # Storage
+  backup-storage:
+    type: object_storage
+    fields:
+      name: "app-backups"
+      region: "us-east-1"
+      versioning: true
+      lifecycle_rules:
+        - id: "archive-old"
+          status: "enabled"
+          transition_days: 90
+          storage_class: "glacier"

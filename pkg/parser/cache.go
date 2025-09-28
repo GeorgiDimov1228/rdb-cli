@@ -70,22 +70,6 @@ func (c *FormCache) GetFormDefinition(filePath string) (*FormDefinition, error) 
 	return formDef, nil
 }
 
-// ClearCache clears all cached form definitions (useful for testing)
-func (c *FormCache) ClearCache() {
-	c.mutex.Lock()
-	defer c.mutex.Unlock()
-	
-	c.cache = make(map[string]*FormDefinition)
-	c.modTimes = make(map[string]time.Time)
-}
-
-// GetCacheStats returns cache statistics for monitoring
-func (c *FormCache) GetCacheStats() (cached int, totalRequests int) {
-	c.mutex.RLock()
-	defer c.mutex.RUnlock()
-	
-	return len(c.cache), len(c.cache) // Simple stats for now
-}
 
 // LoadFormDefinitionCached loads a form definition with caching
 func LoadFormDefinitionCached(filePath string) (*FormDefinition, error) {

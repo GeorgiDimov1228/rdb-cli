@@ -75,21 +75,6 @@ func (p *Prompter) PromptForFields(formDef *parser.FormDefinition) (map[string]i
 	return data, nil
 }
 
-// promptForField prompts for a single field value
-func (p *Prompter) promptForField(field parser.Field) (interface{}, error) {
-	switch field.Type {
-	case "checkbox":
-		return p.promptForCheckbox(field)
-	case "text", "textarea", "email", "url":
-		return p.promptForText(field)
-	case "number":
-		return p.promptForNumber(field)
-	case "select", "dependentselect":
-		return p.promptForSelect(field)
-	default:
-		return p.promptForText(field)
-	}
-}
 
 // promptForFieldWithContext prompts for a single field value with form context for dependent fields
 func (p *Prompter) promptForFieldWithContext(field parser.Field, formDef *parser.FormDefinition, existingData map[string]interface{}) (interface{}, error) {

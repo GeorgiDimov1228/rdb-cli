@@ -64,26 +64,6 @@ func IsRequiredField(field parser.Field) bool {
 	return field.Validation == "required" || strings.Contains(field.Validation, "required")
 }
 
-// FilterRequiredFields returns only required fields from a field map
-func FilterRequiredFields(fields map[string]parser.Field) map[string]parser.Field {
-	requiredFields := make(map[string]parser.Field)
-	for code, field := range fields {
-		if IsRequiredField(field) {
-			requiredFields[code] = field
-		}
-	}
-	return requiredFields
-}
-
-// GetFieldCodes returns sorted field codes from a field map
-func GetFieldCodes(fields map[string]parser.Field) []string {
-	codes := make([]string, 0, len(fields))
-	for code := range fields {
-		codes = append(codes, code)
-	}
-	sort.Strings(codes)
-	return codes
-}
 
 // GetRequiredFieldCodes returns sorted codes of required fields
 func GetRequiredFieldCodes(fields map[string]parser.Field) []string {
