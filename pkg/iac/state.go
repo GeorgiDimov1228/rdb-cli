@@ -8,7 +8,6 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
-	"syscall"
 	"time"
 )
 
@@ -177,8 +176,8 @@ func (sm *StateManager) LockState(name string) error {
 			lines := strings.Split(string(data), "\n")
 			if len(lines) > 0 {
 				if pid, err := strconv.Atoi(lines[0]); err == nil {
-					// Check if process exists (Unix-specific)
-					if err := syscall.Kill(pid, 0); err != nil {
+					// Check if process exists (cross-platform)
+					if !isProcessRunning(pid) {
 						// Process doesn't exist, remove stale lock
 						os.Remove(lockFile)
 						fmt.Printf("⚠️  Removed stale lock file (process %d no longer exists)\n", pid)
