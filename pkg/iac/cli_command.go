@@ -63,6 +63,7 @@ Usage:
 	}
 	applyCmd.Flags().Bool("dry-run", false, "Show what would be created without executing")
 	applyCmd.Flags().Bool("no-rollback", false, "Disable rollback on failure (dangerous)")
+	applyCmd.Flags().Bool("force", false, "Force create resources even if they exist (may create duplicates)")
 	applyCmd.Flags().String("state", "infrastructure", "State file name (without extension)")
 
 	// Add validate command
@@ -184,6 +185,7 @@ func applyInfrastructure(cmd *cobra.Command, yamlFile string, apiClient *api.Cli
 	// Get flags
 	dryRun, _ := cmd.Flags().GetBool("dry-run")
 	noRollback, _ := cmd.Flags().GetBool("no-rollback")
+	forceCreate, _ := cmd.Flags().GetBool("force")
 	stateName, _ := cmd.Flags().GetString("state")
 
 	// Display current feature status
@@ -426,8 +428,53 @@ func applyInfrastructure(cmd *cobra.Command, yamlFile string, apiClient *api.Cli
 			return fmt.Errorf("failed to resolve fields for %s: %w", resourceName, err)
 		}
 
+		// Check for existing resource to prevent duplicates
+		// Use original fields (not resolved) for checking to match by hostname/name
+		existingID, exists, _ := checkForExistingResource(formDef, spec.Fields, apiClient)
+		if exists && !forceCreate {
+			// Resource already exists - decide what to do
+			if shouldAutoImport(resourceName, existingID, state, forceCreate) {
+				fmt.Printf("  ℹ️  Resource already exists with ID: %s\n", existingID)
+				fmt.Printf("  🔄 Auto-importing into state...\n")
+
+				// Add to state
+				state.AddResource(resourceName, StateResource{
+					Type:      spec.Type,
+					ID:        existingID,
+					Name:      resourceName,
+					Fields:    resolvedData,
+					CreatedAt: time.Now(),
+					UpdatedAt: time.Now(),
+					Status:    "imported",
+				})
+
+				// Save state
+				if err := stateManager.SaveState(stateName, state); err != nil {
+					fmt.Printf("  ⚠️  Warning: Failed to save state: %v\n", err)
+				}
+
+				fmt.Printf("  ✓ Imported existing resource\n")
+				createdCount++
+				continue
+			} else {
+				// Conflict or user needs to handle manually
+				fmt.Printf("  ⚠️  Resource with same name already exists (ID: %s)\n", existingID)
+				fmt.Printf("     Use --force to create duplicate or 'rdb iac import %s %s %s' to import\n",
+					resourceName, spec.Type, existingID)
+				if rollbackManager.IsEnabled() {
+					fmt.Printf("\n=== Initiating Rollback ===\n")
+					rollbackManager.Rollback()
+				}
+				return fmt.Errorf("resource %s already exists", resourceName)
+			}
+		}
+
 		// Create the resource with resolved data
-		resourceID, err := createResource(formDef, resolvedData, apiClient)
+		var resourceID string
+		if exists && forceCreate {
+			fmt.Printf("  ⚠️  Creating duplicate (--force flag used)\n")
+		}
+		resourceID, err = createResource(formDef, resolvedData, apiClient)
 		if err != nil {
 			fmt.Printf("  ❌ Failed: %v\n", err)
 			if rollbackManager.IsEnabled() {
@@ -982,4 +1029,84 @@ func boolToStatus(enabled bool) string {
 		return "Enabled"
 	}
 	return "Disabled"
+}
+
+// checkForExistingResource checks if a resource with the given name/hostname already exists
+func checkForExistingResource(formDef *parser.FormDefinition, fields map[string]interface{}, apiClient *api.Client) (string, bool, error) {
+	// Determine the key field to check (usually hostname, name, or code)
+	keyField := ""
+	keyValue := ""
+
+	// Priority order for identifying fields
+	checkFields := []string{"hostname", "name", "code", "title"}
+	for _, field := range checkFields {
+		if val, exists := fields[field]; exists && val != nil && val != "" {
+			keyField = field
+			keyValue = fmt.Sprintf("%v", val)
+			break
+		}
+	}
+
+	if keyField == "" {
+		// No identifiable field to check
+		return "", false, nil
+	}
+
+	// List existing resources with filter
+	url := formDef.URLs.Base
+	params := map[string]string{
+		keyField: keyValue,
+		"limit": "10",
+	}
+
+	response, err := apiClient.List(url, params)
+	if err != nil {
+		// If listing fails, we can't check for duplicates - proceed with caution
+		return "", false, nil
+	}
+
+	// Check if we found an existing resource
+	if response != nil && response.Data != nil {
+		// Data can be either array or map depending on the endpoint
+		switch data := response.Data.(type) {
+		case []interface{}:
+			// Array format
+			if len(data) > 0 {
+				if resource, ok := data[0].(map[string]interface{}); ok {
+					if id, ok := resource["id"]; ok {
+						return fmt.Sprintf("%v", id), true, nil
+					}
+				}
+			}
+		case map[string]interface{}:
+			// Map format (ID as key)
+			if len(data) > 0 {
+				// Get the first key (ID)
+				for idKey := range data {
+					// The key itself is the ID
+					return idKey, true, nil
+				}
+			}
+		}
+	}
+
+	return "", false, nil
+}
+
+// shouldAutoImport determines if we should automatically import an existing resource
+func shouldAutoImport(resourceName string, existingID string, state *StateFile, forceCreate bool) bool {
+	// If force create is specified, don't auto-import
+	if forceCreate {
+		return false
+	}
+
+	// If resource is already in state with different ID, don't auto-import (conflict)
+	if stateResource, exists := state.GetResource(resourceName); exists {
+		if stateResource.ID != existingID {
+			return false // Conflict - let user handle manually
+		}
+	}
+
+	// Auto-import if not in state
+	return true
 }

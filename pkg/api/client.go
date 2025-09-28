@@ -69,7 +69,22 @@ func (c *Client) validateStatusCode(resp *http.Response, validCodes ...int) erro
 			return nil
 		}
 	}
-	return fmt.Errorf("API request failed with status %d", resp.StatusCode)
+
+	// Provide more specific error messages based on status code
+	switch resp.StatusCode {
+	case http.StatusUnauthorized:
+		return fmt.Errorf("authentication failed (401): Invalid or expired token")
+	case http.StatusForbidden:
+		return fmt.Errorf("permission denied (403): You don't have permission to perform this operation")
+	case http.StatusNotFound:
+		return fmt.Errorf("resource not found (404): The resource doesn't exist or you don't have access to it")
+	case http.StatusBadRequest:
+		return fmt.Errorf("bad request (400): Invalid parameters or request format")
+	case http.StatusUnprocessableEntity:
+		return fmt.Errorf("validation error (422): The provided data doesn't meet requirements")
+	default:
+		return fmt.Errorf("API request failed with status %d", resp.StatusCode)
+	}
 }
 
 // processResponse handles common response processing (logging, validation, body reading)

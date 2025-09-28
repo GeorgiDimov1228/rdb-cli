@@ -50,9 +50,22 @@ func NewStateManager(statePath string) *StateManager {
 		// Default to ~/.rdb-cli/state/ directory
 		homeDir, err := os.UserHomeDir()
 		if err != nil {
-			statePath = ".rdb-state"
+			// Fallback to current directory if can't get home
+			statePath = "."
+			fmt.Fprintf(os.Stderr, "Warning: Unable to get home directory, using current directory for state\n")
 		} else {
 			statePath = filepath.Join(homeDir, ".rdb-cli", "state")
+			// Ensure directory exists
+			if err := os.MkdirAll(statePath, 0755); err != nil {
+				// If we can't create the directory, fall back to current directory
+				fmt.Fprintf(os.Stderr, "Warning: Unable to create %s: %v\n", statePath, err)
+				statePath = "."
+			}
+		}
+	} else {
+		// Ensure custom state path exists
+		if err := os.MkdirAll(statePath, 0755); err != nil {
+			fmt.Fprintf(os.Stderr, "Warning: Unable to create state directory %s: %v\n", statePath, err)
 		}
 	}
 
@@ -239,9 +252,9 @@ func (state *StateFile) HasResource(key string) bool {
 // getStateFilePath returns the full path to the state file
 func (sm *StateManager) getStateFilePath(name string) string {
 	if name == "" {
-		name = "infrastructure"
+		name = "rdb-state"
 	}
-	return filepath.Join(sm.statePath, name+".state")
+	return filepath.Join(sm.statePath, name+".json")
 }
 
 // GetStatePath returns the state directory path

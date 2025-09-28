@@ -46,7 +46,7 @@ func TestStateManager_LoadSave(t *testing.T) {
 	}
 
 	// Verify file was created
-	stateFile := filepath.Join(tempDir, "test.state")
+	stateFile := filepath.Join(tempDir, "test.json")
 	if _, err := os.Stat(stateFile); os.IsNotExist(err) {
 		t.Fatal("State file was not created")
 	}
@@ -128,7 +128,7 @@ func TestStateManager_Lock(t *testing.T) {
 	}
 
 	// Verify lock file exists
-	lockFile := filepath.Join(tempDir, "test.state.lock")
+	lockFile := filepath.Join(tempDir, "test.json.lock")
 	if _, err := os.Stat(lockFile); os.IsNotExist(err) {
 		t.Fatal("Lock file was not created")
 	}
@@ -222,7 +222,7 @@ func TestStateFile_VersionCompatibility(t *testing.T) {
 		"metadata": {}
 	}`
 
-	stateFile := filepath.Join(tempDir, "test.state")
+	stateFile := filepath.Join(tempDir, "test.json")
 	err := os.WriteFile(stateFile, []byte(badState), 0644)
 	if err != nil {
 		t.Fatalf("Failed to write test state: %v", err)

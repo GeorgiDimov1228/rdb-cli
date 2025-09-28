@@ -3,6 +3,7 @@ package config
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 	"sync"
 
 	"gopkg.in/yaml.v3"
@@ -140,8 +141,39 @@ func loadConfigInternal() *Config {
 	return config
 }
 
+// EnsureRDBDirectory ensures the ~/.rdb-cli directory and subdirectories exist
+func EnsureRDBDirectory() error {
+	homeDir, err := os.UserHomeDir()
+	if err != nil {
+		return fmt.Errorf("failed to get user home directory: %w", err)
+	}
+
+	// Create main .rdb-cli directory
+	rdbDir := filepath.Join(homeDir, ".rdb-cli")
+	if err := os.MkdirAll(rdbDir, 0755); err != nil {
+		return fmt.Errorf("failed to create .rdb-cli directory: %w", err)
+	}
+
+	// Create subdirectories
+	subdirs := []string{"state", "cache", "backups"}
+	for _, subdir := range subdirs {
+		subdirPath := filepath.Join(rdbDir, subdir)
+		if err := os.MkdirAll(subdirPath, 0755); err != nil {
+			return fmt.Errorf("failed to create %s directory: %w", subdir, err)
+		}
+	}
+
+	return nil
+}
+
 // ValidateConfig validates the configuration
 func (c *Config) ValidateConfig() error {
+	// Ensure RDB directories exist
+	if err := EnsureRDBDirectory(); err != nil {
+		// Log warning but don't fail - directories will be created as needed
+		fmt.Fprintf(os.Stderr, "Warning: %v\n", err)
+	}
+
 	if c.API.BaseURL == "" {
 		return fmt.Errorf("API base URL is required")
 	}
