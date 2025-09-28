@@ -97,7 +97,7 @@ See [examples/](tests/integration/fixtures/) for more complex scenarios.
 
 - **[User Guide](USER.md)** - Complete usage guide for end users
 - **[Architecture](docs/ARCHITECTURE.md)** - Technical implementation details  
-- **[Performance Optimization](PERFORMANCE_OPTIMIZATION.md)** - Performance analysis and improvements
+
 
 ## 🔧 For Developers
 
