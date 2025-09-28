@@ -18,6 +18,9 @@ Schema-driven CLI for managing VMs, databases, load balancers, and 400+ cloud re
 - **♻️ Import & Generate**: Import existing resources and generate YAML configs
 - **🔄 Safe Operations**: Automatic rollback, state locking, dependency ordering
 - **🔍 State Management**: Track resources with automatic backups
+- **📚 Documentation Generation**: Auto-generate Markdown/HTML docs for any resource
+- **🌐 OpenAPI/Swagger**: Interactive API explorer with live testing
+- **🤖 AI Integration**: Enhanced MCP server with 10 smart tools for Claude Desktop
 
 ## 🚀 Quick Start
 
@@ -44,6 +47,26 @@ rdb database list
 
 # Create resources
 rdb vm create --interactive
+```
+
+### Documentation Features
+```bash
+# Generate resource documentation
+rdb docs generate --resource client_vm
+
+# Start interactive Swagger UI
+rdb openapi serve
+
+# Configure AI assistant (Claude Desktop)
+# Add to ~/Library/Application Support/Claude/claude_desktop_config.json
+{
+  "mcpServers": {
+    "rdb-cli": {
+      "command": "/usr/local/bin/rdb",
+      "args": ["mcp", "serve"]
+    }
+  }
+}
 ```
 
 ### Infrastructure as Code (IaC)
@@ -96,6 +119,10 @@ See [examples/](tests/integration/fixtures/) for more complex scenarios.
 ## 📚 Documentation
 
 - **[User Guide](USER.md)** - Complete usage guide for end users
+- **[Quick Reference](docs/QUICK_REFERENCE.md)** - Command cheat sheet
+- **[Infrastructure as Code](docs/IAC.md)** - YAML-based infrastructure management
+- **[Documentation Features](docs/DOCUMENTATION.md)** - Generate docs, Swagger UI
+- **[MCP/AI Integration](docs/MCP.md)** - Claude Desktop setup and AI assistant usage
 - **[Architecture](docs/ARCHITECTURE.md)** - Technical implementation details  
 
 
