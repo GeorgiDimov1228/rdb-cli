@@ -646,6 +646,139 @@ func testFormInheritance(t *testing.T) {
 			t.Error("Parent reference should be preserved in raw form data")
 		}
 	})
+
+	t.Run("AutomaticInheritance_ClientPrefix", func(t *testing.T) {
+		// Create test forms with automatic inheritance
+		parentForm := &FormDefinition{
+			Form: FormInfo{Code: "vms", Title: "VMs"},
+			Item: ItemInfo{Code: "vm", Title: "VM"},
+			EditFields: map[string]Field{
+				"hostname": {Code: "hostname", Title: "Hostname", Type: "text"},
+				"active":   {Code: "active", Title: "Active", Type: "checkbox"},
+			},
+			Actions: map[string]interface{}{
+				"start": map[string]interface{}{"code": "start", "title": "Start"},
+				"stop":  map[string]interface{}{"code": "stop", "title": "Stop"},
+			},
+		}
+
+		childForm := &FormDefinition{
+			Form: FormInfo{Code: "client_vms", Title: "Client VMs"},
+			Item: ItemInfo{Code: "client_vm", Title: "Client VM"},
+			EditFields: map[string]Field{
+				"hostname": {Code: "hostname", Title: "Hostname", CreateOnly: 1},
+				"active":   Field{}, // null field - should be removed
+			},
+			Actions: map[string]interface{}{
+				"start": nil, // Remove start action
+			},
+		}
+
+		forms := map[string]*FormDefinition{
+			"vms":        parentForm,
+			"client_vms": childForm,
+		}
+
+		// Apply automatic inheritance
+		result := applyFormInheritance(forms)
+
+		// Verify inheritance was applied
+		inherited := result["client_vms"]
+		if inherited == nil {
+			t.Fatal("Expected inherited form to exist")
+		}
+
+		// Check that hostname field was merged (child override)
+		if hostnameField, exists := inherited.EditFields["hostname"]; exists {
+			if hostnameField.CreateOnly != 1 {
+				t.Error("Expected hostname field to have CreateOnly=1 from child")
+			}
+		} else {
+			t.Error("Expected hostname field to exist in inherited form")
+		}
+
+		// Check that active field was removed (null in child)
+		if _, exists := inherited.EditFields["active"]; exists {
+			t.Error("Expected active field to be removed (was null in child)")
+		}
+
+		// Check that stop action exists (from parent, not removed in child)
+		actions := inherited.GetActions()
+		if _, exists := actions["stop"]; !exists {
+			t.Error("Expected stop action to be inherited from parent")
+		}
+
+		// Check that start action was removed (null in child)
+		if _, exists := actions["start"]; exists {
+			t.Error("Expected start action to be removed (was null in child)")
+		}
+	})
+
+	t.Run("AutomaticInheritance_UserPrefix", func(t *testing.T) {
+		forms := map[string]*FormDefinition{
+			"resources": {
+				Form: FormInfo{Code: "resources"},
+				EditFields: map[string]Field{
+					"name": {Code: "name", Title: "Name"},
+				},
+			},
+			"user_resources": {
+				Form: FormInfo{Code: "user_resources"},
+				EditFields: map[string]Field{},
+			},
+		}
+
+		result := applyFormInheritance(forms)
+		inherited := result["user_resources"]
+
+		if _, exists := inherited.EditFields["name"]; !exists {
+			t.Error("Expected user_* form to inherit from parent")
+		}
+	})
+
+	t.Run("AutomaticInheritance_ExternalPrefix", func(t *testing.T) {
+		forms := map[string]*FormDefinition{
+			"vms": {
+				Form: FormInfo{Code: "vms"},
+				EditFields: map[string]Field{
+					"hostname": {Code: "hostname", Title: "Hostname"},
+				},
+			},
+			"external_vms": {
+				Form: FormInfo{Code: "external_vms"},
+				EditFields: map[string]Field{},
+			},
+		}
+
+		result := applyFormInheritance(forms)
+		inherited := result["external_vms"]
+
+		if _, exists := inherited.EditFields["hostname"]; !exists {
+			t.Error("Expected external_* form to inherit from parent")
+		}
+	})
+
+	t.Run("AutomaticInheritance_NoParent", func(t *testing.T) {
+		// Child form without parent should not crash
+		forms := map[string]*FormDefinition{
+			"client_orphan": {
+				Form: FormInfo{Code: "client_orphan"},
+				EditFields: map[string]Field{
+					"field1": {Code: "field1"},
+				},
+			},
+		}
+
+		// Should not panic
+		result := applyFormInheritance(forms)
+
+		// Form should still exist unchanged
+		if orphan := result["client_orphan"]; orphan == nil {
+			t.Error("Expected orphan form to still exist")
+		} else if len(orphan.EditFields) != 1 {
+			t.Error("Expected orphan form to be unchanged")
+		}
+	})
 }
 
 func testValidationProcessing(t *testing.T) {

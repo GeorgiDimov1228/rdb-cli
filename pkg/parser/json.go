@@ -85,35 +85,51 @@ func (f *FormDefinition) GetActions() map[string]Action {
 }
 
 // applyFormInheritance applies inheritance for client forms
-// client_vms inherits from vms, client_databases inherits from databases, etc.
+// Automatically detects inheritance based on naming convention:
+// - client_* inherits from *
+// - user_* inherits from *
+// - external_* inherits from *
 func applyFormInheritance(forms map[string]*FormDefinition) map[string]*FormDefinition {
-	// Define inheritance mappings
-	inheritanceMap := map[string]string{
-		"client_vms":           "vms",
-		"client_databases":     "databases",
-		"client_lxcs":          "lxcs",
-		"client_nets":          "nets",
-		"client_kube_clusters": "kube_clusters",
-		"client_kube_nodes":    "kube_nodes",
-		"client_ceph_pools":    "ceph_pools",
-		"client_nfs_storages":  "nfs_storages",
-		"client_lbs":           "lbs",
-		"client_lb_targets":    "lb_targets",
-		"client_vm_templates":  "vm_templates",
-		"client_api_tokens":    "api_tokens",
-		"external_vms":         "vms",
-	}
+	// Inheritance prefixes to check
+	inheritancePrefixes := []string{"client_", "user_", "external_"}
 
-	// Apply inheritance
-	for clientForm, parentForm := range inheritanceMap {
-		if client, exists := forms[clientForm]; exists {
-			if parent, parentExists := forms[parentForm]; parentExists {
-				// Merge parent form into client form
-				inherited := mergeFormDefinitions(parent, client)
-				forms[clientForm] = inherited
+	// Automatically detect inheritance relationships
+	inheritanceMap := make(map[string]string)
+
+	for formName := range forms {
+		for _, prefix := range inheritancePrefixes {
+			if strings.HasPrefix(formName, prefix) {
+				// Extract parent form name by removing prefix
+				parentForm := strings.TrimPrefix(formName, prefix)
+
+				// Only add to inheritance map if parent form exists
+				if _, parentExists := forms[parentForm]; parentExists {
+					inheritanceMap[formName] = parentForm
+				}
+				break // Only check first matching prefix
 			}
 		}
 	}
+
+	// Apply inheritance
+	for childForm, parentForm := range inheritanceMap {
+		if child, exists := forms[childForm]; exists {
+			if parent, parentExists := forms[parentForm]; parentExists {
+				// Merge parent form into child form
+				inherited := mergeFormDefinitions(parent, child)
+				forms[childForm] = inherited
+			}
+		}
+	}
+
+	// Optional debug output (can be removed or controlled by env var)
+	// Uncomment to debug inheritance detection:
+	// if len(inheritanceMap) > 0 {
+	// 	fmt.Printf("Debug: Detected %d inheritance relationships\n", len(inheritanceMap))
+	// 	for child, parent := range inheritanceMap {
+	// 		fmt.Printf("  - %s inherits from %s\n", child, parent)
+	// 	}
+	// }
 
 	return forms
 }
