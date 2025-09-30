@@ -100,6 +100,7 @@ func applyFormInheritance(forms map[string]*FormDefinition) map[string]*FormDefi
 		"client_lbs":           "lbs",
 		"client_lb_targets":    "lb_targets",
 		"client_vm_templates":  "vm_templates",
+		"client_api_tokens":    "api_tokens",
 		"external_vms":         "vms",
 	}
 

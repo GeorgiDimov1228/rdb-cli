@@ -27,6 +27,17 @@ func (g *ActionsGenerator) AddSubcommand(parentCmd *cobra.Command, formName stri
 			continue
 		}
 
+		// Skip standard CRUD actions only if they don't have custom API functions
+		// Custom actions with api_function should be handled by ActionsGenerator
+		isStandardCRUD := actionCode == "delete" || actionCode == "update" || actionCode == "create"
+		hasCustomAPIFunction := action.APIFunction != ""
+
+		// Skip standard CRUD if it doesn't have a custom API function
+		// (these are handled by dedicated DeleteGenerator, UpdateGenerator, etc.)
+		if isStandardCRUD && !hasCustomAPIFunction {
+			continue
+		}
+
 		actionCmd := &cobra.Command{
 			Use:   fmt.Sprintf("%s <id>", actionCode),
 			Short: action.Title,

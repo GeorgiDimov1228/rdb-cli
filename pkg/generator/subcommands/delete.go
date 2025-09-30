@@ -23,6 +23,14 @@ func NewDeleteGenerator(baseGen *BaseGenerator) *DeleteGenerator {
 
 // AddSubcommand adds a delete command for a resource
 func (g *DeleteGenerator) AddSubcommand(parentCmd *cobra.Command, formName string, formDef *parser.FormDefinition) {
+	// Check if there's a custom delete action with api_function
+	// If so, skip the standard delete command (ActionsGenerator will handle it)
+	actions := formDef.GetActions()
+	if deleteAction, exists := actions["delete"]; exists && deleteAction.APIFunction != "" {
+		// Custom delete action exists, skip standard delete command
+		return
+	}
+
 	deleteCmd := &cobra.Command{
 		Use:   "delete <id>",
 		Short: fmt.Sprintf("Delete %s (Admin only)", formDef.Item.Title),
