@@ -23,10 +23,17 @@ rdb-cli/
 │   ├── api/               # HTTP client (REST + Bearer auth)
 │   ├── formatter/         # Output formatting (table/JSON)
 │   ├── docs/              # Documentation generation system
-│   └── fields/            # Shared field utilities and smart examples
+│   ├── fields/            # Shared field utilities and smart examples
+│   ├── iac/               # Infrastructure as Code (YAML-based)
+│   └── mcp/               # Model Context Protocol (AI integration)
+│       ├── server.go      # Core MCP server & coordination
+│       ├── protocol/      # MCP protocol types
+│       ├── resources/     # Resource loading & caching
+│       ├── executor/      # CRUD operation execution
+│       └── tools/         # Tool implementations (search, operations, etc.)
 └── modules/rdb/           # Data layer (git submodules)
     ├── rdb-common-resources/  # 68 forms
-    ├── rdb-host-resources/    # 299 forms  
+    ├── rdb-host-resources/    # 299 forms
     └── rdb-sell-resources/    # 35 forms
 ```
 
@@ -124,6 +131,28 @@ graph TD
 - Thread-safe with mutex protection
 - Graceful fallback when API calls fail
 - Supports both old flat array and new grouped data formats
+
+### 10. MCP (Model Context Protocol) System (`pkg/mcp/`) 🆕
+**Modular AI integration architecture:**
+- **server.go (597 lines)**: Core MCP server - protocol handling & coordination
+- **protocol/**: MCP protocol types (Message, Tool, Resource, etc.)
+- **resources/**: Lazy resource loading with caching and metadata extraction
+- **executor/**: CRUD operation execution with enhanced error handling
+- **tools/**: Tool implementations organized by category
+  - `search.go`: Resource discovery without loading full definitions
+  - `operations.go`: Generic CRUD and batch operations
+  - `vm.go`: VM-specific shortcuts (start, stop, restart)
+  - `insights.go`: Resource explanations, validation, relationships, health
+  - `workflows.go`: Multi-step automation (deploy_stack, cleanup, backup, migrate)
+
+**Key Benefits:**
+- 59% reduction in main file size (1,464 → 597 lines)
+- Single Responsibility Principle throughout
+- Easy to test, extend, and maintain
+- Lazy loading for performance
+- Thread-safe resource caching
+
+See [MCP_REFACTORING.md](MCP_REFACTORING.md) for detailed refactoring documentation.
 
 ## Design Patterns
 

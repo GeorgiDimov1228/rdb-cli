@@ -12,22 +12,30 @@ This directory contains the consolidated documentation for RDB CLI.
 | **[MCP.md](MCP.md)** | AI assistant integration (Claude Desktop) | AI users |
 | **[ARCHITECTURE.md](ARCHITECTURE.md)** | Technical implementation details | Contributors |
 
+## Refactoring Documentation 🆕
+
+| File | Purpose | Audience |
+|------|---------|----------|
+| **[REFACTORING_SUMMARY.md](REFACTORING_SUMMARY.md)** | Overview of all refactoring work | Developers/Contributors |
+| **[MCP_REFACTORING.md](archive/MCP_REFACTORING.md)** | Detailed MCP package refactoring (archived) | Developers/Architects |
+
 ## Documentation Consolidation
 
 The documentation has been streamlined from 15+ files to 5 focused guides:
 
 ### Before
-- 4 separate MCP files with overlapping content
+- 4 separate MCP files with overlapping content (MCP.md, MCP_ENHANCED.md, MCP_REFACTORING.md + archived)
 - 3 IAC guides repeating information
 - Multiple documentation feature files
 - Redundant testing guides
 
 ### After
-- **MCP.md** - All AI/MCP content in one place
+- **MCP.md** - All AI/MCP content consolidated (overview, tools, architecture, testing, troubleshooting)
 - **IAC.md** - Complete IaC guide
 - **DOCUMENTATION.md** - All doc generation features
 - **QUICK_REFERENCE.md** - Single command reference
 - **ARCHITECTURE.md** - Technical details (unchanged)
+- **archive/** - Previous versions for reference (MCP_ENHANCED.md, MCP_REFACTORING.md)
 
 ## Quick Links by Task
 
@@ -47,6 +55,9 @@ The documentation has been streamlined from 15+ files to 5 focused guides:
 
 **Understand the code:**
 - Architecture overview → [ARCHITECTURE.md](ARCHITECTURE.md)
+- MCP architecture & design → [MCP.md - Technical Architecture](MCP.md#technical-architecture)
+- Refactoring history → [REFACTORING_SUMMARY.md](REFACTORING_SUMMARY.md)
+- MCP refactoring deep-dive → [MCP_REFACTORING.md](archive/MCP_REFACTORING.md) (archived)
 - Contributing → See main [README.md](../README.md#-contributing)
 
 ## Archived Documentation
