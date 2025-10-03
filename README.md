@@ -1,6 +1,6 @@
 # RDB CLI
 
-> **Command-line interface for Radibase cloud infrastructure management**
+> **Radibase AI-integrated infrastructure management platform: for  cloud infrastructure management**
 
 Schema-driven CLI for managing VMs, databases, load balancers, and 400+ cloud resources. Zero hardcoded commands - everything generated from JSON definitions.
 
