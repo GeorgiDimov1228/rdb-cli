@@ -1,0 +1,8 @@
+rdb-cli (0.1.0-1) stable; urgency=medium
+
+  * Initial Debian package.
+  * `rdb` binary installed to /usr/bin/rdb.
+  * Embedded form definitions for 402 Radibase resource types.
+  * Cobra-based CLI with --output json for scripting integrations.
+
+ -- Radibase <apt@radibase.com>  Mon, 27 Apr 2026 13:30:00 +0200
