@@ -49,10 +49,12 @@ build:
     - if: $CI_COMMIT_REF_NAME == "dev"
 
 # Package stage - build .deb for amd64/arm64 from the cross-compiled binaries.
-# Pattern mirrors caddy-builds CI (same Aptly target used elsewhere).
+#
+# NOTE: GitLab runners тук са shell executors, не docker — `image:` не работи.
+# Затова разчитаме на `dpkg-deb` и `curl` да са pre-installed на runner host-а
+# (стандартни на всеки Debian/Ubuntu — gitlab-runner-ите обикновено вече ги имат).
 package-deb:
   stage: package
-  image: debian:bookworm
   needs:
     - job: build
       artifacts: true
@@ -60,10 +62,8 @@ package-deb:
     matrix:
       - ARCH: amd64
       - ARCH: arm64
-  before_script:
-    - apt-get update
-    - apt-get install -y --no-install-recommends ca-certificates curl dpkg-dev
   script:
+    - command -v dpkg-deb >/dev/null || { echo "dpkg-deb missing on runner"; exit 1; }
     - chmod +x rdb-linux-${ARCH}
     - VERSION="${CI_COMMIT_TAG#v}"
     - if [ -z "$VERSION" ]; then VERSION="${CI_COMMIT_SHORT_SHA}-dev"; fi
@@ -82,7 +82,6 @@ package-deb:
 # За external runner-и: задай APTLY_USER + APTLY_PASSWORD в CI/CD variables.
 publish-aptly:
   stage: package
-  image: curlimages/curl
   needs:
     - job: package-deb
       artifacts: true
@@ -91,7 +90,9 @@ publish-aptly:
     APTLY_REPO: "stable"
     APTLY_PUBLISH_PATH: ":./stable"
   script:
+    - command -v curl >/dev/null || { echo "curl missing on runner"; exit 1; }
     - |
+      set -e
       AUTH=""
       if [ -n "$APTLY_USER" ] && [ -n "$APTLY_PASSWORD" ]; then
         AUTH="-u ${APTLY_USER}:${APTLY_PASSWORD}"
