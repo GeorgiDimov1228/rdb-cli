@@ -50,7 +50,11 @@ install -m 0755 debian/postinst "${PKG_DIR}/DEBIAN/postinst"
 install -m 0755 debian/prerm    "${PKG_DIR}/DEBIAN/prerm"
 
 # Build the .deb.
-dpkg-deb --build --root-owner-group "${PKG_DIR}"
+# -Zxz: force xz compression for control.tar and data.tar.
+#   Aptly does NOT support zstd (which is dpkg-deb's default on Debian 12+).
+#   Pinning xz keeps the .deb consumable by both modern apt-get and aptly's
+#   internal indexer (which still uses an older deb parser).
+dpkg-deb --build --root-owner-group -Zxz "${PKG_DIR}"
 
 OUTPUT="${PKG_DIR}.deb"
 rm -rf "${PKG_DIR}"
