@@ -82,16 +82,21 @@ package-deb:
 # За external runner-и: задай APTLY_USER + APTLY_PASSWORD в CI/CD variables.
 publish-aptly:
   stage: package
+  # Force routing към Kubernetes runner-а (runner 4) — той има stable
+  # container image-и с curl и работи `image:`. Untagged shell runners
+  # имат различен toolset (някои имат curl, други не) и причиняват
+  # flaky failures при random assignment.
+  tags:
+    - kubernetes
+  image: curlimages/curl:8.10.1
   needs:
     - job: package-deb
       artifacts: true
   variables:
-    # gd-runner е shell executor извън kube-rdb3 cluster-а — не може да
-    # резолвне *.svc.cluster.local DNS. Използваме публичния Aptly API
-    # endpoint вместо internal cluster URL.
-    # За runner-и вътре в cluster-а може да се override-не на:
-    #   http://aptly-aptly.apt-repo.svc.cluster.local:8080
-    APTLY_API: "https://apt-api.radibase.com"
+    # Kubernetes runner-а живее в kube-rdb3 cluster pod network — резолвне
+    # cluster-local DNS. За cross-cluster или external runners може да се
+    # override-не на 'https://apt-api.radibase.com' през CI/CD variables.
+    APTLY_API: "http://aptly-aptly.apt-repo.svc.cluster.local:8080"
     APTLY_REPO: "stable"
     APTLY_PUBLISH_PATH: ":./stable"
   script:
