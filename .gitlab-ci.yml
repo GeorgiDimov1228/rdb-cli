@@ -121,9 +121,15 @@ publish-aptly:
       curl -fS $AUTH -X POST \
         "${APTLY_API}/api/repos/${APTLY_REPO}/file/${UPLOAD_DIR}"
 
-      echo "Publishing with GPG signing..."
+      echo "Publishing (signing skipped — aptly pod has no GPG key configured)..."
+      # NOTE: Aptly server-ът не намира 'apt@radibase.com' GPG key
+      # ('unable to initialize GPG signer: couldn't find key for key
+      # reference apt@radibase.com'). Phase 2: provision GPG keypair
+      # в aptly pod, smяна към {"GpgKey": "apt@radibase.com"}.
+      # Clients (operator init container) ползват [trusted=yes] докато
+      # signing не е fully wired.
       curl -fS $AUTH -X PUT -H "Content-Type: application/json" \
-        -d '{"Signing": {"GpgKey": "apt@radibase.com"}}' \
+        -d '{"Signing": {"Skip": true}}' \
         "${APTLY_API}/api/publish/${APTLY_PUBLISH_PATH}"
 
       echo "Published rdb-cli ${VERSION} to apt.radibase.com (${APTLY_REPO})"
