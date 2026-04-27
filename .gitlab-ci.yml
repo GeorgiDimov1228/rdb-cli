@@ -86,7 +86,12 @@ publish-aptly:
     - job: package-deb
       artifacts: true
   variables:
-    APTLY_API: "http://aptly-aptly.apt-repo.svc.cluster.local:8080"
+    # gd-runner е shell executor извън kube-rdb3 cluster-а — не може да
+    # резолвне *.svc.cluster.local DNS. Използваме публичния Aptly API
+    # endpoint вместо internal cluster URL.
+    # За runner-и вътре в cluster-а може да се override-не на:
+    #   http://aptly-aptly.apt-repo.svc.cluster.local:8080
+    APTLY_API: "https://apt-api.radibase.com"
     APTLY_REPO: "stable"
     APTLY_PUBLISH_PATH: ":./stable"
   script:
