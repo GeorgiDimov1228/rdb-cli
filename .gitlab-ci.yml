@@ -1,6 +1,7 @@
 stages:
   - test
   - build
+  - package
   - release
 
 variables:
@@ -46,6 +47,78 @@ build:
     - if: $CI_COMMIT_TAG
     - if: $CI_COMMIT_REF_NAME == "main"
     - if: $CI_COMMIT_REF_NAME == "dev"
+
+# Package stage - build .deb for amd64/arm64 from the cross-compiled binaries.
+# Pattern mirrors caddy-builds CI (same Aptly target used elsewhere).
+package-deb:
+  stage: package
+  image: debian:bookworm
+  needs:
+    - job: build
+      artifacts: true
+  parallel:
+    matrix:
+      - ARCH: amd64
+      - ARCH: arm64
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends ca-certificates curl dpkg-dev
+  script:
+    - chmod +x rdb-linux-${ARCH}
+    - VERSION="${CI_COMMIT_TAG#v}"
+    - if [ -z "$VERSION" ]; then VERSION="${CI_COMMIT_SHORT_SHA}-dev"; fi
+    - ./scripts/package.sh "${VERSION}" "${ARCH}" "./rdb-linux-${ARCH}"
+  artifacts:
+    paths:
+      - rdb-cli_*.deb
+    expire_in: 1 week
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_REF_NAME == "main"
+
+# Publish .deb-овете към Aptly (apt.radibase.com → stable).
+# Pattern и URL-и съответстват на caddy-builds CI.
+# Aptly API е достъпен от GitLab runner-ите вътре в kube-rdb3.
+# За external runner-и: задай APTLY_USER + APTLY_PASSWORD в CI/CD variables.
+publish-aptly:
+  stage: package
+  image: curlimages/curl
+  needs:
+    - job: package-deb
+      artifacts: true
+  variables:
+    APTLY_API: "http://aptly-aptly.apt-repo.svc.cluster.local:8080"
+    APTLY_REPO: "stable"
+    APTLY_PUBLISH_PATH: ":./stable"
+  script:
+    - |
+      AUTH=""
+      if [ -n "$APTLY_USER" ] && [ -n "$APTLY_PASSWORD" ]; then
+        AUTH="-u ${APTLY_USER}:${APTLY_PASSWORD}"
+      fi
+      VERSION="${CI_COMMIT_TAG#v}"
+      if [ -z "$VERSION" ]; then VERSION="${CI_COMMIT_SHORT_SHA}-dev"; fi
+      UPLOAD_DIR="rdb-cli-${VERSION}"
+
+      for DEB in rdb-cli_*.deb; do
+        echo "Uploading ${DEB} to Aptly..."
+        curl -fS $AUTH -X POST -F "file=@${DEB}" \
+          "${APTLY_API}/api/files/${UPLOAD_DIR}"
+      done
+
+      echo "Adding files to repo ${APTLY_REPO}..."
+      curl -fS $AUTH -X POST \
+        "${APTLY_API}/api/repos/${APTLY_REPO}/file/${UPLOAD_DIR}"
+
+      echo "Publishing with GPG signing..."
+      curl -fS $AUTH -X PUT -H "Content-Type: application/json" \
+        -d '{"Signing": {"GpgKey": "apt@radibase.com"}}' \
+        "${APTLY_API}/api/publish/${APTLY_PUBLISH_PATH}"
+
+      echo "Published rdb-cli ${VERSION} to apt.radibase.com (${APTLY_REPO})"
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_REF_NAME == "main"
 
 # Release stage - create GitLab release with binaries
 release:

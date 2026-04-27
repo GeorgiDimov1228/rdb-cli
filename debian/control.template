@@ -1,0 +1,13 @@
+Package: ${PACKAGE_NAME}
+Version: ${VERSION}
+Architecture: ${ARCH}
+Section: utils
+Priority: optional
+Maintainer: Radibase <apt@radibase.com>
+Homepage: https://git.radibase.com/devops/rdb-cli
+Depends: ca-certificates
+Description: ${DESCRIPTION}
+ rdb is the Radibase command-line tool for managing the 402+ resource
+ types exposed by the Radibase API: VMs, databases, networks, DNS,
+ storage, monitoring, billing, and more. It supports both interactive
+ use and Infrastructure-as-Code workflows via the `rdb iac` subcommand.

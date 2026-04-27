@@ -1,0 +1,6 @@
+#!/bin/bash
+set -e
+
+# Nothing to stop or roll back — rdb is a stateless CLI.
+
+exit 0

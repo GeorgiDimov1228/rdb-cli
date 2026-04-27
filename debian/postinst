@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+
+# rdb is a self-contained Go binary; no service to start or config to seed.
+# /usr/bin/rdb is shipped via dpkg and was already chmod 755 by package-build.
+
+if [ -x /usr/bin/rdb ]; then
+    /usr/bin/rdb --version 2>/dev/null || true
+fi
+
+exit 0
