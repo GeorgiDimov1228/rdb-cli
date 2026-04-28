@@ -91,7 +91,10 @@ publish-aptly:
   # flaky failures при random assignment.
   tags:
     - kubernetes
-  image: curlimages/curl:8.10.1
+  # alpine:3.20 — root user + working apk, нужно за apk add curl jq.
+  # curlimages/curl е distroless (no apk), не работи за нас защото
+  # cleanup стъпката изисква jq за parsing на aptly API responses.
+  image: alpine:3.20
   needs:
     - job: package-deb
       artifacts: true
@@ -102,12 +105,11 @@ publish-aptly:
     APTLY_API: "http://aptly-aptly.apt-repo.svc.cluster.local:8080"
     APTLY_REPO: "stable"
     APTLY_PUBLISH_PATH: ":./stable"
-  # apk add jq: curlimages/curl image is alpine-based, jq е достъпен.
   before_script:
-    - apk add --no-cache jq >/dev/null 2>&1 || true
+    - apk add --no-cache curl jq
   script:
-    - command -v curl >/dev/null || { echo "curl missing on runner"; exit 1; }
-    - command -v jq >/dev/null || { echo "jq missing on runner"; exit 1; }
+    - command -v curl >/dev/null || { echo "curl missing"; exit 1; }
+    - command -v jq >/dev/null || { echo "jq missing"; exit 1; }
     - |
       set -e
       AUTH=""
