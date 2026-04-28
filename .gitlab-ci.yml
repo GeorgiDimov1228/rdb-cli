@@ -65,8 +65,11 @@ package-deb:
   script:
     - command -v dpkg-deb >/dev/null || { echo "dpkg-deb missing on runner"; exit 1; }
     - chmod +x rdb-linux-${ARCH}
+    # Debian version policy: must start with a digit. Git short SHAs
+    # start with 0-9 only ~50% of the time, so we prefix dev versions
+    # with '0.0.0-' to guarantee numeric start regardless of the SHA.
     - VERSION="${CI_COMMIT_TAG#v}"
-    - if [ -z "$VERSION" ]; then VERSION="${CI_COMMIT_SHORT_SHA}-dev"; fi
+    - if [ -z "$VERSION" ]; then VERSION="0.0.0-${CI_COMMIT_SHORT_SHA}-dev"; fi
     - ./scripts/package.sh "${VERSION}" "${ARCH}" "./rdb-linux-${ARCH}"
   artifacts:
     paths:
@@ -108,7 +111,7 @@ publish-aptly:
         AUTH="-u ${APTLY_USER}:${APTLY_PASSWORD}"
       fi
       VERSION="${CI_COMMIT_TAG#v}"
-      if [ -z "$VERSION" ]; then VERSION="${CI_COMMIT_SHORT_SHA}-dev"; fi
+      if [ -z "$VERSION" ]; then VERSION="0.0.0-${CI_COMMIT_SHORT_SHA}-dev"; fi
       UPLOAD_DIR="rdb-cli-${VERSION}"
 
       for DEB in rdb-cli_*.deb; do
