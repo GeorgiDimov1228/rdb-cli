@@ -102,8 +102,12 @@ publish-aptly:
     APTLY_API: "http://aptly-aptly.apt-repo.svc.cluster.local:8080"
     APTLY_REPO: "stable"
     APTLY_PUBLISH_PATH: ":./stable"
+  # apk add jq: curlimages/curl image is alpine-based, jq е достъпен.
+  before_script:
+    - apk add --no-cache jq >/dev/null 2>&1 || true
   script:
     - command -v curl >/dev/null || { echo "curl missing on runner"; exit 1; }
+    - command -v jq >/dev/null || { echo "jq missing on runner"; exit 1; }
     - |
       set -e
       AUTH=""
@@ -113,6 +117,26 @@ publish-aptly:
       VERSION="${CI_COMMIT_TAG#v}"
       if [ -z "$VERSION" ]; then VERSION="0.0.0-${CI_COMMIT_SHORT_SHA}-dev"; fi
       UPLOAD_DIR="rdb-cli-${VERSION}"
+      IS_DEV=0
+      case "$VERSION" in *-dev) IS_DEV=1;; esac
+
+      # Cleanup на стари dev версии: aptly е append-only, без cleanup
+      # репото натрупва по една нова rdb-cli *-dev версия на всеки push към main.
+      # Tagged releases (vX.Y.Z) се запазват — само *-dev се чистят.
+      if [ "$IS_DEV" = "1" ]; then
+        echo "Pruning previous rdb-cli *-dev versions from ${APTLY_REPO}..."
+        STALE=$(curl -fsS $AUTH "${APTLY_API}/api/repos/${APTLY_REPO}/packages" \
+          | jq -r '.[] | select(test("^P(amd64|arm64) rdb-cli .*-dev "))')
+        if [ -n "$STALE" ]; then
+          # Build JSON array of refs to delete
+          REFS_JSON=$(echo "$STALE" | jq -R . | jq -s '{PackageRefs: .}')
+          echo "  Deleting refs: $STALE"
+          curl -fS $AUTH -X DELETE -H "Content-Type: application/json" \
+            -d "$REFS_JSON" "${APTLY_API}/api/repos/${APTLY_REPO}/packages" >/dev/null
+        else
+          echo "  No previous dev versions to prune."
+        fi
+      fi
 
       for DEB in rdb-cli_*.deb; do
         echo "Uploading ${DEB} to Aptly..."
@@ -125,12 +149,8 @@ publish-aptly:
         "${APTLY_API}/api/repos/${APTLY_REPO}/file/${UPLOAD_DIR}"
 
       echo "Publishing (signing skipped — aptly pod has no GPG key configured)..."
-      # NOTE: Aptly server-ът не намира 'apt@radibase.com' GPG key
-      # ('unable to initialize GPG signer: couldn't find key for key
-      # reference apt@radibase.com'). Phase 2: provision GPG keypair
-      # в aptly pod, smяна към {"GpgKey": "apt@radibase.com"}.
-      # Clients (operator init container) ползват [trusted=yes] докато
-      # signing не е fully wired.
+      # NOTE: Aptly server-ът не намира 'apt@radibase.com' GPG key.
+      # Phase 2: provision GPG keypair в aptly pod, switch към GpgKey.
       curl -fS $AUTH -X PUT -H "Content-Type: application/json" \
         -d '{"Signing": {"Skip": true}}' \
         "${APTLY_API}/api/publish/${APTLY_PUBLISH_PATH}"
